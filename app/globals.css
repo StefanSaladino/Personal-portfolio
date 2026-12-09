@@ -1520,3 +1520,37 @@ footer a:first-child svg {
 }
 
 @media(max-width:760px),(max-aspect-ratio:4/5){.editorial-about{padding-block:clamp(52px,10vw,80px);gap:32px}.about-credit .eyebrow{margin-bottom:16px}.about-credit{padding-top:15px}.editorial-about .bio h2#about-title{font-size:clamp(43px,11vw,76px)}}
+
+/* R02: the gallery's dark film stock opens into the software chapter.
+   No changes to the original projection, scroll measurements or media. */
+.software.editorial-software{padding-top:0;overflow:visible}
+.software-handoff{position:relative;margin-inline:calc(var(--edge) * -1);background:#101010}
+.handoff-stage{--gate:0;--exposure:0;--settle:0;position:relative;isolation:isolate;overflow:hidden;background:#eeede8}
+.handoff-paper{position:relative;display:grid;align-items:center;min-height:clamp(370px,58svh,700px);padding:clamp(70px,9vw,150px) var(--edge);background:#eeede8}
+.handoff-paper::before{content:"";position:absolute;inset:0;background:url("/grain.svg");opacity:.075;pointer-events:none}
+.handoff-paper .chapter-lead{position:relative;margin:0}
+.handoff-gate{display:none;position:absolute;inset-inline:0;height:34%;background:#101010;pointer-events:none;z-index:2;will-change:transform}
+.gate-top{top:0;transform:translateY(calc((1 - var(--gate)) * -105%))}
+.gate-bottom{bottom:0;transform:translateY(calc((1 - var(--gate)) * 105%))}
+.gate-perforations{position:absolute;inset-inline:var(--edge);height:9px;background:repeating-linear-gradient(90deg,#44433f 0 18px,transparent 18px 34px);opacity:calc(.82 * var(--exposure))}
+.gate-top .gate-perforations{bottom:14px}
+.gate-bottom .gate-perforations{top:14px}
+.software-handoff[data-motion=true]{height:calc(clamp(370px,58svh,700px) + 38svh)}
+.software-handoff[data-motion=true] .handoff-stage{position:sticky;top:0}
+.software-handoff[data-motion=true] .handoff-gate{display:block}
+.software-handoff[data-motion=true] .chapter-lead{transform:translateY(calc(var(--settle) * 18px));}
+.editorial-software .software-studies{padding-top:clamp(22px,4vw,64px)}
+@media(max-width:760px),(max-aspect-ratio:4/5),(max-height:550px){
+ .software-handoff[data-motion=true]{height:auto}
+ .software-handoff[data-motion=true] .handoff-stage{position:relative}
+ .software-handoff[data-motion=true] .handoff-gate{display:none}
+ .software-handoff[data-motion=true] .chapter-lead{transform:none}
+ .handoff-paper{min-height:0;padding-block:64px 48px;border-top:8px solid #101010}
+ .editorial-software .software-studies{padding-top:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .software-handoff[data-motion=true]{height:auto}
+ .software-handoff[data-motion=true] .handoff-stage{position:relative}
+ .software-handoff[data-motion=true] .handoff-gate{display:none}
+ .software-handoff[data-motion=true] .chapter-lead{transform:none}
+}

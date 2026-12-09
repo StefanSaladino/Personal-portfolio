@@ -193,3 +193,28 @@ test("editorial portfolio retains case studies and eliminates directional link i
 });
 
 test("About never uses a homepage screenshot as a portrait",async()=>{const home=await readFile(path.join(out,"index.html"),"utf8");const section=home.match(/<section[^>]*id="about"[\s\S]*?<\/section>/)?.[0];assert.ok(section);assert.match(section,/about-credit/);assert.doesNotMatch(section,/stefan-saladino\.jpg|about-portrait/);});
+
+test("software handoff is reversible, accessible and separate from the opening projection", async () => {
+  const home = await readFile(path.join(out,"index.html"),"utf8");
+  const source = await readFile(path.join(root,"app/SoftwareHandoff.tsx"),"utf8");
+  assert.match(home,/data-handoff="film-gate"/);
+  assert.match(home,/id="software-title"/);
+  assert.match(source,/prefers-reduced-motion: reduce/);
+  assert.match(source,/cancelAnimationFrame/);
+  assert.match(source,/aria-hidden="true"/);
+  const { handoffFrame } = await import("../app/handoff-motion.mjs");
+  assert.deepEqual(handoffFrame(0),{gate:1,exposure:1,settle:1});
+  assert.deepEqual(handoffFrame(1),{gate:0,exposure:0,settle:0});
+  assert.deepEqual(handoffFrame(-1),handoffFrame(0));
+  assert.deepEqual(handoffFrame(2),handoffFrame(1));
+  let last = handoffFrame(0);
+  for(let i=1;i<=1000;i++) {
+    const value = handoffFrame(i/1000);
+    assert.deepEqual(value,handoffFrame(i/1000));
+    for(const key of Object.keys(value)) {
+      assert.ok(value[key]>=0 && value[key]<=1);
+      assert.ok(value[key]<=last[key]+1e-10);
+    }
+    last=value;
+  }
+});

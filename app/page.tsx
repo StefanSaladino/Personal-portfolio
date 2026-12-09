@@ -3,6 +3,7 @@
 import { usePortfolioAnalytics } from "./Analytics";
 import SiteHeader from "./SiteHeader";
 import Showcase from "./Showcase";
+import SoftwareHandoff from "./SoftwareHandoff";
 import { Mark } from "./Icons";
 import { cases } from "./projects";
 
@@ -29,11 +30,7 @@ export default function Home() {
       <main>
         <Showcase />
         <section id="software" className="software editorial-software" aria-labelledby="software-title">
-          <div className="chapter-lead">
-            <p className="eyebrow">Behind the interfaces</p>
-            <h2 id="software-title">The work beneath<br />the surface<span>.</span></h2>
-            <p>Design is only the part you see. These are the products, rules and systems I build to make the experience work.</p>
-          </div>
+          <SoftwareHandoff />
           <div className="software-studies">
             {cases.map(([name, category, path], i) => (
               <a className={"software-study study-" + path} key={path} href={"/work/" + path + "/"} data-analytics-event="case_study_open" data-analytics-label={name}>
