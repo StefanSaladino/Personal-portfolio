@@ -1,1 +1,2 @@
-export function derbyFrame(progress:number,compact?:boolean):{bridge:number;q:number;x:number;y:number;scale:number;spin:number;title:number;bat:number;angle:number;impact:number;lamps:number;contactX:number;contactY:number};
+export function derbyFrame(progress:number,compact?:boolean):{bridge:number;q:number;x:number;y:number;scale:number;spin:number;title:number;bat:number;angle:number;impact:number;lamps:number;contactX:number;contactY:number;atmosphere:number;mask:number;blur:number;camera:number};
+export function swingGeometry(frame:{contactX:number;contactY:number},width:number,height:number,imageWidth:number):{pivotX:number;pivotY:number;length:number;tipX:number;tipY:number;radius:number;centerX:number;centerY:number};

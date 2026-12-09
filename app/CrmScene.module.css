@@ -135,3 +135,22 @@
  .track[data-motion="true"]{height:auto}
  .bat,.impact{display:none}
 }
+
+/* R03.07 refinement. Keep the approved arrival unchanged; all new depth fades in after it. */
+.stage{--swing-x:110%;--swing-y:59%;--swing-length:44vw;--atmosphere:0;--mask-tight:0;--flight-blur:0px;--camera-follow:0}
+.stadiumDepth{position:absolute;inset:0;opacity:var(--atmosphere);pointer-events:none;background:
+ radial-gradient(ellipse at 84% 24%,#c8af7a25 0%,#9c9c9c0c 20%,transparent 53%),
+ radial-gradient(ellipse at 18% 29%,#809bb72b,transparent 46%),
+ linear-gradient(180deg,transparent 52%,#27343825 69%,#18292170 84%,#09110f 100%);}
+.stadiumDepth::before{content:"";position:absolute;inset:58% -8% -15%;border-radius:50% 50% 0 0;background:repeating-linear-gradient(0deg,#b9c4b408 0 1px,transparent 1px 11px),linear-gradient(180deg,#263d3655,#0b1510);filter:blur(7px);transform:translateY(calc(var(--camera-follow) * 4vh));opacity:.62}
+.derbyWorld .baseball{
+ mask-image:radial-gradient(ellipse calc(41% - var(--mask-tight) * 18%) calc(57% - var(--mask-tight) * 22%) at 50% 46%,#000 calc(69% + var(--mask-tight) * 16%),#000e calc(79% + var(--mask-tight) * 15%),transparent 100%);
+ -webkit-mask-image:radial-gradient(ellipse calc(41% - var(--mask-tight) * 18%) calc(57% - var(--mask-tight) * 22%) at 50% 46%,#000 calc(69% + var(--mask-tight) * 16%),#000e calc(79% + var(--mask-tight) * 15%),transparent 100%);
+ filter:brightness(.87) contrast(1.12) blur(var(--flight-blur));
+}
+.bat{left:var(--swing-x);top:var(--swing-y);width:var(--swing-length);height:clamp(12px,3vw,40px);transform-origin:100% 50%;transform:translate(-100%,-50%) rotate(var(--bat-angle));filter:blur(1.2px);z-index:3}
+.bat span,.bat i{position:absolute;display:block;inset:0;border-radius:50% 8% 12% 50%;transform-origin:100% 50%;background:linear-gradient(180deg,#241c15 0%,#917047 28%,#463124 62%,#211c18 92%);box-shadow:0 3px 12px #0009}
+.bat span{clip-path:polygon(0 18%,29% 9%,68% 40%,100% 44%,100% 57%,68% 62%,29% 92%,0 82%);opacity:.88}
+.bat i{transform:rotate(-10deg);filter:blur(10px);opacity:.25}
+.impact{background:radial-gradient(ellipse 12% 8% at var(--contact-x) var(--contact-y),#ffe0b0 0%,#c89e6533 33%,transparent 78%)}
+@media(max-width:760px),(max-aspect-ratio:4/5){.bat{left:var(--swing-x);width:var(--swing-length);height:clamp(12px,4vw,28px)}}
