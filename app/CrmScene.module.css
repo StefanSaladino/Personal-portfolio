@@ -371,3 +371,25 @@
  .track[data-motion="true"]{height:auto}
  .trainingFilm,.progressStory{display:none}
 }
+
+/* R03.12 performance: cull fully invisible/covered artwork, never alter the
+   scroll timeline or the static reduced-motion fallback. */
+.stage[data-cinema-ready="true"] .visual{visibility:var(--paint-crm,visible)}
+.stage[data-cinema-ready="true"] .assembled{visibility:var(--paint-assembled,visible)}
+.stage[data-cinema-ready="true"] .exploded{visibility:var(--paint-exploded,visible)}
+.stage[data-cinema-ready="true"] .derbyWorld{visibility:var(--paint-derby,hidden)}
+.stage[data-cinema-ready="true"] .matchLight{visibility:var(--paint-flare,hidden)}
+.stage[data-cinema-ready="true"] .swingFilm{visibility:var(--paint-film,hidden)}
+.stage[data-cinema-ready="true"] .baseball{visibility:var(--paint-arrival,hidden)}
+.stage[data-cinema-ready="true"] .macroBall{visibility:var(--paint-macro,hidden)}
+.stage[data-cinema-ready="true"] .collabWorld .gymBackdrop{visibility:var(--paint-gym,hidden)}
+.stage[data-cinema-ready="true"] .trainingFilm{visibility:var(--paint-training,hidden)}
+.stage[data-cinema-ready="true"] .collabWorld .deviceWarm{visibility:var(--paint-warm,visible)}
+/* Keep the blend and transform layers compositor-friendly on desktop.
+   Do not promote every child or the whole long scroll track. */
+@media(min-width:761px) and (min-aspect-ratio:4/5) and (prefers-reduced-motion:no-preference){
+ .stage[data-cinema-ready="true"] .visual,
+ .stage[data-cinema-ready="true"] .devicePosition{will-change:transform,opacity}
+ .stage[data-cinema-ready="true"] .swingFilm,
+ .stage[data-cinema-ready="true"] .trainingFilm{will-change:opacity}
+}

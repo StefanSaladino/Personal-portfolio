@@ -6,7 +6,8 @@ export function mountCinema(scenes,env=window){
  let alive=true,frame=null,active=-1,generation=0,adapter=null,abort=null,preloadAbort=null,failed=false,lost=false;
  const disposed=new WeakSet();
  const dispose=value=>{if(value&&typeof value==="object"&&!disposed.has(value)){disposed.add(value);try{value.dispose();}catch{}}};
- const ready=(i,on)=>{if(i>=0){const el=scenes[i].stage;if(on)el.setAttribute("data-cinema-ready","true");else el.removeAttribute("data-cinema-ready");}};
+ const readyState=new Map();
+ const ready=(i,on)=>{if(i>=0&&readyState.get(i)!==on){readyState.set(i,on);const el=scenes[i].stage;if(on)el.setAttribute("data-cinema-ready","true");else el.removeAttribute("data-cinema-ready");}};
  const release=()=>{generation++;ready(active,false);abort?.abort();preloadAbort?.abort();abort=null;preloadAbort=null;dispose(adapter);adapter=null;active=-1;failed=false;lost=false;};
  const enabled=()=>alive&&!doc.hidden&&!reduced.matches;
  const cancel=()=>{if(frame!==null){env.cancelAnimationFrame(frame);frame=null;}};
