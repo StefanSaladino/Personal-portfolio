@@ -7,6 +7,7 @@ import { bridgeFrame } from "./cinema/bridge-motion.mjs";
 import { derbyFrame, filmSeek, filmWeights } from "./cinema/derby-motion.mjs";
 import { revealFrame } from "./cinema/reveal-motion.mjs";
 import { collabFrame } from "./cinema/collab-motion.mjs";
+import { syncFrame, DEMO_NOTE } from "./cinema/sync-motion.mjs";
 import styles from "./CrmScene.module.css";
 
 const PHOTO="/software-media/crm/monolith.webp";
@@ -60,15 +61,52 @@ function DerbyProduct({ fallback=false }: {fallback?:boolean}) {
  );
 }
 
+function NoteDemo({side}:{side:"warm"|"cool"}){
+ return side==="warm"?(
+  <>
+   <div className={styles.noteCompose}>
+    <div className={styles.noteSheet}>
+     <small>For {DEMO_NOTE.recipient}</small>
+     <strong>Leave a little note</strong>
+     <div className={styles.noteField}><b>Message</b><p>{DEMO_NOTE.message}</p></div>
+     <b>How should it arrive?</b>
+     <div className={styles.noteOption}>Inbox note</div>
+     <div className={styles.noteOptionSelected}>Surprise popup<small>Appears now or the next time the app opens.</small></div>
+     <div className={styles.noteSend}>Send note</div>
+    </div>
+   </div>
+   <div className={styles.noteSent}>
+    <div className={styles.sentCard}>
+     <small>Sent · Surprise</small>
+     <p>{DEMO_NOTE.message}</p>
+     <div>To {DEMO_NOTE.recipient}</div>
+     <small className={styles.pendingNote}>Waiting for next login</small>
+     <small className={styles.seenNote}>Seen</small>
+    </div>
+   </div>
+  </>
+ ):(
+  <div className={styles.noteReceive}>
+   <div className={styles.postIt}>
+    <span className={styles.noteTape}/><span className={styles.noteFold}/>
+    <small>A little note from</small><strong>{DEMO_NOTE.author}</strong>
+    <p>{DEMO_NOTE.message}</p>
+    <span className={styles.noteKeep}>Keep this with me</span>
+   </div>
+  </div>
+ );
+}
+
 function CollabProduct({fallback=false}:{fallback?:boolean}){
  const titleId=fallback?"collab-static-title":"collab-scene-title";
  return (
-  <section className={fallback?styles.collabFallback:styles.collabWorld} aria-labelledby={titleId} data-collab-stage="r03-09">
+  <section className={fallback?styles.collabFallback:styles.collabWorld} aria-labelledby={titleId} data-collab-stage="r03-10">
    <div className={styles.collabLighting} aria-hidden="true"/>
    <div className={styles.collabCopy}>
     <p className={styles.eyebrow}>Real-time product · Mobile-first PWA</p>
     <h3 id={titleId}>Two separate worlds.<br/>One shared space<span>.</span></h3>
     <p className={styles.collabDescription}>Collaborative PWA brings shared plans, places, recipes and notes together while keeping creator-only actions private.</p>
+    <p className={styles.syncNarrative}>A surprise note is sent, delivered to its intended recipient in the app, and marked seen. Delivery is scoped to that recipient.</p>
     <a className={styles.link} href="/work/collaborative-pwa/" data-analytics-event="case_study_open" data-analytics-label="Collaborative PWA">Read case study</a>
    </div>
    <div className={styles.deviceSpace} aria-hidden="true">
@@ -79,6 +117,7 @@ function CollabProduct({fallback=false}:{fallback?:boolean}){
        <div className={styles.deviceRail}/>
        <div className={styles.deviceScreen}>
         <img src="/projects/collaborative-pwa-private-blurred.png" width={1013} height={2048} alt="" decoding="async"/>
+        {!fallback&&<NoteDemo side={side}/>}
        </div>
        <div className={styles.deviceGlass}/>
        <div className={styles.deviceButton}/>
@@ -86,7 +125,8 @@ function CollabProduct({fallback=false}:{fallback?:boolean}){
      </div>
     ))}
    </div>
-   <p className={styles.collabCredit}>Actual shared-home capture · Private names redacted</p>
+   {!fallback&&<div className={styles.syncPulse} aria-hidden="true"><span/></div>}
+   <p className={styles.collabCredit}><span className={styles.captureCredit}>Actual shared-home capture · Private names redacted</span>{!fallback&&<span className={styles.demoCredit}>Local demo · Fictional note · No live account</span>}</p>
   </section>
  );
 }
@@ -111,7 +151,7 @@ export default function CrmScene() {
   const videoFailed=()=>{filmReady=false;invalidate?.();};
   clip.addEventListener("loadeddata",videoReady);clip.addEventListener("seeked",videoReady);clip.addEventListener("error",videoFailed);
   const reset=()=>{
-   for(const name of ["--blend","--crm-zoom","--detail","--exit","--push","--out","--flare","--night","--lamps","--ball","--derby-title","--light-x","--light-y","--approach","--arrival","--film-opacity","--macro-opacity","--macro-scale","--flight-title","--product-radius","--product-surface","--product-capture","--product-copy","--product-scale","--product-visibility","--product-link","--derby-departure","--collab-world","--collab-visible","--collab-left","--collab-right","--collab-left-yaw","--collab-right-yaw","--collab-left-x","--collab-right-x","--collab-left-light","--collab-right-light","--collab-copy","--collab-link"])screen.style.removeProperty(name);
+   for(const name of ["--blend","--crm-zoom","--detail","--exit","--push","--out","--flare","--night","--lamps","--ball","--derby-title","--light-x","--light-y","--approach","--arrival","--film-opacity","--macro-opacity","--macro-scale","--flight-title","--product-radius","--product-surface","--product-capture","--product-copy","--product-scale","--product-visibility","--product-link","--derby-departure","--collab-world","--collab-visible","--collab-left","--collab-right","--collab-left-yaw","--collab-right-yaw","--collab-left-x","--collab-right-x","--collab-left-light","--collab-right-light","--collab-copy","--collab-link","--sync-compose","--sync-sent","--sync-received","--sync-seen","--sync-pulse","--sync-x","--sync-y","--sync-focus","--sync-caption","--sync-sender","--sync-recipient"])screen.style.removeProperty(name);
    invalidate=undefined;clip.pause();
    plates.forEach(plate=>plate.removeAttribute("transform"));
   };
@@ -129,7 +169,8 @@ export default function CrmScene() {
      invalidate=request;
      return {
       render({progress,layout,size}){
-       const collab=collabFrame(progress,layout==="compact");
+       const syncShot=syncFrame(progress,layout==="compact");
+       const collab=collabFrame(syncShot.collab,layout==="compact");
        const reveal=revealFrame(collab.reveal,layout==="compact");
        const derby=derbyFrame(reveal.derby,layout==="compact");
        const bridge=bridgeFrame(derby.bridge,layout==="compact");
@@ -154,6 +195,7 @@ export default function CrmScene() {
         if(target!==null&&Math.abs(clip.currentTime-target)>.045){try{clip.currentTime=target;}catch{filmReady=false;}}
        }
        const weights=filmWeights(derby,filmReady&&!clip.error);
+       for(const [key,value] of Object.entries({"--sync-compose":syncShot.compose,"--sync-sent":syncShot.sent,"--sync-received":syncShot.received,"--sync-seen":syncShot.seen,"--sync-pulse":syncShot.pulse,"--sync-x":syncShot.x+"%","--sync-y":syncShot.y+"%","--sync-focus":syncShot.focus,"--sync-caption":syncShot.caption,"--sync-sender":syncShot.senderLight,"--sync-recipient":syncShot.recipientLight}))screen.style.setProperty(key,String(value));
        for(const [key,value] of Object.entries({"--derby-departure":collab.departure,"--collab-world":collab.world,"--collab-visible":collab.visible?"visible":"hidden","--collab-left":collab.left,"--collab-right":collab.right,"--collab-left-yaw":collab.leftYaw+"deg","--collab-right-yaw":collab.rightYaw+"deg","--collab-left-x":collab.leftX+"vw","--collab-right-x":collab.rightX+"vw","--collab-left-light":collab.leftLight,"--collab-right-light":collab.rightLight,"--collab-copy":collab.copy,"--collab-link":collab.link?"visible":"hidden"}))screen.style.setProperty(key,String(value));
        for(const [key,value] of Object.entries({"--product-radius":reveal.radius+"vmax","--product-surface":reveal.surface,"--product-capture":reveal.capture,"--product-copy":reveal.copy,"--product-scale":reveal.scale,"--product-visibility":reveal.visible&&collab.departure<1?"visible":"hidden","--product-link":reveal.link&&collab.departure<.20?"visible":"hidden"}))screen.style.setProperty(key,String(value));
        for(const [key,value] of Object.entries({"--arrival":weights.arrival,"--film-opacity":weights.film,"--macro-opacity":weights.macro,"--macro-scale":derby.macroScale,"--flight-title":filmReady?derby.title:1-derby.macro}))screen.style.setProperty(key,String(value));
@@ -177,7 +219,7 @@ export default function CrmScene() {
  },[]);
 
  return (
-  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-09">
+  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-10">
    <div ref={stage} className={styles.stage}>
     <div className={styles.visual} ref={visual} aria-hidden="true">
      <img ref={photo} className={styles.assembled} src={PHOTO} width={800} height={450} alt="" decoding="async"/>
