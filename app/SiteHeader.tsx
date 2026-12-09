@@ -12,7 +12,11 @@ export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const nav = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    const scroll = () => setScrolled(scrollY > 55);
+    let previous: boolean | undefined;
+    const scroll = () => {
+      const next = scrollY > 55;
+      if (next !== previous) { previous = next; setScrolled(next); }
+    };
     const desktop = matchMedia("(min-width: 761px)");
     const dismiss = () => {
       if (desktop.matches) nav.current?.close();

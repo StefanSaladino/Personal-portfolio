@@ -181,3 +181,8 @@
     height: 60px;
   }
 }
+
+/* Desktop: avoid resampling a moving full-width scene for a fixed 72px blur. */
+@media(min-width:761px){
+ .header[data-compact="true"]{background:rgba(14,14,14,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
+}

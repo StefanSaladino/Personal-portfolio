@@ -19,3 +19,5 @@ npm-debug.log*
 
 /public/software-media/top-set/bench.mp4
 /public/software-media/top-set/bench.mp4.tmp
+
+/public/software-media/**/*.scrub.mp4

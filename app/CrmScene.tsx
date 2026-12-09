@@ -10,7 +10,7 @@ import { collabFrame } from "./cinema/collab-motion.mjs";
 import { syncFrame, DEMO_NOTE } from "./cinema/sync-motion.mjs";
 import { topFrame } from "./cinema/top-motion.mjs";
 import { progressFrame, EXAMPLE_SET, setMetrics } from "./cinema/progress-motion.mjs";
-import { createStyleCache, visibleLayers, shouldSeek } from "./cinema/render-budget.mjs";
+import { createStyleCache, visibleLayers, shouldSeek, scopeFor, createSeekGate, createPaintCache } from "./cinema/render-budget.mjs";
 import styles from "./CrmScene.module.css";
 
 const PHOTO="/software-media/crm/monolith.webp";
@@ -194,7 +194,11 @@ export default function CrmScene() {
   const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
   const short=window.matchMedia("(max-height: 540px) and (orientation: landscape)");
   const plates=Array.from(frame.querySelectorAll<SVGGElement>("[data-crm-layer]"));
-  const stylesCache=createStyleCache(screen.style);
+  const find=(name:string)=>screen.querySelector<HTMLElement>("."+name);
+  const scoped={stage:createStyleCache(screen.style),derby:createStyleCache((find(styles.derbyWorld)??screen).style),product:createStyleCache((find(styles.productReveal)??screen).style),collab:createStyleCache((find(styles.collabWorld)??screen).style)};
+  const stylesCache={set(key:string,value:string|number){return scoped[scopeFor(key)].set(key,value);},clear(){Object.values(scoped).forEach(cache=>cache.clear());}};
+  const paintCache=createPaintCache({assembled:find(styles.assembled),exploded:find(styles.exploded),derby:find(styles.derbyWorld),flare:find(styles.matchLight),film:find(styles.swingFilm),arrival:find(styles.baseball),macro:find(styles.macroBall),gym:find(styles.gymBackdrop),training:find(styles.trainingFilm),warm:find(styles.deviceWarm),product:find(styles.productReveal),collab:find(styles.collabWorld)});
+  const derbyGate=createSeekGate(),trainingGate=createSeekGate();
   let lastSpread:number|undefined;
   let alive=true,loaded=false,stop:(()=>void)|undefined;
   let invalidate:(()=>void)|undefined,filmReady=false,requested=false;
@@ -206,7 +210,7 @@ export default function CrmScene() {
   const videoFailed=()=>{filmReady=false;invalidate?.();};
   clip.addEventListener("loadeddata",videoReady);clip.addEventListener("seeked",videoReady);clip.addEventListener("error",videoFailed);
   const reset=()=>{
-   stylesCache.clear();lastSpread=undefined;
+   stylesCache.clear();paintCache.clear();derbyGate.reset();trainingGate.reset();lastSpread=undefined;
    invalidate=undefined;clip.pause();training?.pause();
    plates.forEach(plate=>plate.removeAttribute("transform"));
   };
@@ -232,9 +236,8 @@ export default function CrmScene() {
        const derby=derbyFrame(reveal.derby,layout==="compact");
        const bridge=bridgeFrame(derby.bridge,layout==="compact");
        const state=crmFrame(bridge.crm);
-       const width=frame.offsetWidth;
-       if(!width)throw new Error("CRM image has no layout");
        const compact=layout==="compact";
+       const width=Math.min(window.innerWidth*(compact?1.24:.82),compact?820:1480);
        const maxGap=Math.min(compact?30:52,size.cssHeight*(compact ? .046 : .065));
        const spread=state.separation*maxGap*836/width;
        if(lastSpread!==spread){
@@ -252,17 +255,19 @@ export default function CrmScene() {
        if(bridge.cut>.35&&!requested){requested=true;clip.preload="auto";clip.load();}
        if(derby.q>=.10&&derby.q<=.93){
         const target=filmSeek(derby.filmTime,clip.duration);
-        if(target!==null&&shouldSeek(derby.q,.10,.93,clip,target)){try{clip.currentTime=target;}catch{filmReady=false;}}
+        if(target!==null&&shouldSeek(derby.q,.10,.93,clip,target)&&(compact||derbyGate.allow(()=>invalidate?.()))){try{clip.currentTime=target;}catch{filmReady=false;}}
        }
        const weights=filmWeights(derby,filmReady&&!clip.error);
        if(training&&top.q>.6&&!trainingRequested){trainingRequested=true;training.preload="auto";training.load();}
        if(training&&workout.q>=.025&&workout.q<=.44){
         const target=filmSeek(workout.filmTime,training.duration);
-        if(target!==null&&shouldSeek(workout.q,.025,.44,training,target)){try{training.currentTime=target;}catch{trainingReady=false;}}
+        if(target!==null&&shouldSeek(workout.q,.025,.44,training,target)&&(compact||trainingGate.allow(()=>invalidate?.()))){try{training.currentTime=target;}catch{trainingReady=false;}}
        }
        const liftOpacity=trainingReady&&!training?.error?workout.film:0;
        const layers=visibleLayers({out:bridge.out,blend:state.blend,night:bridge.night,flare:bridge.flare,productRadius:reveal.radius,productSurface:reveal.surface,departure:collab.departure,world:collab.world,film:weights.film,arrival:weights.arrival*bridge.ball,macro:weights.macro,gym:top.gym,training:liftOpacity,topDeparture:top.departure});
-       for(const [key,value] of Object.entries(layers))stylesCache.set("--paint-"+key,value?"visible":"hidden");
+       for(const [key,value] of Object.entries(layers)){stylesCache.set("--paint-"+key,value?"visible":"hidden");paintCache.set(key,value);}
+       paintCache.set("product",reveal.visible&&collab.departure<1);
+       paintCache.set("collab",collab.visible&&collab.world>0);
        for(const [key,value] of Object.entries({"--training-film":liftOpacity,"--progress-copy":workout.copy,"--progress-detail":workout.detail,"--progress-history":workout.history,"--progress-metric":workout.metric,"--progress-compete":workout.competition,"--progress-scale":workout.phoneScale,"--progress-phone":workout.phoneDim,"--progress-link":workout.link?"visible":"hidden","--progress-visible":workout.copy>0?"visible":"hidden"}))stylesCache.set(key,String(value));
        for(const [key,value] of Object.entries({"--top-departure":top.departure,"--top-gym":top.gym,"--top-travel":top.travel,"--top-yaw":top.yaw+"deg","--top-screen":top.screen,"--top-copy":top.copy,"--top-link":top.link&&workout.copy<.1?"visible":"hidden","--top-scale":top.scale,"--top-dx":top.dx+"vw","--top-dy":top.dy+"svh","--top-tilt":top.tilt+"deg","--top-visible":top.copy>0?"visible":"hidden"}))stylesCache.set(key,String(value));
        for(const [key,value] of Object.entries({"--sync-compose":syncShot.compose,"--sync-sent":syncShot.sent,"--sync-received":syncShot.received,"--sync-seen":syncShot.seen,"--sync-pulse":syncShot.pulse,"--sync-x":syncShot.x+"%","--sync-y":syncShot.y+"%","--sync-focus":syncShot.focus,"--sync-caption":syncShot.caption,"--sync-sender":syncShot.senderLight,"--sync-recipient":syncShot.recipientLight}))stylesCache.set(key,String(value));
@@ -290,7 +295,7 @@ export default function CrmScene() {
  },[]);
 
  return (
-  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-12-performance">
+  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-12-performance-2">
    <div ref={stage} className={styles.stage}>
     <div className={styles.visual} ref={visual} aria-hidden="true">
      <img ref={photo} className={styles.assembled} src={PHOTO} width={800} height={450} alt="" decoding="async"/>

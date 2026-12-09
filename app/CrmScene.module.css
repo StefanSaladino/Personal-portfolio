@@ -393,3 +393,18 @@
  .stage[data-cinema-ready="true"] .swingFilm,
  .stage[data-cinema-ready="true"] .trainingFilm{will-change:opacity}
 }
+
+/* Second performance pass: invisible full-screen layers leave the render tree.
+   Only absolute artwork is culled; the sticky track and fallback keep their size. */
+.stage[data-cinema-ready="true"] [data-paint-off]{display:none!important}
+@media(min-width:761px) and (min-aspect-ratio:4/5) and (prefers-reduced-motion:no-preference){
+ .stage[data-cinema-ready="true"]{contain:layout paint}
+ /* A filtered 3D parent creates a large flattened offscreen buffer. The existing
+    device-body shadow supplies depth without the extra full-device filter. */
+ .stage[data-cinema-ready="true"] .devicePosition{filter:none;will-change:auto}
+ .stage[data-cinema-ready="true"] .deviceBody{box-shadow:0 16px 26px #0008,0 0 24px #0006}
+ .stage[data-cinema-ready="true"] .noteReceive{backdrop-filter:none}
+ .stage[data-cinema-ready="true"] .swingFilm,
+ .stage[data-cinema-ready="true"] .trainingFilm{will-change:auto}
+ .stage[data-cinema-ready="true"] .visual{will-change:transform}
+}
