@@ -115,7 +115,7 @@ export default function Home() {
           The filmstrip and silent reel feature my interface work. Photography for Æther by Darina
           Belonogova and Sound On, Calibre by Tony Litvyak, Oltre by Rui Veiga, and Sticazzi by Firas
           Chougari, all via <a href="https://www.pexels.com/license/">Pexels</a>. White Forest Homes
-          supplied its project photography.
+          supplied its project photography. The Derby transition baseball photograph is by <a href="https://stocksnap.io/photo/baseball-ball-TXQJEEV01S">Kai Oberhäuser via StockSnap (CC0)</a>.
         </p>
         <p>
           The Sticazzi cup is adapted from{" "}

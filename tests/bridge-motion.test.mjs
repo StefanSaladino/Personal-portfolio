@@ -1,0 +1,7 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {bridgeFrame} from "../app/cinema/bridge-motion.mjs";
+import {crmFrame} from "../app/cinema/crm-motion.mjs";
+import {readFile} from "node:fs/promises";
+test("match cut starts after exact CRM reconstruction and ends in Derby",()=>{for(const compact of [false,true]){const edge=compact?185/275:170/260;const a=bridgeFrame(edge,compact);assert.equal(a.crm,1);assert.equal(crmFrame(a.crm).separation,0);assert.equal(a.push,0);assert.equal(a.flare,0);const end=bridgeFrame(1,compact);assert.equal(end.ball,1);assert.equal(end.title,1);assert.equal(end.flare,0);const frames=Array.from({length:1001},(_,i)=>bridgeFrame(i/1000,compact));assert.deepEqual(frames,Array.from({length:1001},(_,i)=>bridgeFrame((1000-i)/1000,compact)).reverse());for(const f of frames)for(const k of ["crm","cut","push","out","flare","night","lamps","ball","title"])assert.ok(f[k]>=0&&f[k]<=1);}});
+test("single stage keeps accessible original links and honors motion fallback",async()=>{const [s,c,p]=await Promise.all(["app/CrmScene.tsx","app/CrmScene.module.css","app/page.tsx"].map(p=>readFile(new URL("../"+p,import.meta.url),"utf8")));assert.match(s,/bridgeFrame\(progress/);assert.match(s,/styles\.matchLight/);assert.match(s,/referrerPolicy="no-referrer"/);assert.match(c,/prefers-reduced-motion:reduce/);assert.match(p,/cases\.slice\(1\)/);assert.match(p,/Kai Oberhäuser/);});
