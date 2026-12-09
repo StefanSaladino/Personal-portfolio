@@ -177,3 +177,22 @@ test("exports Beyond the Surface with genuine project imagery and accessible con
   assert.match(css, /@media\(max-width:820px\)/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
 });
+
+
+test("ships local Three.js cinema renderer with an accessible CSS fallback", async()=>{
+ const [component,scene,css]=await Promise.all([
+  readFile(path.join(root,"app/CinematicOpening.tsx"),"utf8"),
+  readFile(path.join(out,"cinema/opening-scene.mjs"),"utf8"),
+  readFile(path.join(root,"app/CinematicOpening.module.css"),"utf8"),
+  access(path.join(out,"cinema/vendor/three.module.js")),
+  access(path.join(out,"cinema/vendor/three.core.js")),
+  access(path.join(out,"cinema/vendor/LICENSE")),
+ ]);
+ assert.match(scene,/new THREE\.PerspectiveCamera/);
+ assert.match(scene,/new THREE\.WebGLRenderer/);
+ assert.match(scene,/new THREE\.BoxGeometry/);
+ assert.match(scene,/webglcontextlost/);
+ assert.match(component,/webpackIgnore: true/);
+ assert.match(component,/removeAttribute\("data-webgl"\)/);
+ assert.match(css,/data-webgl=true/);
+});
