@@ -245,3 +245,20 @@ test("CRM is a standalone interactive architecture demonstration",async()=>{
  const {accessExample}=await import("../app/crm-demo.mjs");
  for(const same of [false,true])for(const role of [false,true])assert.equal(accessExample(same,role).allowed,same&&role);
 });
+
+test("Derby chapter includes a playable local pitch and actual product interface",async()=>{
+ const home=await readFile(path.join(out,"index.html"),"utf8");
+ const source=await readFile(path.join(root,"app/DerbyExperience.tsx"),"utf8");
+ assert.match(home,/data-experience="derby-pitch"/);
+ assert.match(home,/Start pitch/);
+ assert.match(home,/View game interface/);
+ assert.match(home,/\/projects\/home-run-derby-dashboard.png/);
+ assert.match(home,/\/work\/home-run-derby\//);
+ assert.match(source,/cancelAnimationFrame/);
+ assert.match(source,/prefers-reduced-motion: reduce/);
+ assert.doesNotMatch(source,/<Arrow\b|[←→↑↓↗↘↖↙]/u);
+ const {pitchFrame,swingResult}=await import("../app/derby-demo.mjs");
+ assert.equal(swingResult(.67),"early");assert.equal(swingResult(.68),"hit");assert.equal(swingResult(.88),"hit");assert.equal(swingResult(.89),"late");
+ assert.deepEqual(pitchFrame(-1),pitchFrame(0));assert.deepEqual(pitchFrame(2),pitchFrame(1));
+ for(let i=0;i<=1000;i++){const p=i/1000,f=pitchFrame(p);assert.ok(Number.isFinite(f.scale));assert.equal(f.inZone,swingResult(p)==="hit");}
+});
