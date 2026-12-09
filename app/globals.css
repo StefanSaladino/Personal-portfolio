@@ -1476,11 +1476,13 @@ footer a:first-child svg {
 .software-study:hover .study-link{color:#ad3519}
 .editorial-software .other-clients{border-top:1px solid #15151552;padding-top:24px;margin-top:clamp(44px,6vw,100px)}
 .editorial-software .other-clients a{text-decoration:underline;text-underline-offset:5px}
-.editorial-about{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);align-items:center;gap:clamp(36px,7vw,130px);background:#151515}
-.about-portrait{min-width:0}
-.about-portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 35%;display:block;filter:saturate(.72)}
-.about-portrait>p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:15px;color:#dedbd3;font:12px var(--mono)}
-.about-portrait>p span{color:#a6a39d}
+.editorial-about{grid-template-columns:minmax(0,.36fr) minmax(0,1fr);align-items:start;gap:clamp(36px,7vw,130px);background:#151515}
+.about-credit{border-top:1px solid #ffffff45;padding-top:20px;min-width:0}
+.about-credit .eyebrow{font-size:15px;margin-bottom:clamp(24px,4vw,70px)}
+.about-name{font-size:clamp(19px,2vw,34px);font-weight:500;line-height:1.15;letter-spacing:-.04em}
+.about-location{font:12px var(--mono);color:#b0ada7;margin-top:10px}
+.editorial-about .bio{min-width:0}
+.editorial-about .bio h2#about-title{margin-top:0;overflow-wrap:normal}
 .editorial-about .bio>.eyebrow{font-size:clamp(15px,1.25vw,20px);letter-spacing:-.02em}
 .editorial-about .bio h2{font-size:clamp(45px,6.6vw,124px);line-height:.92;margin:clamp(25px,4vw,65px) 0;letter-spacing:-.065em}
 .editorial-about .bio h2 span{color:var(--accent)}
@@ -1499,7 +1501,7 @@ footer a:first-child svg {
 .case-takeaway strong{font-weight:650}
 @supports(animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference) and (min-width:761px){
-  .software-study .study-visual,.about-portrait{animation:editorial-arrival linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+  .software-study .study-visual{animation:editorial-arrival linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
   @keyframes editorial-arrival{from{transform:translateY(35px);opacity:.7}to{transform:translateY(0);opacity:1}}
  }
 }
@@ -1510,10 +1512,11 @@ footer a:first-child svg {
  .software-studies{grid-template-columns:1fr;gap:36px}
  .study-visual{padding:18px;aspect-ratio:1.48}
  .editorial-about{grid-template-columns:1fr;gap:34px}
- .about-portrait img{aspect-ratio:4/4.5;max-height:600px}
  .contact h2{font-size:clamp(45px,12vw,90px)}
  .case-study .system-flow{grid-template-columns:1fr;gap:0;padding-left:12px}
  .case-study .system-node{border-top:0;border-left:1px solid #ff582e80;padding:14px 0 14px 20px}
  .system-node .node-light{top:21px;left:-5px}
  .case-story article{grid-template-columns:1fr;gap:20px}
 }
+
+@media(max-width:760px),(max-aspect-ratio:4/5){.editorial-about{padding-block:clamp(52px,10vw,80px);gap:32px}.about-credit .eyebrow{margin-bottom:16px}.about-credit{padding-top:15px}.editorial-about .bio h2#about-title{font-size:clamp(43px,11vw,76px)}}

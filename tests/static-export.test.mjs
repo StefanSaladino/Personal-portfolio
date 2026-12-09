@@ -191,3 +191,5 @@ test("editorial portfolio retains case studies and eliminates directional link i
   assert.doesNotMatch(caseSource, /className="case-principles"/);
   assert.match(caseSource,/case-takeaway/);
 });
+
+test("About never uses a homepage screenshot as a portrait",async()=>{const home=await readFile(path.join(out,"index.html"),"utf8");const section=home.match(/<section[^>]*id="about"[\s\S]*?<\/section>/)?.[0];assert.ok(section);assert.match(section,/about-credit/);assert.doesNotMatch(section,/stefan-saladino\.jpg|about-portrait/);});

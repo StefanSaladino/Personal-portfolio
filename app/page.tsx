@@ -65,12 +65,12 @@ export default function Home() {
           </div>
         </section>
         <section className="about editorial-about" id="about" aria-labelledby="about-title">
-          <div className="about-portrait">
-            <img src="/work-media/stefan-saladino.jpg" alt="Stefan Saladino" loading="lazy" decoding="async" />
-            <p>Stefan Saladino <span>Maple, Ontario</span></p>
+          <div className="about-credit">
+            <p className="eyebrow">The person behind the work</p>
+            <p className="about-name">Stefan Saladino</p>
+            <p className="about-location">Maple, Ontario</p>
           </div>
           <div className="bio">
-            <p className="eyebrow">The person behind the work</p>
             <h2 id="about-title">I like to see things through<span>.</span></h2>
             <p className="about-intro">I’m a full-stack developer and the founder of <a href="https://boomerautomation.com/" target="_blank" rel="noreferrer" data-analytics-event="client_site_visit" data-analytics-label="Boomer Automation">Boomer Automation</a>.</p>
             <div id="capabilities">
