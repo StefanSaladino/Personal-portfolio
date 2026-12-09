@@ -14,7 +14,7 @@ import { createStyleCache, visibleLayers, scopeFor, createPaintCache } from "./c
 import { createNativeShot } from "./cinema/native-shot.mjs";
 import styles from "./CrmScene.module.css";
 
-const PHOTO="/software-media/crm/monolith.webp";
+const PHOTO="/software-media/crm/monolith-display.webp";
 const BASEBALL="https://cdn.stocksnap.io/img-thumbs/960w/baseball-ball_TXQJEEV01S.jpg";
 const DERBY_VIDEO="/software-media/derby/swing.mp4";
 const TOP="112,175 273,126 717,172 581,235";
@@ -290,10 +290,10 @@ export default function CrmScene() {
  },[]);
 
  return (
-  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-12-native-video">
+  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-12-image-clarity">
    <div ref={stage} className={styles.stage}>
     <div className={styles.visual} ref={visual} aria-hidden="true">
-     <img ref={photo} className={styles.assembled} src={PHOTO} width={800} height={450} alt="" decoding="async"/>
+     <img ref={photo} className={styles.assembled} src={PHOTO} width={2400} height={1350} alt="" decoding="async"/>
      <svg className={styles.exploded} viewBox="0 0 836 470" preserveAspectRatio="none" focusable="false">
       <defs>
        <clipPath id="crm-top-photo"><polygon points={TOP}/></clipPath>

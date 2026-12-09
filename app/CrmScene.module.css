@@ -415,3 +415,13 @@
 .stage[data-cinema-ready="true"] .trainingFilm video{filter:none;transform:none}
 .stage[data-cinema-ready="true"] .swingFilm::after{background:radial-gradient(ellipse at 50% 50%,#08101912 35%,#08101955 72%,#070b11bd 100%)}
 .stage[data-cinema-ready="true"] .trainingFilm::after{background:linear-gradient(0deg,#090a0bc4,#090a0b18 28%,#090a0b18 74%,#090a0b63)}
+
+/* Image clarity: native-resolution screen captures, less glass diffusion and
+   no persistent raster promotion on the monolith. No changes to camera paths. */
+.stage[data-cinema-ready="true"] .visual{will-change:auto}
+.assembled,.exploded,.deviceScreen img,.topScreen img,.topStaticPhone img{image-rendering:auto}
+.deviceScreen img,.topScreen img{filter:none;transform:none;will-change:auto}
+.deviceScreen,.deviceBody,.deviceGlass{will-change:auto}
+.deviceGlass{background:linear-gradient(124deg,#ffffff0b,transparent 23%,transparent 83%,#ffffff04)}
+.noteReceive{backdrop-filter:none;-webkit-backdrop-filter:none}
+.deviceScreen{text-rendering:optimizeLegibility}
