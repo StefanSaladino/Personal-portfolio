@@ -158,41 +158,33 @@ test("contains no backend or hosting starter scaffold", async () => {
 });
 
 
-test("exports Beyond the Surface with genuine project imagery and accessible content", async () => {
-  const [homepage, component, css] = await Promise.all([
-    readFile(path.join(out, "index.html"), "utf8"),
-    readFile(path.join(root, "app/CinematicOpening.tsx"), "utf8"),
-    readFile(path.join(root, "app/CinematicOpening.module.css"), "utf8"),
-    access(path.join(out, "projects/oltre-opening.webp")),
-  ]);
-  assert.match(homepage, /id="opening-title"/);
-  assert.match(homepage, /Ideas made/);
-  assert.match(homepage, /Explore my work/);
-  assert.match(homepage, /\/projects\/oltre-opening.webp/);
-  assert.doesNotMatch(homepage, /stefan-face.webp|signal-core/);
-  assert.match(component, /prefers-reduced-motion: reduce/);
-  assert.match(component, /cancelAnimationFrame/);
-  assert.match(css, /position:sticky/);
-  assert.match(css, /preserve-3d/);
-  assert.match(css, /@media\(max-width:820px\)/);
-  assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
-});
-
-
-test("ships local Three.js cinema renderer with an accessible CSS fallback", async()=>{
- const [component,scene,css]=await Promise.all([
-  readFile(path.join(root,"app/CinematicOpening.tsx"),"utf8"),
-  readFile(path.join(out,"cinema/opening-scene.mjs"),"utf8"),
-  readFile(path.join(root,"app/CinematicOpening.module.css"),"utf8"),
-  access(path.join(out,"cinema/vendor/three.module.js")),
-  access(path.join(out,"cinema/vendor/three.core.js")),
-  access(path.join(out,"cinema/vendor/LICENSE")),
+test("exports the film-first opening and original media",async()=>{
+ const [homepage,component,css,scene]=await Promise.all([
+ readFile(path.join(out,"index.html"),"utf8"),
+ readFile(path.join(root,"app/CinematicOpening.tsx"),"utf8"),
+ readFile(path.join(root,"app/CinematicOpening.module.css"),"utf8"),
+ readFile(path.join(out,"cinema/opening-scene.mjs"),"utf8"),
+ access(path.join(out,"cinema/oltre-apertura.jpg")),
+ access(path.join(out,"cinema/oltre-apertura.mp4")),
+ access(path.join(out,"cinema/vendor/three.module.js")),
+ access(path.join(out,"cinema/vendor/three.core.js")),
+ access(path.join(out,"cinema/vendor/LICENSE")),
  ]);
+ assert.match(homepage,/id="opening-title"/);
+ assert.match(homepage,/Ideas made/);
+ assert.match(homepage,/Explore my work/);
+ assert.match(homepage,/\/cinema\/oltre-apertura.jpg/);
+ assert.doesNotMatch(homepage,/stefan-face.webp|signal-core|oltre-opening.webp/);
+ assert.match(component,/playsInline/);
+ assert.match(component,/prefers-reduced-motion: reduce/);
+ assert.match(component,/cancelAnimationFrame/);
+ assert.match(component,/Pause film/);
+ assert.match(css,/position:sticky/);
+ assert.match(css,/preserve-3d/);
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
  assert.match(scene,/new THREE\.PerspectiveCamera/);
- assert.match(scene,/new THREE\.WebGLRenderer/);
- assert.match(scene,/new THREE\.BoxGeometry/);
+ assert.match(scene,/new THREE\.VideoTexture/);
  assert.match(scene,/webglcontextlost/);
  assert.match(component,/webpackIgnore: true/);
  assert.match(component,/removeAttribute\("data-webgl"\)/);
- assert.match(css,/data-webgl=true/);
 });

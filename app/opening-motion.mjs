@@ -1,22 +1,21 @@
-// A single reversible camera track. No timers, scroll interception or independent animation clocks.
-// Camera values are viewport-relative; depth offsets use the exhibit's own local coordinate space.
-const clamp=(x)=>Math.max(0,Math.min(1,x));
-const smooth=(x)=>{x=clamp(x);return x*x*(3-2*x)};
-const mix=(a,b,t)=>a+(b-a)*t;
-export const TRACK=[
- // p, screen width ratio, horizontal position (vw), vertical position (vh), yaw, pitch, separation, ambient opacity
- [0,1.24,0,0,0,0,0,0],
- [.12,1.04,3,-1,-2,0,0,.10],
- [.36,.63,19,-3,-14,5,0,.76],
- [.62,.59,18,-1,-23,9,1,1],
- [.79,.62,17,0,-12,3,.58,1],
- [1,.73,0,-3,0,0,0,1],
-];
+// P05/06: one reversible sequence, shared by DOM and the optional GPU camera.
+const clamp=v=>Math.max(0,Math.min(1,v));
+const ease=v=>{v=clamp(v);return v*v*(3-2*v)};
+const phase=(p,a,b)=>ease((p-a)/(b-a));
+export const TRACK=[0,.12,.28,.42,.63,.80,1];
 export function openingFrame(progress,mobile=false){
- const p=clamp(progress);let i=0;while(i<TRACK.length-2&&p>TRACK[i+1][0])i++;
- const a=TRACK[i],b=TRACK[i+1],q=smooth((p-a[0])/(b[0]-a[0])),v=a.map((x,j)=>mix(x,b[j],q));
- const [_,scale,x,y,yaw,pitch,split,ambient]=v;
- return {scale:mobile?mix(1.52,.84,smooth(p/.38))+.10*smooth((p-.8)/.2):scale,
-  x:mobile?0:x,y:mobile?mix(-6,-15,smooth(p/.36)):y,yaw:mobile?yaw*.45:yaw,pitch:mobile?pitch*.65:pitch,split,ambient,
-  shade:1-smooth((p-.14)/.35),copy:1-smooth((p-.78)/.22),exit:smooth((p-.8)/.2)};
+ const p=clamp(progress),arrive=phase(p,0,.23),show=phase(p,.10,.28),peel=phase(p,.34,.66),travel=phase(p,.46,.81),finish=phase(p,.82,1);
+ const aperture=phase(p,.05,.29)*(1-phase(p,.36,.64));
+ return {
+  intro:1-phase(p,.035,.19),introLift:phase(p,.035,.19),
+  aperture,zoom:1+.045*arrive+.46*travel,
+  project:show*(1-phase(p,.52,.73)),peel,
+  titleZ:peel*(mobile?460:820),detailZ:peel*(mobile?170:390),
+  titleX:peel*(mobile?-10:-24),detailY:peel*38,
+  light:phase(p,.18,.45)*(1-phase(p,.66,.89)),
+  shade:1-.63*show+.42*travel,finish,
+  fov:42-10*arrive+14*travel,
+  yaw:Math.sin(peel*Math.PI)*(mobile?2:5),
+  credit:1-finish,progress:p
+ };
 }

@@ -318,3 +318,7 @@ footer { min-height: 80px; padding: 0 clamp(24px, 4.2vw, 76px); display: flex; j
 .opening-navigation header nav a{color:#d7d2ca}
 .opening-navigation [role=dialog]{background:#101010;color:#eeeae1}
 .opening-navigation [role=dialog]::before{display:none}
+
+/* Film-first opening: horizontal clipping without creating a sticky scroll container. */
+@supports(overflow:clip){body:has([data-pass="p05-p06"]){overflow-x:clip}}
+body:has([data-pass="p05-p06"]) .opening-navigation header{background:#101512bf;border-bottom-color:#f5f1e81a}
