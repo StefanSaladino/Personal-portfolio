@@ -38,16 +38,6 @@ export default function Home() {
 
       <CinematicOpening />
 
-      <div className="ticker" aria-label="Core technologies">
-        <div className="ticker-track">
-          <span>React</span><i /><span>TypeScript</span><i /><span>Fastify</span><i />
-          <span>PostgreSQL</span><i /><span>Supabase</span><i /><span>Phaser</span><i />
-          <span aria-hidden="true">React</span><i aria-hidden="true" /><span aria-hidden="true">TypeScript</span><i aria-hidden="true" />
-          <span aria-hidden="true">Fastify</span><i aria-hidden="true" /><span aria-hidden="true">PostgreSQL</span><i aria-hidden="true" />
-          <span aria-hidden="true">Supabase</span><i aria-hidden="true" /><span aria-hidden="true">Phaser</span><i aria-hidden="true" />
-        </div>
-      </div>
-
       <section className="work-intro" id="work">
         <div><p className="section-index">01 / Selected work</p><h2>A few things<br />I&apos;ve built.</h2></div>
         <p className="section-lede">My work ranges from a private CRM and website-auditing platform to a published fitness PWA, a browser baseball game, a shared mobile app and websites for working businesses.</p>

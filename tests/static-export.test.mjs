@@ -158,20 +158,22 @@ test("contains no backend or hosting starter scaffold", async () => {
 });
 
 
-test("exports the photographic opening with immediate accessible content", async () => {
+test("exports Beyond the Surface with genuine project imagery and accessible content", async () => {
   const [homepage, component, css] = await Promise.all([
     readFile(path.join(out, "index.html"), "utf8"),
     readFile(path.join(root, "app/CinematicOpening.tsx"), "utf8"),
     readFile(path.join(root, "app/CinematicOpening.module.css"), "utf8"),
-    access(path.join(out, "portraits/stefan-face.webp")),
+    access(path.join(out, "projects/oltre-opening.webp")),
   ]);
   assert.match(homepage, /id="opening-title"/);
-  assert.match(homepage, /I build what I imagine/);
+  assert.match(homepage, /Ideas made/);
   assert.match(homepage, /Explore my work/);
-  assert.match(homepage, /\/portraits\/stefan-face.webp/);
-  assert.doesNotMatch(homepage, /signal-core/);
+  assert.match(homepage, /\/projects\/oltre-opening.webp/);
+  assert.doesNotMatch(homepage, /stefan-face.webp|signal-core/);
   assert.match(component, /prefers-reduced-motion: reduce/);
   assert.match(component, /cancelAnimationFrame/);
+  assert.match(css, /position:sticky/);
+  assert.match(css, /preserve-3d/);
   assert.match(css, /@media\(max-width:820px\)/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
 });

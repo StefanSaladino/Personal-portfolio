@@ -311,7 +311,7 @@ footer { min-height: 80px; padding: 0 clamp(24px, 4.2vw, 76px); display: flex; j
   html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }.reveal { opacity: 1; transform: none; }
 }
 
-/* P02: monochrome home opening only. Other routes retain the existing header. */
+/* P03: Beyond the Surface navigation; other routes retain their header. */
 .opening-navigation header{background:#080808d9;border-bottom-color:#ffffff15;box-shadow:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .opening-navigation header>a>span:first-child{display:none}
 .opening-navigation header>a>span:last-child,.opening-navigation header>a b{color:#eeeae1}

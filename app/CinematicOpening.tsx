@@ -1,84 +1,63 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
-
-import { useEffect, useRef } from "react";
+import { useEffect,useRef } from "react";
+import { openingFrame } from "./opening-motion.mjs";
 import styles from "./CinematicOpening.module.css";
 
-export default function CinematicOpening() {
-  const root = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    let frame = 0, x = 0, y = 0, tx = 0, ty = 0, progress = 0, targetProgress = 0;
-    let visible = true;
-    const reset = () => {
-      x = y = tx = ty = progress = targetProgress = 0;
-      el.style.setProperty("--opening-x", "0");
-      el.style.setProperty("--opening-y", "0");
-      el.style.setProperty("--opening-progress", "0");
-    };
-    const tick = () => {
-      frame = 0;
-      if (reduce.matches || !visible || document.hidden) return;
-      x += (tx-x)*.16; y += (ty-y)*.16; progress += (targetProgress-progress)*.22;
-      el.style.setProperty("--opening-x", x.toFixed(4));
-      el.style.setProperty("--opening-y", y.toFixed(4));
-      el.style.setProperty("--opening-progress", progress.toFixed(4));
-      if (Math.abs(x-tx)+Math.abs(y-ty)+Math.abs(progress-targetProgress)>.001) schedule();
-    };
-    const schedule = () => { if (!frame && !reduce.matches && visible && !document.hidden) frame = requestAnimationFrame(tick); };
-    const scroll = () => {
-      targetProgress = Math.max(0,Math.min(1,-el.getBoundingClientRect().top / Math.max(1,el.clientHeight)));
-      schedule();
-    };
-    const move = (event: PointerEvent) => {
-      if (!fine.matches || reduce.matches || event.pointerType === "touch") return;
-      const b = el.getBoundingClientRect();
-      tx = Math.max(-1,Math.min(1,(event.clientX-b.left)/b.width*2-1));
-      ty = Math.max(-1,Math.min(1,(event.clientY-b.top)/b.height*2-1));
-      schedule();
-    };
-    const leave = () => { tx=ty=0; schedule(); };
-    const policy = () => { cancelAnimationFrame(frame); frame=0; if (reduce.matches) reset(); else scroll(); };
-    const visibility = () => { if(document.hidden){cancelAnimationFrame(frame);frame=0;} else scroll(); };
-    const observer = new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)scroll();else{cancelAnimationFrame(frame);frame=0;}});
-    observer.observe(el);
-    window.addEventListener("scroll",scroll,{passive:true});
-    window.addEventListener("resize",scroll,{passive:true});
-    el.addEventListener("pointermove",move,{passive:true});
-    el.addEventListener("pointerleave",leave);
-    reduce.addEventListener("change",policy);
-    fine.addEventListener("change",leave);
-    document.addEventListener("visibilitychange",visibility);
-    policy();
-    return () => {
-      cancelAnimationFrame(frame); observer.disconnect();
-      window.removeEventListener("scroll",scroll);window.removeEventListener("resize",scroll);
-      el.removeEventListener("pointermove",move);el.removeEventListener("pointerleave",leave);
-      reduce.removeEventListener("change",policy);fine.removeEventListener("change",leave);
-      document.removeEventListener("visibilitychange",visibility);
-    };
-  }, []);
+const capture="/projects/oltre-opening.webp";
+const panels=["top","middle","bottom"] as const;
 
-  return (
-    <section className={styles.opening} id="top" ref={root} aria-labelledby="opening-title">
-      <div className={styles.stage}>
-        <div className={styles.ambient} aria-hidden="true" />
-        <h1 id="opening-title" className={styles.name}>
-          <span>Stefan</span><span>Saladino</span>
-        </h1>
-        <div className={styles.portrait} aria-hidden="true">
-          <img src="/portraits/stefan-face.webp" width={360} height={463} alt="" fetchPriority="high" decoding="async" />
-        </div>
-        <div className={styles.copy}>
-          <p className={styles.statement}>I build what I imagine.</p>
-          <p className={styles.role}>Software engineer. Founder. Creative technologist.</p>
-          <a className={styles.cta} href="#work">Explore my work <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-        </div>
-        <a className={styles.scroll} href="#work" aria-label="Scroll to selected work"><span aria-hidden="true">↓</span></a>
-      </div>
-    </section>
-  );
+export default function CinematicOpening(){
+ const root=useRef<HTMLElement>(null), stage=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  const el=root.current,view=stage.current;if(!el||!view)return;
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)"),mobile=matchMedia("(max-width: 820px)"),pointer=matchMedia("(hover:hover) and (pointer:fine)");
+  let raf=0,visible=true,tx=0,ty=0,x=0,y=0,previous=0;
+  const prop=(key:string,value:number)=>view.style.setProperty("--"+key,value.toFixed(5));
+  const request=()=>{if(!raf&&visible&&!document.hidden&&!reduced.matches)raf=requestAnimationFrame(draw)};
+  function draw(now:number){
+   raf=0;if(!visible||document.hidden||reduced.matches)return;
+   const dt=previous?Math.min(48,now-previous):16;previous=now;
+   const ease=1-Math.exp(-dt/115);x+=(tx-x)*ease;y+=(ty-y)*ease;
+   const distance=Math.max(1,el.offsetHeight-view.offsetHeight);
+   const progress=Math.max(0,Math.min(1,-el.getBoundingClientRect().top/distance));
+   const s=openingFrame(progress,mobile.matches);
+   Object.entries(s).forEach(([k,v])=>prop(k,v));prop("pointer-x",x);prop("pointer-y",y);
+   if(Math.abs(tx-x)+Math.abs(ty-y)>.003)request();else previous=0;
+  }
+  const move=(e:PointerEvent)=>{if(!pointer.matches||e.pointerType==="touch"||reduced.matches)return;const r=view.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1));ty=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));request()};
+  const leave=()=>{tx=ty=0;request()};
+  const reset=()=>{cancelAnimationFrame(raf);raf=0;previous=0;tx=ty=x=y=0;el.toggleAttribute("data-still",reduced.matches);if(reduced.matches){Object.entries(openingFrame(.36,mobile.matches)).forEach(([k,v])=>prop(k,v));prop("pointer-x",0);prop("pointer-y",0)}else request()};
+  const visibility=()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;previous=0}else request()};
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)request();else{cancelAnimationFrame(raf);raf=0;previous=0}});
+  observer.observe(el);
+  window.addEventListener("scroll",request,{passive:true});window.addEventListener("resize",request,{passive:true});
+  view.addEventListener("pointermove",move,{passive:true});view.addEventListener("pointerleave",leave);
+  reduced.addEventListener("change",reset);mobile.addEventListener("change",reset);pointer.addEventListener("change",leave);
+  document.addEventListener("visibilitychange",visibility);reset();
+  return()=>{cancelAnimationFrame(raf);observer.disconnect();window.removeEventListener("scroll",request);window.removeEventListener("resize",request);view.removeEventListener("pointermove",move);view.removeEventListener("pointerleave",leave);reduced.removeEventListener("change",reset);mobile.removeEventListener("change",reset);pointer.removeEventListener("change",leave);document.removeEventListener("visibilitychange",visibility)};
+ },[]);
+ return (
+  <section id="top" ref={root} className={styles.opening} aria-labelledby="opening-title" data-opening="beyond-the-surface">
+   <div ref={stage} className={styles.stage}>
+    <div className={styles.room} aria-hidden="true"/>
+    <div className={styles.camera} aria-hidden="true">
+     <div className={styles.exhibit}>
+      <div className={styles.substrate}/>
+      <div className={styles.complete}><img src={capture} alt="" width={1440} height={900} fetchPriority="high" decoding="async"/></div>
+      {panels.map((part,i)=><div key={part} className={styles.panel} data-part={part} style={{"--part":i} as React.CSSProperties}><img src={capture} alt="" width={1440} height={900} decoding="async"/></div>)}
+      <div className={styles.rim}/>
+     </div>
+    </div>
+    <div className={styles.shade} aria-hidden="true"/>
+    <div className={styles.copy}>
+     <h1 id="opening-title">Ideas made<br/>tangible.</h1>
+     <p>Stefan Saladino. Software engineering<br className={styles.desktopBreak}/> &amp; digital experiences.</p>
+     <a href="#work" className={styles.cta}>Explore my work <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div className={styles.credit}>OLTRE — Creative website study</div>
+    <a className={styles.scroll} href="#work" aria-label="Go to selected work"><span aria-hidden="true">↓</span></a>
+   </div>
+  </section>
+ );
 }
