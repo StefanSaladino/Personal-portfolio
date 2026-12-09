@@ -4,13 +4,14 @@ import { useEffect, useRef } from "react";
 import { mountCinema } from "./cinema/lifecycle.mjs";
 import { crmFrame } from "./cinema/crm-motion.mjs";
 import { bridgeFrame } from "./cinema/bridge-motion.mjs";
-import { derbyFrame, filmSeek, filmWeights } from "./cinema/derby-motion.mjs";
+import { derbyFrame, filmWeights } from "./cinema/derby-motion.mjs";
 import { revealFrame } from "./cinema/reveal-motion.mjs";
 import { collabFrame } from "./cinema/collab-motion.mjs";
 import { syncFrame, DEMO_NOTE } from "./cinema/sync-motion.mjs";
 import { topFrame } from "./cinema/top-motion.mjs";
 import { progressFrame, EXAMPLE_SET, setMetrics } from "./cinema/progress-motion.mjs";
-import { createStyleCache, visibleLayers, shouldSeek, scopeFor, createSeekGate, createPaintCache } from "./cinema/render-budget.mjs";
+import { createStyleCache, visibleLayers, scopeFor, createPaintCache } from "./cinema/render-budget.mjs";
+import { createNativeShot } from "./cinema/native-shot.mjs";
 import styles from "./CrmScene.module.css";
 
 const PHOTO="/software-media/crm/monolith.webp";
@@ -198,20 +199,14 @@ export default function CrmScene() {
   const scoped={stage:createStyleCache(screen.style),derby:createStyleCache((find(styles.derbyWorld)??screen).style),product:createStyleCache((find(styles.productReveal)??screen).style),collab:createStyleCache((find(styles.collabWorld)??screen).style)};
   const stylesCache={set(key:string,value:string|number){return scoped[scopeFor(key)].set(key,value);},clear(){Object.values(scoped).forEach(cache=>cache.clear());}};
   const paintCache=createPaintCache({assembled:find(styles.assembled),exploded:find(styles.exploded),derby:find(styles.derbyWorld),flare:find(styles.matchLight),film:find(styles.swingFilm),arrival:find(styles.baseball),macro:find(styles.macroBall),gym:find(styles.gymBackdrop),training:find(styles.trainingFilm),warm:find(styles.deviceWarm),product:find(styles.productReveal),collab:find(styles.collabWorld)});
-  const derbyGate=createSeekGate(),trainingGate=createSeekGate();
   let lastSpread:number|undefined;
   let alive=true,loaded=false,stop:(()=>void)|undefined;
-  let invalidate:(()=>void)|undefined,filmReady=false,requested=false;
-  let trainingReady=false,trainingRequested=false;
-  const liftReady=()=>{trainingReady=!!training&&training.readyState>=2;invalidate?.();};
-  const liftFailed=()=>{trainingReady=false;invalidate?.();};
-  training?.addEventListener("loadeddata",liftReady);training?.addEventListener("seeked",liftReady);training?.addEventListener("error",liftFailed);
-  const videoReady=()=>{filmReady=clip.readyState>=2;invalidate?.();};
-  const videoFailed=()=>{filmReady=false;invalidate?.();};
-  clip.addEventListener("loadeddata",videoReady);clip.addEventListener("seeked",videoReady);clip.addEventListener("error",videoFailed);
+  let invalidate:(()=>void)|undefined,requested=false,trainingRequested=false;
+  const derbyShot=createNativeShot(clip,()=>invalidate?.());
+  const trainingShot=training?createNativeShot(training,()=>invalidate?.()):null;
   const reset=()=>{
-   stylesCache.clear();paintCache.clear();derbyGate.reset();trainingGate.reset();lastSpread=undefined;
-   invalidate=undefined;clip.pause();training?.pause();
+   stylesCache.clear();paintCache.clear();derbyShot.reset();trainingShot?.reset();lastSpread=undefined;
+   invalidate=undefined;
    plates.forEach(plate=>plate.removeAttribute("transform"));
   };
   const sync=()=>{
@@ -253,21 +248,22 @@ export default function CrmScene() {
        stylesCache.set("--exit",String(state.exit));
        for(const [key,value] of Object.entries({"--push":bridge.push,"--out":bridge.out,"--flare":bridge.flare,"--night":bridge.night,"--lamps":bridge.lamps,"--ball":bridge.ball,"--derby-title":bridge.title,"--light-x":bridge.lightX+"%","--light-y":bridge.lightY+"%","--approach":bridge.approach}))stylesCache.set(key,String(value));
        if(bridge.cut>.35&&!requested){requested=true;clip.preload="auto";clip.load();}
-       if(derby.q>=.10&&derby.q<=.93){
-        const target=filmSeek(derby.filmTime,clip.duration);
-        if(target!==null&&shouldSeek(derby.q,.10,.93,clip,target)&&(compact||derbyGate.allow(()=>invalidate?.()))){try{clip.currentTime=target;}catch{filmReady=false;}}
-       }
-       const weights=filmWeights(derby,filmReady&&!clip.error);
        if(training&&top.q>.6&&!trainingRequested){trainingRequested=true;training.preload="auto";training.load();}
-       if(training&&workout.q>=.025&&workout.q<=.44){
-        const target=filmSeek(workout.filmTime,training.duration);
-        if(target!==null&&shouldSeek(workout.q,.025,.44,training,target)&&(compact||trainingGate.allow(()=>invalidate?.()))){try{training.currentTime=target;}catch{trainingReady=false;}}
-       }
-       const liftOpacity=trainingReady&&!training?.error?workout.film:0;
+       // Scroll only controls shot visibility. Video decoding follows its own clock.
+       const derbyActive=derby.q>=.13&&derby.q<.92;
+       const trainingActive=workout.q>=.04&&workout.q<.43;
+       const filmReady=derbyActive&&derbyShot.ready();
+       const weights=filmWeights(derby,filmReady);
+       const liftOpacity=trainingActive&&trainingShot?.ready()?workout.film:0;
        const layers=visibleLayers({out:bridge.out,blend:state.blend,night:bridge.night,flare:bridge.flare,productRadius:reveal.radius,productSurface:reveal.surface,departure:collab.departure,world:collab.world,film:weights.film,arrival:weights.arrival*bridge.ball,macro:weights.macro,gym:top.gym,training:liftOpacity,topDeparture:top.departure});
+       // Keep the video element renderable during startup, even while its opacity is zero.
+       layers.film=derbyActive;
+       layers.training=trainingActive;
        for(const [key,value] of Object.entries(layers)){stylesCache.set("--paint-"+key,value?"visible":"hidden");paintCache.set(key,value);}
        paintCache.set("product",reveal.visible&&collab.departure<1);
        paintCache.set("collab",collab.visible&&collab.world>0);
+       derbyShot.setActive(derbyActive);
+       trainingShot?.setActive(trainingActive);
        for(const [key,value] of Object.entries({"--training-film":liftOpacity,"--progress-copy":workout.copy,"--progress-detail":workout.detail,"--progress-history":workout.history,"--progress-metric":workout.metric,"--progress-compete":workout.competition,"--progress-scale":workout.phoneScale,"--progress-phone":workout.phoneDim,"--progress-link":workout.link?"visible":"hidden","--progress-visible":workout.copy>0?"visible":"hidden"}))stylesCache.set(key,String(value));
        for(const [key,value] of Object.entries({"--top-departure":top.departure,"--top-gym":top.gym,"--top-travel":top.travel,"--top-yaw":top.yaw+"deg","--top-screen":top.screen,"--top-copy":top.copy,"--top-link":top.link&&workout.copy<.1?"visible":"hidden","--top-scale":top.scale,"--top-dx":top.dx+"vw","--top-dy":top.dy+"svh","--top-tilt":top.tilt+"deg","--top-visible":top.copy>0?"visible":"hidden"}))stylesCache.set(key,String(value));
        for(const [key,value] of Object.entries({"--sync-compose":syncShot.compose,"--sync-sent":syncShot.sent,"--sync-received":syncShot.received,"--sync-seen":syncShot.seen,"--sync-pulse":syncShot.pulse,"--sync-x":syncShot.x+"%","--sync-y":syncShot.y+"%","--sync-focus":syncShot.focus,"--sync-caption":syncShot.caption,"--sync-sender":syncShot.senderLight,"--sync-recipient":syncShot.recipientLight}))stylesCache.set(key,String(value));
@@ -289,13 +285,12 @@ export default function CrmScene() {
    alive=false;stop?.();reset();root.removeAttribute("data-motion");
    image.removeEventListener("load",ready);image.removeEventListener("error",failure);
    reduce.removeEventListener("change",sync);short.removeEventListener("change",sync);
-   clip.removeEventListener("loadeddata",videoReady);clip.removeEventListener("seeked",videoReady);clip.removeEventListener("error",videoFailed);clip.pause();
-   training?.removeEventListener("loadeddata",liftReady);training?.removeEventListener("seeked",liftReady);training?.removeEventListener("error",liftFailed);training?.pause();
+   derbyShot.dispose();trainingShot?.dispose();
   };
  },[]);
 
  return (
-  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-12-performance-2">
+  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-12-native-video">
    <div ref={stage} className={styles.stage}>
     <div className={styles.visual} ref={visual} aria-hidden="true">
      <img ref={photo} className={styles.assembled} src={PHOTO} width={800} height={450} alt="" decoding="async"/>

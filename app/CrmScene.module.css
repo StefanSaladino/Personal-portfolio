@@ -408,3 +408,10 @@
  .stage[data-cinema-ready="true"] .trainingFilm{will-change:auto}
  .stage[data-cinema-ready="true"] .visual{will-change:transform}
 }
+
+/* Native playback: leave video on its hardware-friendly compositing path.
+   Existing vignette overlays retain the dark editorial color treatment. */
+.stage[data-cinema-ready="true"] .swingVideo,
+.stage[data-cinema-ready="true"] .trainingFilm video{filter:none;transform:none}
+.stage[data-cinema-ready="true"] .swingFilm::after{background:radial-gradient(ellipse at 50% 50%,#08101912 35%,#08101955 72%,#070b11bd 100%)}
+.stage[data-cinema-ready="true"] .trainingFilm::after{background:linear-gradient(0deg,#090a0bc4,#090a0b18 28%,#090a0b18 74%,#090a0b63)}
