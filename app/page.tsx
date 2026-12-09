@@ -4,8 +4,6 @@ import { usePortfolioAnalytics } from "./Analytics";
 import SiteHeader from "./SiteHeader";
 import Showcase from "./Showcase";
 import SoftwareHandoff from "./SoftwareHandoff";
-import CrmExperience from "./CrmExperience";
-import DerbyExperience from "./DerbyExperience";
 import { Mark } from "./Icons";
 import { cases } from "./projects";
 
@@ -41,15 +39,24 @@ export default function Home() {
         </aside>
         <section id="software" className="software editorial-software" aria-labelledby="software-title">
           <SoftwareHandoff />
-          <CrmExperience />
-          <DerbyExperience />
           <div className="software-studies">
-            {cases.slice(2).map(([name, category, path], i) => (
+            {cases.map(([name, category, path], i) => (
               <a className={"software-study study-" + path} key={path} href={"/work/" + path + "/"} data-analytics-event="case_study_open" data-analytics-label={name}>
                 <div className="study-visual">
-                  <img src={["/projects/collaborative-pwa-private-blurred.png", "/projects/top-set-active-workout.jpeg"][i]} alt={name + " product interface"} loading="lazy" decoding="async" />
+                  {i === 0 ? (
+                    <div className="architecture-art" aria-hidden="true">
+                      <div className="architecture-center">Client workspace</div>
+                      <div className="architecture-pair"><span>Organization A</span><span>Organization B</span></div>
+                      <div className="architecture-base">Isolated data · shared platform</div>
+                      <small>Conceptual architecture / private product</small>
+                    </div>
+                  ) : (
+                    <img src={["", "/projects/home-run-derby-dashboard.png", "/projects/collaborative-pwa-private-blurred.png", "/projects/top-set-active-workout.jpeg"][i]} alt={name + " product interface"} loading="lazy" decoding="async" />
+                  )}
                 </div>
                 <div className="study-copy"><p className="study-category">{category}</p><h3>{name}</h3><p>{[
+                  "A private operating system for client relationships, website intelligence and permission-aware workflows.",
+                  "A browser game where player progression, gameplay and saved profiles share the same rules.",
                   "A shared mobile space built around real-time updates and carefully defined privacy boundaries.",
                   "A published lifting-first fitness app designed for durable workout logging and fair competition."
                 ][i]}</p><span className="study-link">Read case study</span></div>
