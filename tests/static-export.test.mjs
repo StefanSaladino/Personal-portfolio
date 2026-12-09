@@ -231,3 +231,17 @@ test("links to the complete Boomer Automation design library outside the reel",a
   assert.match(library,/data-analytics-event="concept_visit"/);
   assert.doesNotMatch(library,/[←→↑↓↗↘↖↙]/u);
 });
+
+test("CRM is a standalone interactive architecture demonstration",async()=>{
+ const home=await readFile(path.join(out,"index.html"),"utf8");
+ const source=await readFile(path.join(root,"app/CrmExperience.tsx"),"utf8");
+ assert.match(home,/data-experience="crm-layers"/);
+ assert.match(home,/Try the permission boundary/);
+ assert.match(home,/Illustrative system cutaway/);
+ assert.match(home,/\/work\/boomer-automation-crm\//);
+ assert.match(source,/setExpanded/);
+ assert.match(source,/prefers-reduced-motion: reduce/);
+ assert.doesNotMatch(source,/<Arrow\b|[←→↑↓↗↘↖↙]/u);
+ const {accessExample}=await import("../app/crm-demo.mjs");
+ for(const same of [false,true])for(const role of [false,true])assert.equal(accessExample(same,role).allowed,same&&role);
+});
