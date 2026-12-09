@@ -218,3 +218,5 @@ test("software handoff is reversible, accessible and separate from the opening p
     last=value;
   }
 });
+
+test("mobile handoff animates without a pinned scroll track",async()=>{const source=await readFile(path.join(root,"app/SoftwareHandoff.tsx"),"utf8");const css=await readFile(path.join(root,"app/globals.css"),"utf8");const home=await readFile(path.join(out,"index.html"),"utf8");assert.match(home,/data-revision="r02-mobile"/);assert.match(source,/const p = compact\.matches/);assert.doesNotMatch(source,/reduced\.matches\s*\|\|\s*compact\.matches/);assert.match(css,/R02\.1/);});

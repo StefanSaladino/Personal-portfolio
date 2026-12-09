@@ -1554,3 +1554,24 @@ footer a:first-child svg {
  .software-handoff[data-motion=true] .handoff-gate{display:none}
  .software-handoff[data-motion=true] .chapter-lead{transform:none}
 }
+
+/* R02.1: make the film gate visible on phones, not merely a static cut. */
+.handoff-gate{height:50.5%}
+.handoff-stage{border-block:1px solid #34332f}
+.handoff-paper{border-block:0}
+.gate-perforations{height:10px;background:repeating-linear-gradient(90deg,#8c8980 0 13px,transparent 13px 24px);opacity:calc(.5 + .5 * var(--exposure))}
+.gate-top .gate-perforations{bottom:13px}
+.gate-bottom .gate-perforations{top:13px}
+.software-handoff[data-motion=true] .handoff-gate{display:block}
+@media(max-width:760px),(max-aspect-ratio:4/5),(max-height:550px){
+ .software-handoff[data-motion=true]{height:auto}
+ .software-handoff[data-motion=true] .handoff-stage{position:relative}
+ .software-handoff[data-motion=true] .handoff-gate{display:block}
+ .handoff-paper{min-height:clamp(350px,54svh,530px);padding:64px var(--edge) 48px}
+ .software-handoff[data-motion=true] .chapter-lead{transform:translateY(calc(var(--settle) * 12px))}
+ .gate-perforations{inset-inline:var(--edge);height:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .software-handoff[data-motion=true] .handoff-gate{display:none}
+ .software-handoff[data-motion=true] .chapter-lead{transform:none}
+}

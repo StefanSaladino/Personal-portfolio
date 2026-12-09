@@ -16,18 +16,20 @@ export default function SoftwareHandoff() {
     let visible = true, frame = 0, alive = true;
     const draw = () => {
       frame = 0;
-      if (!alive || !visible || document.hidden || reduced.matches || compact.matches) return;
+      if (!alive || !visible || document.hidden || reduced.matches) return;
       const rect = root.getBoundingClientRect();
       const run = Math.max(1, root.offsetHeight - screen.offsetHeight);
       const start = Math.min(240, window.innerHeight * .28);
-      const p = (start - rect.top) / (run + start);
+      const p = compact.matches
+        ? (window.innerHeight * .9 - rect.top) / Math.max(1, window.innerHeight * .64)
+        : (start - rect.top) / (run + start);
       const state = handoffFrame(p);
       screen.style.setProperty("--gate", String(state.gate));
       screen.style.setProperty("--exposure", String(state.exposure));
       screen.style.setProperty("--settle", String(state.settle));
     };
     const request = () => {
-      if (!frame && alive && visible && !document.hidden && !reduced.matches && !compact.matches)
+      if (!frame && alive && visible && !document.hidden && !reduced.matches )
         frame = requestAnimationFrame(draw);
     };
     const reset = () => {
@@ -39,7 +41,7 @@ export default function SoftwareHandoff() {
     };
     const policy = () => {
       reset();
-      if (!reduced.matches && !compact.matches) {
+      if (!reduced.matches) {
         root.setAttribute("data-motion", "true");
         draw();
       }
@@ -69,7 +71,7 @@ export default function SoftwareHandoff() {
   }, []);
 
   return (
-    <div className="software-handoff" ref={track} data-handoff="film-gate">
+    <div className="software-handoff" ref={track} data-handoff="film-gate" data-revision="r02-mobile">
       <div className="handoff-stage" ref={stage}>
         <div className="handoff-paper">
           <div className="chapter-lead">
