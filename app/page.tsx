@@ -3,7 +3,7 @@
 import { usePortfolioAnalytics } from "./Analytics";
 import SiteHeader from "./SiteHeader";
 import Showcase from "./Showcase";
-import { Arrow, Mark } from "./Icons";
+import { Mark } from "./Icons";
 import { cases } from "./projects";
 
 const EMAIL_CODEPOINTS = [
@@ -28,89 +28,68 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Showcase />
-        <section id="software" className="software">
-          <p className="eyebrow">Case studies</p>
-          <h2>
-            Software projects<span>.</span>
-          </h2>
-          <div className="case-list">
+        <section id="software" className="software editorial-software" aria-labelledby="software-title">
+          <div className="chapter-lead">
+            <p className="eyebrow">Behind the interfaces</p>
+            <h2 id="software-title">The work beneath<br />the surface<span>.</span></h2>
+            <p>Design is only the part you see. These are the products, rules and systems I build to make the experience work.</p>
+          </div>
+          <div className="software-studies">
             {cases.map(([name, category, path], i) => (
-              <a
-                key={path}
-                href={"/work/" + path + "/"}
-                data-analytics-event="case_study_open"
-                data-analytics-label={name}
-              >
-                <small>0{i + 1}</small>
-                <h3>{name}</h3>
-                <p>{category}</p>
-                <Arrow />
+              <a className={"software-study study-" + path} key={path} href={"/work/" + path + "/"} data-analytics-event="case_study_open" data-analytics-label={name}>
+                <div className="study-visual">
+                  {i === 0 ? (
+                    <div className="architecture-art" aria-hidden="true">
+                      <div className="architecture-center">Client workspace</div>
+                      <div className="architecture-pair"><span>Organization A</span><span>Organization B</span></div>
+                      <div className="architecture-base">Isolated data · shared platform</div>
+                      <small>Conceptual architecture / private product</small>
+                    </div>
+                  ) : (
+                    <img src={["", "/projects/home-run-derby-dashboard.png", "/projects/collaborative-pwa-private-blurred.png", "/projects/top-set-active-workout.jpeg"][i]} alt={name + " product interface"} loading="lazy" decoding="async" />
+                  )}
+                </div>
+                <div className="study-copy"><p className="study-category">{category}</p><h3>{name}</h3><p>{[
+                  "A private operating system for client relationships, website intelligence and permission-aware workflows.",
+                  "A browser game where player progression, gameplay and saved profiles share the same rules.",
+                  "A shared mobile space built around real-time updates and carefully defined privacy boundaries.",
+                  "A published lifting-first fitness app designed for durable workout logging and fair competition."
+                ][i]}</p><span className="study-link">Read case study</span></div>
               </a>
             ))}
           </div>
           <div className="other-clients">
             <p>More client websites</p>
-            <a
-              href="https://davidcolavita.com/"
-              target="_blank"
-              rel="noreferrer"
-              data-analytics-event="client_site_visit"
-              data-analytics-label="David Colavita"
-            >
-              David Colavita <Arrow />
-            </a>
-            <a
-              href="https://mike4wasagabeach.ca/"
-              target="_blank"
-              rel="noreferrer"
-              data-analytics-event="client_site_visit"
-              data-analytics-label="Mike Foley"
-            >
-              Mike Foley <Arrow />
-            </a>
+            <a href="https://davidcolavita.com/" target="_blank" rel="noreferrer" data-analytics-event="client_site_visit" data-analytics-label="David Colavita">David Colavita</a>
+            <a href="https://mike4wasagabeach.ca/" target="_blank" rel="noreferrer" data-analytics-event="client_site_visit" data-analytics-label="Mike Foley">Mike Foley</a>
           </div>
         </section>
-        <section className="about" id="about">
-          <h2 className="eyebrow">About me</h2>
+        <section className="about editorial-about" id="about" aria-labelledby="about-title">
+          <div className="about-portrait">
+            <img src="/work-media/stefan-saladino.jpg" alt="Stefan Saladino" loading="lazy" decoding="async" />
+            <p>Stefan Saladino <span>Maple, Ontario</span></p>
+          </div>
           <div className="bio">
-            <p>
-              I’m Stefan, a full-stack developer from Maple, Ontario, and the founder of{" "}
-              <a
-                href="https://boomerautomation.com/"
-                target="_blank"
-                rel="noreferrer"
-                data-analytics-event="client_site_visit"
-                data-analytics-label="Boomer Automation"
-              >
-                Boomer Automation
-              </a>
-              .
-            </p>
+            <p className="eyebrow">The person behind the work</p>
+            <h2 id="about-title">I like to see things through<span>.</span></h2>
+            <p className="about-intro">I’m a full-stack developer and the founder of <a href="https://boomerautomation.com/" target="_blank" rel="noreferrer" data-analytics-event="client_site_visit" data-analytics-label="Boomer Automation">Boomer Automation</a>.</p>
             <div id="capabilities">
-              <p>
-                Before software, I led insulation crews. You learn pretty quickly on a job site that the
-                person who draws up the plan should be around when it’s time to build it.
-              </p>
-              <p>
-                That’s how I work today. I design the interface, write the code on both sides of the
-                screen and stay involved after launch. My usual tools are TypeScript, React, Node.js and
-                PostgreSQL.
-              </p>
+              <p>Before software, I led insulation crews. You learn pretty quickly on a job site that the person who draws up the plan should be around when it’s time to build it.</p>
+              <p>That’s how I work today. I design the interface, write the code on both sides of the screen and stay involved after launch. My usual tools are TypeScript, React, Node.js and PostgreSQL.</p>
             </div>
-            <a className="action" href="/resume">
-              View résumé <Arrow />
-            </a>
+            <a className="action" href="/resume">View résumé</a>
           </div>
         </section>
         <section className="contact" id="contact">
           <div className="end-film" aria-hidden="true" />
           <p className="eyebrow">Get in touch</p>
           <h2>
-            Let’s talk<span>.</span>
+            What are we<br />building<span>?</span>
           </h2>
           <button className="action" type="button" onClick={openEmail}>
-            Email me <Arrow />
+            Email me 
           </button>
+          <p className="contact-note">Open to select client projects and software development opportunities.</p>
           <div className="socials">
             <a
               href="https://github.com/StefanSaladino"
@@ -119,7 +98,7 @@ export default function Home() {
               data-analytics-event="social_profile_visit"
               data-analytics-label="GitHub"
             >
-              GitHub <Arrow />
+              GitHub 
             </a>
             <a
               href="https://www.linkedin.com/in/stefan-saladino-32101a1a4"
@@ -128,7 +107,7 @@ export default function Home() {
               data-analytics-event="social_profile_visit"
               data-analytics-label="LinkedIn"
             >
-              LinkedIn <Arrow />
+              LinkedIn 
             </a>
           </div>
         </section>
@@ -158,7 +137,7 @@ export default function Home() {
         </a>
         <span>© 2026 Stefan Saladino</span>
         <a href="#top">
-          Back to top <Arrow angle={-90} />
+          Back to top 
         </a>
       </footer>
     </>

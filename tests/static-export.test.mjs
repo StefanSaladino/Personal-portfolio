@@ -174,3 +174,20 @@ test("contains no backend or hosting starter scaffold", async () => {
     await assert.rejects(access(path.join(root, forbidden)));
   }
 });
+
+test("editorial portfolio retains case studies and eliminates directional link icons", async () => {
+  for (const file of ["app/page.tsx","app/Showcase.tsx","app/SiteHeader.tsx","app/Icons.tsx","app/work/CaseStudy.tsx","app/resume/page.tsx"]) {
+    const content = await readFile(path.join(root, file), "utf8");
+    assert.doesNotMatch(content, /<Arrow\b|<FrameStep\b|[←→↑↓↗↘↖↙]/u);
+  }
+  const home = await readFile(path.join(out, "index.html"), "utf8");
+  assert.match(home, /software-studies/);
+  assert.match(home, /editorial-about/);
+  assert.match(home, /study-boomer-automation-crm/);
+  for (const image of ["home-run-derby-dashboard.png","collaborative-pwa-private-blurred.png","top-set-active-workout.jpeg"]) {
+    await access(path.join(out,"projects",image));
+  }
+  const caseSource = await readFile(path.join(root,"app/work/CaseStudy.tsx"),"utf8");
+  assert.doesNotMatch(caseSource, /className="case-principles"/);
+  assert.match(caseSource,/case-takeaway/);
+});

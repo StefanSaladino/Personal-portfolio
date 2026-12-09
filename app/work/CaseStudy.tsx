@@ -2,7 +2,6 @@
 "use client";
 
 import { usePortfolioAnalytics } from "../Analytics";
-import { Arrow } from "../Icons";
 import SiteHeader from "../SiteHeader";
 
 type CaseStudyData = {
@@ -40,11 +39,11 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
     <main className={`case-study case-${data.theme}`}>
       <SiteHeader />
       <a className="case-back" href="/#software">
-        <Arrow angle={180} /> All software projects
+         All software projects
       </a>
 
       <section className="case-hero">
-        <p className="section-index">{data.index} / Case study</p>
+        <p className="section-index">Case study</p>
         <div className="case-title">
           <p>{data.kicker}</p>
           <h1>
@@ -95,11 +94,11 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
         <p className="section-index">System architecture</p>
         <h2>{data.systemTitle}</h2>
         <div className="system-flow">
-          {data.nodes.map((node, index) => (
+          {data.nodes.map((node) => (
             <div className="system-node" key={node}>
-              <span>0{index + 1}</span>
+              <span className="node-light" aria-hidden="true" />
               <strong>{node}</strong>
-              {index < data.nodes.length - 1 && <i />}
+
             </div>
           ))}
         </div>
@@ -107,7 +106,6 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
 
       <section className="case-story">
         <article>
-          <span>01</span>
           <div>
             <p>THE CHALLENGE</p>
             <h2>{data.challengeTitle}</h2>
@@ -115,7 +113,6 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
           <p>{data.challenge}</p>
         </article>
         <article>
-          <span>02</span>
           <div>
             <p>WHAT I DID</p>
             <h2>{data.approachTitle}</h2>
@@ -123,7 +120,6 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
           <p>{data.approach}</p>
         </article>
         <article>
-          <span>03</span>
           <div>
             <p>WHERE IT STANDS</p>
             <h2>{data.outcomeTitle}</h2>
@@ -132,13 +128,11 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
         </article>
       </section>
 
-      <section className="case-principles">
-        {data.principles.map((principle) => (
-          <div key={principle.label}>
-            <strong>{principle.value}</strong>
-            <span>{principle.label}</span>
-          </div>
-        ))}
+      <section className="case-takeaway" aria-label="Project notes">
+        <p className="section-index">What matters in this build</p>
+        <p>{data.principles.map((principle, index) => (
+          <span key={principle.label}><strong>{principle.value}</strong> {principle.label}{index < data.principles.length - 1 ? " · " : "."}</span>
+        ))}</p>
       </section>
 
       <section className="case-next">
@@ -149,7 +143,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
           data-analytics-label={data.nextLabel}
         >
           {data.nextLabel}
-          <Arrow />
+          
         </a>
       </section>
 
@@ -157,7 +151,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
         <span>© 2026 Stefan Saladino</span>
         <span>Full-stack developer · Ontario</span>
         <a href="/#contact">
-          Get in touch <Arrow />
+          Get in touch 
         </a>
       </footer>
     </main>

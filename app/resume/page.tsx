@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Arrow } from "../Icons";
 import SiteHeader from "../SiteHeader";
 
 const resumePath = "/Stefan_Saladino_Resume_2026.pdf";
@@ -29,7 +28,7 @@ export default function ResumePage() {
             <p>Full-stack developer based in Maple, Ontario.</p>
             <div className="resume-actions">
               <a className="button button-primary" href={resumePath} target="_blank" rel="noreferrer">
-                Open PDF <Arrow />
+                Open PDF 
               </a>
               <a
                 className="button button-secondary"
@@ -46,7 +45,7 @@ export default function ResumePage() {
         <span>© 2026 Stefan Saladino</span>
         <span>Full-stack developer · Ontario</span>
         <a href="/#contact">
-          Get in touch <Arrow />
+          Get in touch 
         </a>
       </footer>
     </>

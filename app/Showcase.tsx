@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Arrow, FrameStep } from "./Icons";
 import { projects } from "./projects";
 import type { makeFilm } from "./film";
 
@@ -220,10 +219,10 @@ export default function Showcase() {
         aria-label={hero ? "Previous frame" : "Previous project"}
         onClick={() => go(-1)}
       >
-        <FrameStep previous />
+        <span>Prev</span>
       </button>
       <button type="button" aria-label={hero ? "Next frame" : "Next project"} onClick={() => go(1)}>
-        <FrameStep />
+        <span>Next</span>
       </button>
     </div>
   );
@@ -318,11 +317,11 @@ export default function Showcase() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    {project.type === "Client website" ? "Visit website" : "Explore concept"} <Arrow />
+                    {project.type === "Client website" ? "Visit website" : "Explore concept"} 
                   </a>
                 ) : (
                   <button className="action" type="button" onClick={() => open(false)}>
-                    View project <Arrow />
+                    View project 
                   </button>
                 )}
               </div>
@@ -404,7 +403,7 @@ export default function Showcase() {
             )}
             {project.href && (
               <a className="action" href={project.href} target="_blank" rel="noreferrer">
-                Open website <Arrow />
+                Open website 
               </a>
             )}
           </div>

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Arrow, Mark } from "./Icons";
+import { Mark } from "./Icons";
 import styles from "./SiteHeader.module.css";
 
 const links = [
@@ -40,7 +40,7 @@ export default function SiteHeader() {
           ))}
         </nav>
         <a className={styles.contact} href="/#contact">
-          Let’s talk <Arrow />
+          Let’s talk 
         </a>
         <button
           type="button"
@@ -72,7 +72,7 @@ export default function SiteHeader() {
         <nav aria-label="Mobile navigation">
           {[...links, ["Let’s talk", "/#contact"]].map(([label, href]) => (
             <a key={label} href={href} onClick={close}>
-              {label} <Arrow />
+              {label} 
             </a>
           ))}
         </nav>

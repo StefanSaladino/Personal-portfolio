@@ -1,0 +1,3 @@
+# Editorial refinement
+
+Preserve film.ts, project data, showreel, media and the scroll projection. Replace arrow icons and directional step icons with clear text controls; the standard triangular video play control remains. Replace numbered software rows with editorial case-study previews (existing screenshots and an explicitly conceptual private CRM architecture). Rework About around the existing portrait and the contact section as a closing chapter. Replace case-study number/stat blocks with architecture lights and contextual project notes. Preserve routes and analytics. No generated imagery. CSS scroll-linked entrance is progressive enhancement; reduced motion and mobile remain static. Run npm test and check the direct Cloudflare branch preview before approval.
