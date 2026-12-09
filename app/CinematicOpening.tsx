@@ -10,7 +10,9 @@ const panels=["top","middle","bottom"] as const;
 export default function CinematicOpening(){
  const root=useRef<HTMLElement>(null), stage=useRef<HTMLDivElement>(null);
  useEffect(()=>{
-  const el=root.current,view=stage.current;if(!el||!view)return;
+  const rootNode=root.current,stageNode=stage.current;if(!rootNode||!stageNode)return;
+  // Capture non-null element types for the nested RAF render function.
+  const el:HTMLElement=rootNode,view:HTMLDivElement=stageNode;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)"),mobile=matchMedia("(max-width: 820px)"),pointer=matchMedia("(hover:hover) and (pointer:fine)");
   let raf=0,visible=true,tx=0,ty=0,x=0,y=0,previous=0;
   const prop=(key:string,value:number)=>view.style.setProperty("--"+key,value.toFixed(5));
