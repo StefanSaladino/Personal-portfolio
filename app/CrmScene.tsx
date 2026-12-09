@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { mountCinema } from "./cinema/lifecycle.mjs";
 import { crmFrame } from "./cinema/crm-motion.mjs";
 import { bridgeFrame } from "./cinema/bridge-motion.mjs";
+import { derbyFrame } from "./cinema/derby-motion.mjs";
 import styles from "./CrmScene.module.css";
 
 const PHOTO="/software-media/crm/monolith.webp";
@@ -46,7 +47,7 @@ export default function CrmScene() {
   const plates=Array.from(frame.querySelectorAll<SVGGElement>("[data-crm-layer]"));
   let alive=true,loaded=false,stop:(()=>void)|undefined;
   const reset=()=>{
-   for(const name of ["--blend","--crm-zoom","--detail","--exit","--push","--out","--flare","--night","--lamps","--ball","--derby-title","--light-x","--light-y","--approach"])screen.style.removeProperty(name);
+   for(const name of ["--blend","--crm-zoom","--detail","--exit","--push","--out","--flare","--night","--lamps","--ball","--derby-title","--light-x","--light-y","--approach","--flight-x","--flight-y","--flight-scale","--flight-spin","--flight-title","--bat","--bat-angle","--impact","--flight-lamps","--contact-x","--contact-y"])screen.style.removeProperty(name);
    plates.forEach(plate=>plate.removeAttribute("transform"));
   };
   const sync=()=>{
@@ -61,7 +62,8 @@ export default function CrmScene() {
     create(){
      return {
       render({progress,layout,size}){
-       const bridge=bridgeFrame(progress,layout==="compact");
+       const derby=derbyFrame(progress,layout==="compact");
+       const bridge=bridgeFrame(derby.bridge,layout==="compact");
        const state=crmFrame(bridge.crm);
        const width=frame.offsetWidth;
        if(!width)throw new Error("CRM image has no layout");
@@ -77,6 +79,7 @@ export default function CrmScene() {
        screen.style.setProperty("--detail",String(state.detail));
        screen.style.setProperty("--exit",String(state.exit));
        for(const [key,value] of Object.entries({"--push":bridge.push,"--out":bridge.out,"--flare":bridge.flare,"--night":bridge.night,"--lamps":bridge.lamps,"--ball":bridge.ball,"--derby-title":bridge.title,"--light-x":bridge.lightX+"%","--light-y":bridge.lightY+"%","--approach":bridge.approach}))screen.style.setProperty(key,String(value));
+       for(const [key,value] of Object.entries({"--flight-x":derby.x+"%","--flight-y":derby.y+"%","--flight-scale":derby.scale,"--flight-spin":derby.spin+"deg","--flight-title":derby.title,"--bat":derby.bat,"--bat-angle":derby.angle+"deg","--impact":derby.impact,"--flight-lamps":derby.lamps,"--contact-x":derby.contactX+"%","--contact-y":derby.contactY+"%"}))screen.style.setProperty(key,String(value));
       },
       dispose:reset
      };
@@ -96,7 +99,7 @@ export default function CrmScene() {
  },[]);
 
  return (
-  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-06-refined">
+  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-07">
    <div ref={stage} className={styles.stage}>
     <div className={styles.visual} ref={visual} aria-hidden="true">
      <img ref={photo} className={styles.assembled} src={PHOTO} width={800} height={450} alt="" decoding="async"/>
@@ -121,6 +124,22 @@ export default function CrmScene() {
      <div className={styles.lampBank+" "+styles.lampLeft}>{Array.from({length:6},(_,i)=><i key={i}/>)}</div>
      <div className={styles.lampBank+" "+styles.lampRight}>{Array.from({length:6},(_,i)=><i key={i}/>)}</div>
      <img className={styles.baseball} src={BASEBALL} width={960} height={638} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.visibility="hidden";}}/>
+     <div className={styles.bat} aria-hidden="true">
+      <svg viewBox="0 0 640 110" focusable="false">
+       <defs>
+        <linearGradient id="derby-bat-wood" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+         <stop offset="0" stopColor="#6d5036"/><stop offset=".12" stopColor="#d7b27a"/><stop offset=".34" stopColor="#a77d4d"/><stop offset=".7" stopColor="#6d492c"/><stop offset="1" stopColor="#2b1c14"/>
+        </linearGradient>
+        <linearGradient id="derby-bat-grip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#42413f"/><stop offset=".38" stopColor="#1c1b1a"/><stop offset="1" stopColor="#0a0a09"/></linearGradient>
+       </defs>
+       <path d="M24 16 Q7 18 5 45 L5 65 Q7 94 24 94 C120 94 199 90 264 79 C332 68 399 60 467 60 L598 60 L598 46 L467 46 C399 46 332 38 264 28 C199 18 120 16 24 16Z" fill="url(#derby-bat-wood)"/>
+       <path d="M26 24 C142 23 214 30 305 43 M31 82 C136 83 211 74 280 67 M38 36 Q154 33 243 43" fill="none" stroke="#e4c191" strokeWidth="1.3" opacity=".25"/>
+       <path d="M453 45 L606 45 L606 62 L453 62Z" fill="url(#derby-bat-grip)"/>
+       {Array.from({length:12},(_,i)=><path key={i} d={"M"+(459+i*12)+" 46 l8 15"} stroke="#82766a" opacity=".25" strokeWidth="1.5"/>)}
+       <rect x="602" y="39" width="19" height="29" rx="6" fill="#65472e"/>
+      </svg>
+     </div>
+     <div className={styles.impact} aria-hidden="true"/>
      <div className={styles.derbyHeading}><p className={styles.eyebrow}>Browser game</p><p className={styles.derbyTitle}>Home Run<br/>Derby<span>.</span></p></div>
     </div>
     <div className={styles.matchLight} aria-hidden="true"/>

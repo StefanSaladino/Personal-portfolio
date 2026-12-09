@@ -1,0 +1,1 @@
+export function derbyFrame(progress:number,compact?:boolean):{bridge:number;q:number;x:number;y:number;scale:number;spin:number;title:number;bat:number;angle:number;impact:number;lamps:number;contactX:number;contactY:number};
