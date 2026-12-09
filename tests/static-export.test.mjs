@@ -93,13 +93,9 @@ test("keeps every case-study hero inside the mobile viewport", async () => {
   assert.match(visibleText, /Boomer\s+Automation CRM/);
 });
 
-test("keeps the homepage orbit and CRM visual mobile-safe", async () => {
+test("keeps the cinematic opening and CRM visual mobile-safe", async () => {
   const stylesheet = await readFile(path.join(root, "app/globals.css"), "utf8");
 
-  assert.match(stylesheet, /\.node-design\s*\{\s*left:\s*17%;\s*top:\s*31%/);
-  assert.match(stylesheet, /\.node-engineer\s*\{\s*left:\s*81%;\s*right:\s*auto;\s*top:\s*28%/);
-  assert.match(stylesheet, /\.node-launch\s*\{\s*left:\s*73%;\s*right:\s*auto;\s*top:\s*80%;\s*bottom:\s*auto/);
-  assert.match(stylesheet, /\.signal-stage\s*\{\s*width:\s*min\(76vw,\s*290px\);\s*margin:\s*8px auto 0/);
   assert.match(stylesheet, /\.crm-visual\s*\{\s*width:\s*100%;\s*max-width:\s*100%;\s*margin:\s*10px auto 0/);
   assert.match(stylesheet, /\.crm-window\s*\{\s*width:\s*100%;\s*transform:\s*none/);
   assert.doesNotMatch(stylesheet, /\.crm-visual\s*\{\s*width:\s*128%/);
@@ -159,4 +155,23 @@ test("contains no backend or hosting starter scaffold", async () => {
   ]) {
     await assert.rejects(access(path.join(root, forbidden)));
   }
+});
+
+
+test("exports the photographic opening with immediate accessible content", async () => {
+  const [homepage, component, css] = await Promise.all([
+    readFile(path.join(out, "index.html"), "utf8"),
+    readFile(path.join(root, "app/CinematicOpening.tsx"), "utf8"),
+    readFile(path.join(root, "app/CinematicOpening.module.css"), "utf8"),
+    access(path.join(out, "portraits/stefan-face.webp")),
+  ]);
+  assert.match(homepage, /id="opening-title"/);
+  assert.match(homepage, /I build what I imagine/);
+  assert.match(homepage, /Explore my work/);
+  assert.match(homepage, /\/portraits\/stefan-face.webp/);
+  assert.doesNotMatch(homepage, /signal-core/);
+  assert.match(component, /prefers-reduced-motion: reduce/);
+  assert.match(component, /cancelAnimationFrame/);
+  assert.match(css, /@media\(max-width:820px\)/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
 });

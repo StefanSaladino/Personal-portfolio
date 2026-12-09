@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useEffect, useRef } from "react";
+import CinematicOpening from "./CinematicOpening";
 import { usePortfolioAnalytics } from "./Analytics";
 import SiteHeader from "./SiteHeader";
 
@@ -17,21 +17,7 @@ const EMAIL_CODEPOINTS = [
 ];
 
 export default function Home() {
-  const heroRef = useRef<HTMLElement>(null);
   usePortfolioAnalytics();
-
-  useEffect(() => {
-    const hero = heroRef.current;
-    if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const move = (event: PointerEvent) => {
-      const bounds = hero.getBoundingClientRect();
-      hero.style.setProperty("--pointer-x", (((event.clientX - bounds.left) / bounds.width - 0.5) * 2).toFixed(3));
-      hero.style.setProperty("--pointer-y", (((event.clientY - bounds.top) / bounds.height - 0.5) * 2).toFixed(3));
-    };
-    hero.addEventListener("pointermove", move);
-    return () => hero.removeEventListener("pointermove", move);
-  }, []);
 
   const openEmail = () => {
     const address = String.fromCodePoint(...EMAIL_CODEPOINTS);
@@ -46,43 +32,11 @@ export default function Home() {
   return (
     <>
       <a className="skip-link" href="#work">Skip to selected work</a>
-      <SiteHeader />
+      <div className="opening-navigation"><SiteHeader /></div>
 
       <main>
 
-      <section className="hero" id="top" ref={heroRef}>
-        <div className="hero-grid" aria-hidden="true" />
-        <div className="hero-glow" aria-hidden="true" />
-        <div className="hero-copy">
-          <p className="eyebrow reveal reveal-1"><span className="status-dot" /> Full-stack developer in Maple, Ontario</p>
-          <h1 className="reveal reveal-2">
-            Hi, I&apos;m Stefan.<br />
-            I build websites, <em>web apps,</em><br />
-            and the <strong>systems behind them.</strong>
-          </h1>
-          <div className="hero-bottom reveal reveal-3">
-            <p>I&apos;m a full-stack developer and the founder of Boomer Automation. I take projects from the first sketch through design, development, testing and launch.</p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#work">See my work <Arrow /></a>
-              <a className="text-link" href="/resume">View résumé →</a>
-            </div>
-          </div>
-        </div>
-
-        <div className="signal-stage reveal reveal-4" aria-hidden="true">
-          <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-          <div className="signal-core"><span>SS</span><small>BUILD / 26</small></div>
-          <div className="signal-node node-design"><i />DESIGN</div>
-          <div className="signal-node node-engineer"><i />ENGINEER</div>
-          <div className="signal-node node-launch"><i />LAUNCH</div>
-          <div className="signal-trace trace-a" /><div className="signal-trace trace-b" />
-        </div>
-
-        <div className="hero-meta reveal reveal-4">
-          <span>Based in Ontario, Canada</span>
-          <span className="scroll-cue"><i /> Scroll to see the work</span>
-        </div>
-      </section>
+      <CinematicOpening />
 
       <div className="ticker" aria-label="Core technologies">
         <div className="ticker-track">
