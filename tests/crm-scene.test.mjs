@@ -1,7 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {createCrmRenderer} from "../app/cinema/crm-renderer.mjs";
-test("CRM scene is a full-viewport standalone composition with case-study fallback",async()=>{const [page,scene,css]=await Promise.all(["app/page.tsx","app/CrmScene.tsx","app/CrmScene.module.css"].map(p=>readFile(new URL("../"+p,import.meta.url),"utf8")));assert.match(page,/<CrmScene \/>/);assert.doesNotMatch(page,/architecture-art/);assert.match(page,/cases\.slice\(1\)/);assert.match(scene,/Conceptual architecture/);assert.match(scene,/href="\/work\/boomer-automation-crm\//);assert.match(css,/100svh/);assert.match(css,/prefers-reduced-motion/);assert.match(css,/data-cinema-ready/);});
-test("CRM renderer handles unavailable WebGL",()=>assert.throws(()=>createCrmRenderer({getContext:()=>null}),/WebGL2 unavailable/));
-test("CRM renderer draws only on changed dimensions/layout and releases GPU handles",()=>{let draws=0,deletes=0;const gl={VERTEX_SHADER:1,FRAGMENT_SHADER:2,COMPILE_STATUS:3,LINK_STATUS:4,TRIANGLES:5,createShader:()=>({}),shaderSource(){},compileShader(){},getShaderParameter:()=>true,createProgram:()=>({}),attachShader(){},linkProgram(){},getProgramParameter:()=>true,createVertexArray:()=>({}),getUniformLocation:()=>({}),viewport(){},useProgram(){},bindVertexArray(){},uniform2f(){},uniform1f(){},drawArrays(){draws++},isContextLost:()=>false,deleteShader(){deletes++},deleteProgram(){deletes++},deleteVertexArray(){deletes++}};const canvas={getContext:()=>gl};const r=createCrmRenderer(canvas);const frame={layout:"wide",size:{cssWidth:1920,cssHeight:1080,dpr:2}};r.render(frame);r.render(frame);assert.equal(draws,1);assert.ok(canvas.width*canvas.height<=850000);r.render({...frame,layout:"compact"});assert.equal(draws,2);r.dispose();assert.equal(deletes,4);});
+import {crmFrame} from "../app/cinema/crm-motion.mjs";
+test("CRM uses the approved photo, no procedural substitute, and an accessible fallback",async()=>{
+ const [page,scene,css,asset]=await Promise.all(["app/page.tsx","app/CrmScene.tsx","app/CrmScene.module.css","public/software-media/crm/monolith.webp"].map(p=>readFile(new URL("../"+p,import.meta.url))));
+ assert.match(page.toString(),/<CrmScene \/>/);assert.doesNotMatch(page.toString(),/architecture-art/);
+ assert.match(page.toString(),/cases\.slice\(1\)/);assert.match(scene.toString(),/Conceptual architecture/);assert.match(scene.toString(),/href="\/work\/boomer-automation-crm\//);
+ assert.match(scene.toString(),/data-crm-layer/);assert.doesNotMatch(scene.toString(),/createCrmRenderer|<canvas/);
+ assert.match(css.toString(),/position:sticky/);assert.match(css.toString(),/prefers-reduced-motion/);
+ assert.equal(asset.subarray(0,4).toString(),"RIFF");assert.equal(asset.subarray(8,12).toString(),"WEBP");
+});
+test("CRM timeline opens, holds, and exactly reassembles; it is reversible",()=>{
+ assert.deepEqual([crmFrame(0).blend,crmFrame(0).separation],[0,0]);assert.deepEqual([crmFrame(.55).blend,crmFrame(.55).separation],[1,1]);assert.deepEqual([crmFrame(1).blend,crmFrame(1).separation],[0,0]);
+ assert.equal(crmFrame(.19).separation,0);assert.equal(crmFrame(.88).separation,0);
+ const sequence=Array.from({length:1001},(_,i)=>crmFrame(i/1000));
+ assert.deepEqual(sequence,Array.from({length:1001},(_,i)=>crmFrame((1000-i)/1000)).reverse());
+ for(const f of sequence)for(const k of ["separation","blend","detail","exit"])assert.ok(f[k]>=0&&f[k]<=1);
+});

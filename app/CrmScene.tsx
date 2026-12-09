@@ -1,44 +1,129 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef } from "react";
 import { mountCinema } from "./cinema/lifecycle.mjs";
+import { crmFrame } from "./cinema/crm-motion.mjs";
 import styles from "./CrmScene.module.css";
 
+const PHOTO="/software-media/crm/monolith.webp";
+const TOP="112,175 273,126 717,172 581,235";
+const LAYERS=[
+  {
+    "side": "112,175 581,235 717,172 717,196 581,257 112,201",
+    "shift": 0
+  },
+  {
+    "side": "112,201 581,260 717,200 717,224 581,288 112,225",
+    "shift": 27
+  },
+  {
+    "side": "112,229 581,293 717,229 717,252 581,317 112,253",
+    "shift": 55
+  },
+  {
+    "side": "112,257 581,323 717,257 717,280 581,347 112,279",
+    "shift": 83
+  },
+  {
+    "side": "112,285 581,352 717,286 717,310 581,378 112,305",
+    "shift": 111
+  }
+];
+
 export default function CrmScene() {
-  const track = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
+ const track=useRef<HTMLElement>(null);
+ const stage=useRef<HTMLDivElement>(null);
+ const visual=useRef<HTMLDivElement>(null);
+ const photo=useRef<HTMLImageElement>(null);
 
-  useEffect(() => {
-    const root=track.current, screen=stage.current, surface=canvas.current;
-    if(!root||!screen||!surface)return;
-    return mountCinema([{
-      track:root,stage:screen,
-      async create({signal}){
-        const {createCrmRenderer}=await import("./cinema/crm-renderer.mjs");
-        if(signal.aborted)throw new Error("Scene cancelled");
-        return createCrmRenderer(surface);
-      }
-    }]);
-  },[]);
+ useEffect(()=>{
+  const root=track.current,screen=stage.current,frame=visual.current,image=photo.current;
+  if(!root||!screen||!frame||!image)return;
+  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+  const short=window.matchMedia("(max-height: 540px) and (orientation: landscape)");
+  const plates=Array.from(frame.querySelectorAll<SVGGElement>("[data-crm-layer]"));
+  let alive=true,loaded=false,stop:(()=>void)|undefined;
+  const reset=()=>{
+   for(const name of ["--blend","--crm-zoom","--detail","--exit"])screen.style.removeProperty(name);
+   plates.forEach(plate=>plate.removeAttribute("transform"));
+  };
+  const sync=()=>{
+   if(!alive)return;
+   if(!loaded||reduce.matches||short.matches){
+    stop?.();stop=undefined;root.removeAttribute("data-motion");reset();return;
+   }
+   if(stop)return;
+   root.setAttribute("data-motion","true");
+   stop=mountCinema([{
+    track:root,stage:screen,
+    create(){
+     return {
+      render({progress,layout,size}){
+       const state=crmFrame(progress);
+       const width=frame.offsetWidth;
+       if(!width)throw new Error("CRM image has no layout");
+       const compact=layout==="compact";
+       const maxGap=Math.min(compact?30:52,size.cssHeight*(compact ? .046 : .065));
+       const spread=state.separation*maxGap*836/width;
+       plates.forEach(plate=>{
+        const i=Number(plate.dataset.crmLayer);
+        plate.setAttribute("transform","translate(0 "+((i-2)*spread).toFixed(3)+")");
+       });
+       screen.style.setProperty("--blend",String(state.blend));
+       screen.style.setProperty("--crm-zoom",String(compact?1+(state.zoom-1)*.5:state.zoom));
+       screen.style.setProperty("--detail",String(state.detail));
+       screen.style.setProperty("--exit",String(state.exit));
+      },
+      dispose:reset
+     };
+    }
+   }]);
+  };
+  const ready=()=>{if(alive&&image.naturalWidth>0){loaded=true;sync();}};
+  const failure=()=>{loaded=false;sync();root.setAttribute("data-photo-error","true");};
+  image.addEventListener("load",ready);image.addEventListener("error",failure);
+  if(image.complete){if(image.naturalWidth>0)ready();else failure();}
+  reduce.addEventListener("change",sync);short.addEventListener("change",sync);
+  return()=>{
+   alive=false;stop?.();reset();root.removeAttribute("data-motion");
+   image.removeEventListener("load",ready);image.removeEventListener("error",failure);
+   reduce.removeEventListener("change",sync);short.removeEventListener("change",sync);
+  };
+ },[]);
 
-  return (
-    <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-04">
-      <div ref={stage} className={styles.stage}>
-        <div className={styles.fallback} aria-hidden="true">
-          <div className={styles.object}>
-            {Array.from({length:6},(_,i)=><span key={i} style={{"--layer":i} as CSSProperties}/>)}
-          </div>
-        </div>
-        <canvas ref={canvas} className={styles.canvas} aria-hidden="true"/>
-        <div className={styles.editorial}>
-          <p className={styles.eyebrow}>Software / 01</p>
-          <h3 id="crm-scene-title">Boomer{" "}<br/>Automation<br/>CRM<span>.</span></h3>
-          <p className={styles.description}>A private platform for client relationships, website intelligence and permission-aware workflows.</p>
-          <a className={styles.link} href="/work/boomer-automation-crm/" data-analytics-event="case_study_open" data-analytics-label="Boomer Automation CRM">Read case study</a>
-        </div>
-        <p className={styles.caption}>Conceptual architecture · Private product</p>
-      </div>
-    </section>
-  );
+ return (
+  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-05">
+   <div ref={stage} className={styles.stage}>
+    <div className={styles.visual} ref={visual} aria-hidden="true">
+     <img ref={photo} className={styles.assembled} src={PHOTO} width={800} height={450} alt="" decoding="async"/>
+     <svg className={styles.exploded} viewBox="0 0 836 470" preserveAspectRatio="none" focusable="false">
+      <defs>
+       <clipPath id="crm-top-photo"><polygon points={TOP}/></clipPath>
+       {LAYERS.map((layer,i)=><clipPath key={i} id={"crm-edge-photo-"+i}><polygon points={layer.side}/></clipPath>)}
+      </defs>
+      {[4,3,2,1,0].map(i=>(
+       <g key={i} data-crm-layer={i}>
+        <g transform={"translate(0 "+LAYERS[i].shift+")"} clipPath="url(#crm-top-photo)">
+         <image href={PHOTO} width="836" height="470" preserveAspectRatio="none"/>
+        </g>
+        <g clipPath={"url(#crm-edge-photo-"+i+")"}>
+         <image href={PHOTO} width="836" height="470" preserveAspectRatio="none"/>
+        </g>
+       </g>
+      ))}
+     </svg>
+    </div>
+    <div className={styles.heading}>
+     <p className={styles.eyebrow}>Multi-tenant platform</p>
+     <h3 id="crm-scene-title">Boomer Automation<br/>CRM<span>.</span></h3>
+    </div>
+    <div className={styles.details}>
+     <p className={styles.description}>A private platform for client relationships, website intelligence and permission-aware workflows.</p>
+     <a className={styles.link} href="/work/boomer-automation-crm/" data-analytics-event="case_study_open" data-analytics-label="Boomer Automation CRM">Read case study</a>
+    </div>
+    <div className={styles.annotation} aria-hidden="true"><span/>Separate organizations. Shared platform.</div>
+    <p className={styles.caption}>Conceptual architecture · Private product</p>
+   </div>
+  </section>
+ );
 }
