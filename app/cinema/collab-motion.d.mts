@@ -1,0 +1,1 @@
+export function collabFrame(progress:number,compact?:boolean):{reveal:number;q:number;departure:number;world:number;left:number;right:number;leftYaw:number;rightYaw:number;leftX:number;rightX:number;leftLight:number;rightLight:number;copy:number;visible:boolean;link:boolean};

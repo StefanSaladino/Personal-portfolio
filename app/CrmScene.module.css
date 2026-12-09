@@ -168,3 +168,56 @@
  .stage[data-cinema-ready="true"] .productReveal{display:none}
  .track[data-motion="true"] .productFallback{display:block}
 }
+
+/* R03.09 — device studio. Screens remain genuine captures; no sync demonstration yet. */
+.track[data-motion="true"]{height:770svh}
+.stage{--derby-departure:0;--collab-world:0;--collab-visible:hidden;--collab-left:0;--collab-right:0;--collab-left-yaw:-85deg;--collab-right-yaw:85deg;--collab-left-x:-9vw;--collab-right-x:9vw;--collab-left-light:0;--collab-right-light:0;--collab-copy:0;--collab-link:hidden}
+.stage[data-cinema-ready="true"] .productReveal{opacity:calc(var(--product-surface) * (1 - var(--derby-departure)));transform:scale(calc(1 - .045 * var(--derby-departure)))}
+.collabWorld,.collabFallback{isolation:isolate;background:#0b0d12;color:#f6f5f0;overflow:hidden}
+.collabWorld{display:none;position:absolute;inset:0;z-index:7;visibility:var(--collab-visible);opacity:var(--collab-world);pointer-events:none}
+.stage[data-cinema-ready="true"] .collabWorld{display:block}
+.collabFallback{position:relative;min-height:max(680px,90svh);--collab-left:1;--collab-right:1;--collab-left-yaw:-12deg;--collab-right-yaw:12deg;--collab-left-x:0vw;--collab-right-x:0vw;--collab-left-light:1;--collab-right-light:1;--collab-copy:1;--collab-link:visible}
+.track[data-motion="true"] .collabFallback{display:none}
+.collabLighting{position:absolute;inset:0;background:radial-gradient(ellipse at 56% 48%,#53312c52 0%,transparent 38%),radial-gradient(ellipse at 83% 46%,#233d565e 0%,transparent 37%),linear-gradient(140deg,#101014,#0b0d12 67%,#0d1219);pointer-events:none}
+.collabLighting::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 66% 93%,#89919f13,transparent 43%)}
+.collabCopy{position:absolute;left:var(--edge);top:50%;transform:translateY(calc(-50% + (1 - var(--collab-copy)) * 18px));width:min(32%,490px);z-index:3;opacity:var(--collab-copy)}
+.collabCopy h3{font-size:clamp(38px,4.6vw,76px);line-height:.99;letter-spacing:-.06em;font-weight:550;margin:20px 0 24px}
+.collabCopy h3 span{color:var(--accent)}
+.collabDescription{font-size:clamp(14px,1.2vw,18px);line-height:1.55;color:#c5c0c5;max-width:38ch;margin:0}
+.collabCopy .link{pointer-events:auto;visibility:var(--collab-link)}
+.deviceSpace{position:absolute;inset:0;perspective:1250px;pointer-events:none}
+.devicePosition{position:absolute;width:min(23vw,30svh,350px);aspect-ratio:1013/2048;transform-style:preserve-3d;perspective:1000px;transform:translate(-50%,-50%) translateX(var(--device-x));filter:drop-shadow(0 22px 29px #0008)}
+.deviceWarm{left:55%;top:47%;--device-x:var(--collab-left-x);--yaw:var(--collab-left-yaw);--tilt:-5deg;--glint:var(--collab-left-light);--edge-hot:#b49179;--edge-mid:#695548;--edge-dark:#2e2928;--light-color:#ffd5ad;z-index:2}
+.deviceCool{left:80%;top:53%;--device-x:var(--collab-right-x);--yaw:var(--collab-right-yaw);--tilt:5deg;--glint:var(--collab-right-light);--edge-hot:#a8c7e2;--edge-mid:#536879;--edge-dark:#222c36;--light-color:#b8ddff;z-index:1}
+.deviceBody{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateZ(var(--tilt)) rotateY(var(--yaw));border-radius:13% / 6.4%;background:#121318;box-shadow:0 0 24px #0006}
+.deviceBack,.deviceRail,.deviceScreen,.deviceGlass{position:absolute;inset:0;border-radius:inherit}
+.deviceBack{background:linear-gradient(135deg,var(--edge-mid),#202128 49%,var(--edge-dark));transform:translateZ(-8px);border:1px solid var(--edge-mid)}
+.deviceRail{background:linear-gradient(110deg,var(--edge-dark),var(--edge-hot) 18%,#1a1b20 33%,#202129 74%,var(--edge-mid) 90%,var(--edge-hot));box-shadow:inset 0 0 0 1px #ffffff38,0 0 calc(20px * var(--glint)) color-mix(in srgb,var(--light-color) 22%,transparent);transform:translateZ(0)}
+.deviceScreen{inset:2.3%;border-radius:10.5% / 5.2%;background:#15151a;overflow:hidden;transform:translateZ(2px);backface-visibility:hidden;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #ffffff14}
+.deviceScreen img{display:block;width:100%;height:100%;object-fit:contain;background:#f9f5ef}
+.deviceGlass{inset:2.3%;border-radius:10.5% / 5.2%;transform:translateZ(3px);backface-visibility:hidden;background:linear-gradient(124deg,#ffffff19,transparent 26%,transparent 77%,#ffffff08);box-shadow:inset 0 0 0 1px #ffffff23;pointer-events:none}
+.deviceButton{position:absolute;left:-1.6%;top:24%;width:2.6%;height:13%;border-radius:3px;background:linear-gradient(90deg,var(--edge-dark),var(--edge-hot));transform:translateZ(-1px)}
+.collabCredit{position:absolute;bottom:24px;right:var(--edge);font:10px var(--mono);letter-spacing:.065em;text-transform:uppercase;color:#b5afb6;opacity:var(--collab-copy);margin:0;z-index:3}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .track[data-motion="true"]{height:785svh}
+ .collabCopy{left:var(--edge);right:var(--edge);width:auto;top:clamp(62px,10svh,100px);transform:translateY(calc((1 - var(--collab-copy)) * 12px))}
+ .collabCopy h3{font-size:clamp(32px,7.4vw,56px);margin:10px 0 0}
+ .collabDescription,.collabCopy .link{position:absolute;left:0;right:0;top:calc(100svh - clamp(62px,10svh,100px) - 136px);font-size:13px;max-width:43ch}
+ .collabCopy .link{top:calc(100svh - clamp(62px,10svh,100px) - 63px);margin:0;width:max-content}
+ .devicePosition{width:min(43vw,23svh,260px)}
+ .deviceWarm{left:29%;top:45%;--tilt:-6deg}
+ .deviceCool{left:71%;top:55%;--tilt:6deg}
+ .collabLighting{background:radial-gradient(ellipse at 27% 43%,#53312c66,transparent 42%),radial-gradient(ellipse at 74% 59%,#233d5669,transparent 42%),#0b0d12}
+ .collabCredit{left:var(--edge);right:auto;bottom:20px;font-size:8px}
+ .collabFallback{min-height:max(720px,100svh)}
+ .collabFallback .collabCopy{top:50px}
+ .collabFallback .collabDescription{position:static;margin-top:16px}
+ .collabFallback .collabCopy .link{position:static;display:inline-block;margin-top:12px}
+ .collabFallback .deviceWarm{top:58%}
+ .collabFallback .deviceCool{top:67%}
+}
+@media(max-height:540px) and (orientation:landscape),(prefers-reduced-motion:reduce){
+ .track[data-motion="true"]{height:auto}
+ .stage[data-cinema-ready="true"] .collabWorld{display:none}
+ .track[data-motion="true"] .collabFallback{display:block}
+}

@@ -5,7 +5,7 @@ import {crmFrame} from "../app/cinema/crm-motion.mjs";
 test("CRM uses the approved photo, no procedural substitute, and an accessible fallback",async()=>{
  const [page,scene,css,asset]=await Promise.all(["app/page.tsx","app/CrmScene.tsx","app/CrmScene.module.css","public/software-media/crm/monolith.webp"].map(p=>readFile(new URL("../"+p,import.meta.url))));
  assert.match(page.toString(),/<CrmScene \/>/);assert.doesNotMatch(page.toString(),/architecture-art/);
- assert.match(page.toString(),/cases\.slice\(2\)/);assert.match(scene.toString(),/Conceptual architecture/);assert.match(scene.toString(),/href="\/work\/boomer-automation-crm\//);
+ assert.match(page.toString(),/cases\.slice\(3\)/);assert.match(scene.toString(),/Conceptual architecture/);assert.match(scene.toString(),/href="\/work\/boomer-automation-crm\//);
  assert.match(scene.toString(),/data-crm-layer/);assert.doesNotMatch(scene.toString(),/createCrmRenderer|<canvas/);
  assert.match(css.toString(),/position:sticky/);assert.match(css.toString(),/prefers-reduced-motion/);
  assert.equal(asset.subarray(0,4).toString(),"RIFF");assert.equal(asset.subarray(8,12).toString(),"WEBP");

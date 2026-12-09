@@ -6,6 +6,7 @@ import { crmFrame } from "./cinema/crm-motion.mjs";
 import { bridgeFrame } from "./cinema/bridge-motion.mjs";
 import { derbyFrame, filmSeek, filmWeights } from "./cinema/derby-motion.mjs";
 import { revealFrame } from "./cinema/reveal-motion.mjs";
+import { collabFrame } from "./cinema/collab-motion.mjs";
 import styles from "./CrmScene.module.css";
 
 const PHOTO="/software-media/crm/monolith.webp";
@@ -59,6 +60,37 @@ function DerbyProduct({ fallback=false }: {fallback?:boolean}) {
  );
 }
 
+function CollabProduct({fallback=false}:{fallback?:boolean}){
+ const titleId=fallback?"collab-static-title":"collab-scene-title";
+ return (
+  <section className={fallback?styles.collabFallback:styles.collabWorld} aria-labelledby={titleId} data-collab-stage="r03-09">
+   <div className={styles.collabLighting} aria-hidden="true"/>
+   <div className={styles.collabCopy}>
+    <p className={styles.eyebrow}>Real-time product · Mobile-first PWA</p>
+    <h3 id={titleId}>Two separate worlds.<br/>One shared space<span>.</span></h3>
+    <p className={styles.collabDescription}>Collaborative PWA brings shared plans, places, recipes and notes together while keeping creator-only actions private.</p>
+    <a className={styles.link} href="/work/collaborative-pwa/" data-analytics-event="case_study_open" data-analytics-label="Collaborative PWA">Read case study</a>
+   </div>
+   <div className={styles.deviceSpace} aria-hidden="true">
+    {(["warm","cool"] as const).map((side)=>(
+     <div className={styles.devicePosition+" "+(side==="warm"?styles.deviceWarm:styles.deviceCool)} key={side} data-device={side}>
+      <div className={styles.deviceBody}>
+       <div className={styles.deviceBack}/>
+       <div className={styles.deviceRail}/>
+       <div className={styles.deviceScreen}>
+        <img src="/projects/collaborative-pwa-private-blurred.png" width={1013} height={2048} alt="" decoding="async"/>
+       </div>
+       <div className={styles.deviceGlass}/>
+       <div className={styles.deviceButton}/>
+      </div>
+     </div>
+    ))}
+   </div>
+   <p className={styles.collabCredit}>Actual shared-home capture · Private names redacted</p>
+  </section>
+ );
+}
+
 export default function CrmScene() {
  const track=useRef<HTMLElement>(null);
  const stage=useRef<HTMLDivElement>(null);
@@ -79,7 +111,7 @@ export default function CrmScene() {
   const videoFailed=()=>{filmReady=false;invalidate?.();};
   clip.addEventListener("loadeddata",videoReady);clip.addEventListener("seeked",videoReady);clip.addEventListener("error",videoFailed);
   const reset=()=>{
-   for(const name of ["--blend","--crm-zoom","--detail","--exit","--push","--out","--flare","--night","--lamps","--ball","--derby-title","--light-x","--light-y","--approach","--arrival","--film-opacity","--macro-opacity","--macro-scale","--flight-title","--product-radius","--product-surface","--product-capture","--product-copy","--product-scale","--product-visibility","--product-link"])screen.style.removeProperty(name);
+   for(const name of ["--blend","--crm-zoom","--detail","--exit","--push","--out","--flare","--night","--lamps","--ball","--derby-title","--light-x","--light-y","--approach","--arrival","--film-opacity","--macro-opacity","--macro-scale","--flight-title","--product-radius","--product-surface","--product-capture","--product-copy","--product-scale","--product-visibility","--product-link","--derby-departure","--collab-world","--collab-visible","--collab-left","--collab-right","--collab-left-yaw","--collab-right-yaw","--collab-left-x","--collab-right-x","--collab-left-light","--collab-right-light","--collab-copy","--collab-link"])screen.style.removeProperty(name);
    invalidate=undefined;clip.pause();
    plates.forEach(plate=>plate.removeAttribute("transform"));
   };
@@ -97,7 +129,8 @@ export default function CrmScene() {
      invalidate=request;
      return {
       render({progress,layout,size}){
-       const reveal=revealFrame(progress,layout==="compact");
+       const collab=collabFrame(progress,layout==="compact");
+       const reveal=revealFrame(collab.reveal,layout==="compact");
        const derby=derbyFrame(reveal.derby,layout==="compact");
        const bridge=bridgeFrame(derby.bridge,layout==="compact");
        const state=crmFrame(bridge.crm);
@@ -121,7 +154,8 @@ export default function CrmScene() {
         if(target!==null&&Math.abs(clip.currentTime-target)>.045){try{clip.currentTime=target;}catch{filmReady=false;}}
        }
        const weights=filmWeights(derby,filmReady&&!clip.error);
-       for(const [key,value] of Object.entries({"--product-radius":reveal.radius+"vmax","--product-surface":reveal.surface,"--product-capture":reveal.capture,"--product-copy":reveal.copy,"--product-scale":reveal.scale,"--product-visibility":reveal.visible?"visible":"hidden","--product-link":reveal.link?"visible":"hidden"}))screen.style.setProperty(key,String(value));
+       for(const [key,value] of Object.entries({"--derby-departure":collab.departure,"--collab-world":collab.world,"--collab-visible":collab.visible?"visible":"hidden","--collab-left":collab.left,"--collab-right":collab.right,"--collab-left-yaw":collab.leftYaw+"deg","--collab-right-yaw":collab.rightYaw+"deg","--collab-left-x":collab.leftX+"vw","--collab-right-x":collab.rightX+"vw","--collab-left-light":collab.leftLight,"--collab-right-light":collab.rightLight,"--collab-copy":collab.copy,"--collab-link":collab.link?"visible":"hidden"}))screen.style.setProperty(key,String(value));
+       for(const [key,value] of Object.entries({"--product-radius":reveal.radius+"vmax","--product-surface":reveal.surface,"--product-capture":reveal.capture,"--product-copy":reveal.copy,"--product-scale":reveal.scale,"--product-visibility":reveal.visible&&collab.departure<1?"visible":"hidden","--product-link":reveal.link&&collab.departure<.20?"visible":"hidden"}))screen.style.setProperty(key,String(value));
        for(const [key,value] of Object.entries({"--arrival":weights.arrival,"--film-opacity":weights.film,"--macro-opacity":weights.macro,"--macro-scale":derby.macroScale,"--flight-title":filmReady?derby.title:1-derby.macro}))screen.style.setProperty(key,String(value));
       },
       dispose:reset
@@ -143,7 +177,7 @@ export default function CrmScene() {
  },[]);
 
  return (
-  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-08">
+  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-09">
    <div ref={stage} className={styles.stage}>
     <div className={styles.visual} ref={visual} aria-hidden="true">
      <img ref={photo} className={styles.assembled} src={PHOTO} width={800} height={450} alt="" decoding="async"/>
@@ -176,6 +210,7 @@ export default function CrmScene() {
     </div>
     <div className={styles.matchLight} aria-hidden="true"/>
     <DerbyProduct/>
+    <CollabProduct/>
     <div className={styles.heading}>
      <p className={styles.eyebrow}>Multi-tenant platform</p>
      <h3 id="crm-scene-title">Boomer Automation<br/>CRM<span>.</span></h3>
@@ -188,6 +223,7 @@ export default function CrmScene() {
     <p className={styles.caption}>Conceptual architecture · Private product</p>
    </div>
    <DerbyProduct fallback/>
+   <CollabProduct fallback/>
   </section>
  );
 }
