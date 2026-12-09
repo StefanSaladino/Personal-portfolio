@@ -29,6 +29,14 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Showcase />
+        <aside className="template-library" aria-labelledby="template-library-title">
+          <div className="library-copy">
+            <p className="eyebrow">Boomer Automation · Design library</p>
+            <h2 id="template-library-title">Beyond the reel<span>.</span></h2>
+            <p>Explore the full collection of website concepts, from visual experiments to complete interactive experiences.</p>
+          </div>
+          <a className="library-link" href="https://stefansaladino.github.io/website-templates/" target="_blank" rel="noopener noreferrer" data-analytics-event="concept_visit" data-analytics-label="Boomer Automation Template Library">Explore website templates</a>
+        </aside>
         <section id="software" className="software editorial-software" aria-labelledby="software-title">
           <SoftwareHandoff />
           <div className="software-studies">

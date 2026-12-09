@@ -220,3 +220,14 @@ test("software handoff is reversible, accessible and separate from the opening p
 });
 
 test("mobile handoff animates without a pinned scroll track",async()=>{const source=await readFile(path.join(root,"app/SoftwareHandoff.tsx"),"utf8");const css=await readFile(path.join(root,"app/globals.css"),"utf8");const home=await readFile(path.join(out,"index.html"),"utf8");assert.match(home,/data-revision="r02-mobile"/);assert.match(source,/const p = compact\.matches/);assert.doesNotMatch(source,/reduced\.matches\s*\|\|\s*compact\.matches/);assert.match(css,/R02\.1/);});
+
+test("links to the complete Boomer Automation design library outside the reel",async()=>{
+  const home=await readFile(path.join(out,"index.html"),"utf8");
+  const library=home.match(/<aside[^>]*class="template-library"[\s\S]*?<\/aside>/)?.[0];
+  assert.ok(library);
+  assert.match(library,/https:\/\/stefansaladino\.github\.io\/website-templates\//);
+  assert.match(library,/Explore website templates/);
+  assert.match(library,/target="_blank"/);
+  assert.match(library,/data-analytics-event="concept_visit"/);
+  assert.doesNotMatch(library,/[←→↑↓↗↘↖↙]/u);
+});
