@@ -1,12 +1,12 @@
 const study = "https://stefansaladino.github.io/website-templates/templates/";
 export const projects = [
   {
-    name: "Æther",
-    type: "Product concept",
-    image: "aether",
-    href: study + "aether-audio/",
+    name: "Boomer Automation",
+    type: "Studio redesign",
+    image: "boomer",
+    href: "",
     detail:
-      "A pair of headphones breaks into thousands of particles. I mapped the effect to the original photograph so the edges and shadows survive the transition.",
+      "For my own studio, I took the lion mark apart. As you scroll, twelve pieces of the logo come back together as a gold frame around the work.",
   },
   {
     name: "Calibre",
@@ -49,12 +49,12 @@ export const projects = [
       "The same coffee bag travels from the opening shot into the roast selector. I choreographed the handoff separately for desktop and mobile.",
   },
   {
-    name: "Boomer Automation",
-    type: "Studio redesign",
-    image: "boomer",
-    href: "",
+    name: "Æther",
+    type: "Product concept",
+    image: "aether",
+    href: study + "aether-audio/",
     detail:
-      "For my own studio, I took the lion mark apart. As you scroll, twelve pieces of the logo come back together as a gold frame around the work.",
+      "A pair of headphones breaks into thousands of particles. I mapped the effect to the original photograph so the edges and shadows survive the transition.",
   },
   {
     name: "Threshold",

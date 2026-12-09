@@ -69,13 +69,13 @@ void main(){
 
 // The contact sheet holds eight real project photographs or interface details.
 const negatives = [
-  ["listener.webp", 0, 0.15, 1, 0.435, "ÆTHER"],
+  ["lion.webp", 0, 0, 1, 1, "BOOMER"],
   ["calibre.webp", 0.33, 0.11, 0.486, 0.585, "CALIBRE"],
   ["ridge.jpg", 0.02, 0, 0.95, 1, "OLTRE"],
   ["kitchen.webp", 0, 0.05, 1, 0.84, "WHITE FOREST"],
   ["longonot-clean.webp", 0.555, 0.21, 0.44, 0.554, "LONGONOT"],
   ["espresso.webp", 0, 0.235, 1, 0.43, "STICAZZI"],
-  ["boomer.webp", 0.505, 0.125, 0.42, 0.57, "BOOMER"],
+  ["listener.webp", 0, 0.15, 1, 0.435, "ÆTHER"],
   ["threshold.webp", 0.3, 0.265, 0.7, 0.67, "THRESHOLD"],
 ] as const;
 
