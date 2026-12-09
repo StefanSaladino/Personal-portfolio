@@ -106,51 +106,21 @@
  .stage[data-cinema-ready="true"] .derbyWorld,.stage[data-cinema-ready="true"] .matchLight{display:none}
 }
 
-/* R03.07: extend the existing pinned environment. Do not change the approved match cut. */
+/* R03.07 film: actual footage replaces the synthetic swing entirely. */
 .track[data-motion="true"]{height:510svh}
-.stage{--flight-x:68%;--flight-y:51%;--flight-scale:1;--flight-spin:0deg;--flight-title:1;--bat:0;--bat-angle:54deg;--impact:0;--flight-lamps:1;--contact-x:61%;--contact-y:60%}
-.derbyWorld .baseball{
- left:var(--flight-x);top:var(--flight-y);
- transform:translate(-50%,-50%) rotate(var(--flight-spin)) scale(calc((.91 + var(--ball) * .09) * var(--flight-scale)));
- transform-origin:center;
-}
-.derbyWorld .derbyHeading{opacity:calc(var(--derby-title) * var(--flight-title))}
-.derbyWorld .lampRight{opacity:calc(var(--lamps) * var(--flight-lamps))}
-.derbyWorld .lampLeft{opacity:calc(var(--lamps) * var(--flight-lamps) * .62)}
-.bat{
- position:absolute;z-index:3;left:calc(var(--contact-x) + 6vw);top:var(--contact-y);
- width:min(46vw,640px);pointer-events:none;opacity:var(--bat);
- transform-origin:95% 50%;
- transform:translateY(-50%) rotate(var(--bat-angle));
- filter:drop-shadow(0 9px 14px #0009);
-}
-.bat svg{display:block;width:100%;height:auto;overflow:visible}
-.impact{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:var(--impact);background:radial-gradient(ellipse 19% 13% at var(--contact-x) var(--contact-y),#ffdfb1 0%,#c89e6566 28%,transparent 75%);mix-blend-mode:screen}
+.stage{--arrival:1;--film-opacity:0;--macro-opacity:0;--macro-scale:1;--flight-title:1}
+.derbyWorld .baseball{opacity:calc(var(--ball) * var(--arrival))}
+.derbyWorld .derbyHeading{opacity:calc(var(--derby-title) * var(--flight-title));z-index:4}
+.swingFilm{position:absolute;inset:0;z-index:3;overflow:hidden;opacity:var(--film-opacity);pointer-events:none;background:#0b1118}
+.swingFilm::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 35%,#08101944 72%,#070b11ae 100%);pointer-events:none}
+.swingVideo{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:brightness(.87) contrast(1.08) saturate(.85);pointer-events:none}
+.macroBall{position:absolute;left:50%;top:50%;width:min(92vw,1500px);max-width:none;height:auto;transform:translate(-50%,-50%) scale(var(--macro-scale));opacity:var(--macro-opacity);z-index:2;pointer-events:none;filter:brightness(.87) contrast(1.12);mask-image:radial-gradient(ellipse 41% 57% at 50% 46%,#000 69%,#000e 79%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 41% 57% at 50% 46%,#000 69%,#000e 79%,transparent 100%)}
 @media(max-width:760px),(max-aspect-ratio:4/5){
  .track[data-motion="true"]{height:525svh}
- .stage{--flight-x:50%;--flight-y:55%;--contact-x:54%;--contact-y:59%}
- .bat{left:calc(var(--contact-x) + 7vw);width:63vw}
+ .swingVideo{object-position:50% 50%}
+ .macroBall{width:128vw;max-width:850px}
 }
 @media(max-height:540px) and (orientation:landscape),(prefers-reduced-motion:reduce){
  .track[data-motion="true"]{height:auto}
- .bat,.impact{display:none}
+ .swingFilm,.macroBall{display:none}
 }
-
-/* R03.07 refinement. Keep the approved arrival unchanged; all new depth fades in after it. */
-.stage{--swing-x:110%;--swing-y:59%;--swing-length:44vw;--atmosphere:0;--mask-tight:0;--flight-blur:0px;--camera-follow:0}
-.stadiumDepth{position:absolute;inset:0;opacity:var(--atmosphere);pointer-events:none;background:
- radial-gradient(ellipse at 84% 24%,#c8af7a25 0%,#9c9c9c0c 20%,transparent 53%),
- radial-gradient(ellipse at 18% 29%,#809bb72b,transparent 46%),
- linear-gradient(180deg,transparent 52%,#27343825 69%,#18292170 84%,#09110f 100%);}
-.stadiumDepth::before{content:"";position:absolute;inset:58% -8% -15%;border-radius:50% 50% 0 0;background:repeating-linear-gradient(0deg,#b9c4b408 0 1px,transparent 1px 11px),linear-gradient(180deg,#263d3655,#0b1510);filter:blur(7px);transform:translateY(calc(var(--camera-follow) * 4vh));opacity:.62}
-.derbyWorld .baseball{
- mask-image:radial-gradient(ellipse calc(41% - var(--mask-tight) * 18%) calc(57% - var(--mask-tight) * 22%) at 50% 46%,#000 calc(69% + var(--mask-tight) * 16%),#000e calc(79% + var(--mask-tight) * 15%),transparent 100%);
- -webkit-mask-image:radial-gradient(ellipse calc(41% - var(--mask-tight) * 18%) calc(57% - var(--mask-tight) * 22%) at 50% 46%,#000 calc(69% + var(--mask-tight) * 16%),#000e calc(79% + var(--mask-tight) * 15%),transparent 100%);
- filter:brightness(.87) contrast(1.12) blur(var(--flight-blur));
-}
-.bat{left:var(--swing-x);top:var(--swing-y);width:var(--swing-length);height:clamp(12px,3vw,40px);transform-origin:100% 50%;transform:translate(-100%,-50%) rotate(var(--bat-angle));filter:blur(1.2px);z-index:3}
-.bat span,.bat i{position:absolute;display:block;inset:0;border-radius:50% 8% 12% 50%;transform-origin:100% 50%;background:linear-gradient(180deg,#241c15 0%,#917047 28%,#463124 62%,#211c18 92%);box-shadow:0 3px 12px #0009}
-.bat span{clip-path:polygon(0 18%,29% 9%,68% 40%,100% 44%,100% 57%,68% 62%,29% 92%,0 82%);opacity:.88}
-.bat i{transform:rotate(-10deg);filter:blur(10px);opacity:.25}
-.impact{background:radial-gradient(ellipse 12% 8% at var(--contact-x) var(--contact-y),#ffe0b0 0%,#c89e6533 33%,transparent 78%)}
-@media(max-width:760px),(max-aspect-ratio:4/5){.bat{left:var(--swing-x);width:var(--swing-length);height:clamp(12px,4vw,28px)}}

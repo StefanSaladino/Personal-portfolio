@@ -10,7 +10,8 @@
     "build": "next build --webpack",
     "typecheck": "tsc --noEmit",
     "test": "npm run build && node --test tests/*.test.mjs",
-    "test:cinema": "node --test tests/cinema.test.mjs"
+    "test:cinema": "node --test tests/cinema.test.mjs",
+    "prebuild": "node tools/prepare-derby-media.mjs"
   },
   "dependencies": {
     "next": "16.3.1",

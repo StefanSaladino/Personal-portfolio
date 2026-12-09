@@ -9,3 +9,7 @@ out/
 .DS_Store
 Thumbs.db
 npm-debug.log*
+
+# Locally provisioned licensed Derby footage
+/public/software-media/derby/swing.mp4
+/public/software-media/derby/swing.mp4.tmp

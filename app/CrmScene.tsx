@@ -4,11 +4,12 @@ import { useEffect, useRef } from "react";
 import { mountCinema } from "./cinema/lifecycle.mjs";
 import { crmFrame } from "./cinema/crm-motion.mjs";
 import { bridgeFrame } from "./cinema/bridge-motion.mjs";
-import { derbyFrame, swingGeometry } from "./cinema/derby-motion.mjs";
+import { derbyFrame, filmSeek, filmWeights } from "./cinema/derby-motion.mjs";
 import styles from "./CrmScene.module.css";
 
 const PHOTO="/software-media/crm/monolith.webp";
 const BASEBALL="https://cdn.stocksnap.io/img-thumbs/960w/baseball-ball_TXQJEEV01S.jpg";
+const DERBY_VIDEO="/software-media/derby/swing.mp4";
 const TOP="112,175 273,126 717,172 581,235";
 const LAYERS=[
   {
@@ -38,17 +39,23 @@ export default function CrmScene() {
  const stage=useRef<HTMLDivElement>(null);
  const visual=useRef<HTMLDivElement>(null);
  const photo=useRef<HTMLImageElement>(null);
- const ballPhoto=useRef<HTMLImageElement>(null);
+ const derbyVideo=useRef<HTMLVideoElement>(null);
 
  useEffect(()=>{
   const root=track.current,screen=stage.current,frame=visual.current,image=photo.current;
-  if(!root||!screen||!frame||!image)return;
+  const clip=derbyVideo.current;
+  if(!root||!screen||!frame||!image||!clip)return;
   const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
   const short=window.matchMedia("(max-height: 540px) and (orientation: landscape)");
   const plates=Array.from(frame.querySelectorAll<SVGGElement>("[data-crm-layer]"));
   let alive=true,loaded=false,stop:(()=>void)|undefined;
+  let invalidate:(()=>void)|undefined,filmReady=false,requested=false;
+  const videoReady=()=>{filmReady=clip.readyState>=2;invalidate?.();};
+  const videoFailed=()=>{filmReady=false;invalidate?.();};
+  clip.addEventListener("loadeddata",videoReady);clip.addEventListener("seeked",videoReady);clip.addEventListener("error",videoFailed);
   const reset=()=>{
-   for(const name of ["--blend","--crm-zoom","--detail","--exit","--push","--out","--flare","--night","--lamps","--ball","--derby-title","--light-x","--light-y","--approach","--flight-x","--flight-y","--flight-scale","--flight-spin","--flight-title","--bat","--bat-angle","--impact","--flight-lamps","--contact-x","--contact-y","--swing-x","--swing-y","--swing-length","--atmosphere","--mask-tight","--flight-blur","--camera-follow"])screen.style.removeProperty(name);
+   for(const name of ["--blend","--crm-zoom","--detail","--exit","--push","--out","--flare","--night","--lamps","--ball","--derby-title","--light-x","--light-y","--approach","--arrival","--film-opacity","--macro-opacity","--macro-scale","--flight-title"])screen.style.removeProperty(name);
+   invalidate=undefined;clip.pause();
    plates.forEach(plate=>plate.removeAttribute("transform"));
   };
   const sync=()=>{
@@ -60,13 +67,13 @@ export default function CrmScene() {
    root.setAttribute("data-motion","true");
    stop=mountCinema([{
     track:root,stage:screen,
-    create(){
+    create({invalidate:request}){
+     invalidate=request;
      return {
       render({progress,layout,size}){
        const derby=derbyFrame(progress,layout==="compact");
        const bridge=bridgeFrame(derby.bridge,layout==="compact");
        const state=crmFrame(bridge.crm);
-       const swing=swingGeometry(derby,size.cssWidth,size.cssHeight,ballPhoto.current?.offsetWidth||size.cssWidth);
        const width=frame.offsetWidth;
        if(!width)throw new Error("CRM image has no layout");
        const compact=layout==="compact";
@@ -81,7 +88,13 @@ export default function CrmScene() {
        screen.style.setProperty("--detail",String(state.detail));
        screen.style.setProperty("--exit",String(state.exit));
        for(const [key,value] of Object.entries({"--push":bridge.push,"--out":bridge.out,"--flare":bridge.flare,"--night":bridge.night,"--lamps":bridge.lamps,"--ball":bridge.ball,"--derby-title":bridge.title,"--light-x":bridge.lightX+"%","--light-y":bridge.lightY+"%","--approach":bridge.approach}))screen.style.setProperty(key,String(value));
-       for(const [key,value] of Object.entries({"--flight-x":derby.x+"%","--flight-y":derby.y+"%","--flight-scale":derby.scale,"--flight-spin":derby.spin+"deg","--flight-title":derby.title,"--bat":derby.bat,"--bat-angle":derby.angle+"deg","--impact":derby.impact,"--flight-lamps":derby.lamps,"--contact-x":derby.contactX+"%","--contact-y":derby.contactY+"%","--swing-x":swing.pivotX+"px","--swing-y":swing.pivotY+"px","--swing-length":swing.length+"px","--atmosphere":derby.atmosphere,"--mask-tight":derby.mask,"--flight-blur":derby.blur+"px","--camera-follow":derby.camera}))screen.style.setProperty(key,String(value));
+       if(bridge.cut>.35&&!requested){requested=true;clip.preload="auto";clip.load();}
+       if(derby.q>0&&clip.readyState>=1&&!clip.seeking){
+        const target=filmSeek(derby.filmTime,clip.duration);
+        if(target!==null&&Math.abs(clip.currentTime-target)>.045){try{clip.currentTime=target;}catch{filmReady=false;}}
+       }
+       const weights=filmWeights(derby,filmReady&&!clip.error);
+       for(const [key,value] of Object.entries({"--arrival":weights.arrival,"--film-opacity":weights.film,"--macro-opacity":weights.macro,"--macro-scale":derby.macroScale,"--flight-title":filmReady?derby.title:1-derby.macro}))screen.style.setProperty(key,String(value));
       },
       dispose:reset
      };
@@ -97,11 +110,12 @@ export default function CrmScene() {
    alive=false;stop?.();reset();root.removeAttribute("data-motion");
    image.removeEventListener("load",ready);image.removeEventListener("error",failure);
    reduce.removeEventListener("change",sync);short.removeEventListener("change",sync);
+   clip.removeEventListener("loadeddata",videoReady);clip.removeEventListener("seeked",videoReady);clip.removeEventListener("error",videoFailed);clip.pause();
   };
  },[]);
 
  return (
-  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-07-refined">
+  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-07-film">
    <div ref={stage} className={styles.stage}>
     <div className={styles.visual} ref={visual} aria-hidden="true">
      <img ref={photo} className={styles.assembled} src={PHOTO} width={800} height={450} alt="" decoding="async"/>
@@ -125,10 +139,11 @@ export default function CrmScene() {
     <div className={styles.derbyWorld} aria-hidden="true">
      <div className={styles.lampBank+" "+styles.lampLeft}>{Array.from({length:6},(_,i)=><i key={i}/>)}</div>
      <div className={styles.lampBank+" "+styles.lampRight}>{Array.from({length:6},(_,i)=><i key={i}/>)}</div>
-     <div className={styles.stadiumDepth} aria-hidden="true"/>
-     <img ref={ballPhoto} className={styles.baseball} src={BASEBALL} width={960} height={638} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.visibility="hidden";}}/>
-     <div className={styles.bat} aria-hidden="true"><span/><i/></div>
-     <div className={styles.impact} aria-hidden="true"/>
+     <img className={styles.baseball} src={BASEBALL} width={960} height={638} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.visibility="hidden";}}/>
+     <div className={styles.swingFilm} aria-hidden="true">
+      <video ref={derbyVideo} className={styles.swingVideo} src={DERBY_VIDEO} muted playsInline preload="none" disablePictureInPicture tabIndex={-1}/>
+     </div>
+     <img className={styles.macroBall} src={BASEBALL} width={960} height={638} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.visibility="hidden";}}/>
      <div className={styles.derbyHeading}><p className={styles.eyebrow}>Browser game</p><p className={styles.derbyTitle}>Home Run<br/>Derby<span>.</span></p></div>
     </div>
     <div className={styles.matchLight} aria-hidden="true"/>

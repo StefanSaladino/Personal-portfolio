@@ -1,2 +1,4 @@
-export function derbyFrame(progress:number,compact?:boolean):{bridge:number;q:number;x:number;y:number;scale:number;spin:number;title:number;bat:number;angle:number;impact:number;lamps:number;contactX:number;contactY:number;atmosphere:number;mask:number;blur:number;camera:number};
-export function swingGeometry(frame:{contactX:number;contactY:number},width:number,height:number,imageWidth:number):{pivotX:number;pivotY:number;length:number;tipX:number;tipY:number;radius:number;centerX:number;centerY:number};
+export type DerbyFrame={bridge:number;q:number;arrival:number;film:number;filmTime:number;macro:number;macroScale:number;title:number};
+export function derbyFrame(progress:number,compact?:boolean):DerbyFrame;
+export function filmSeek(fraction:number,duration:number):number|null;
+export function filmWeights(frame:DerbyFrame,ready:boolean):{film:number;arrival:number;macro:number};
