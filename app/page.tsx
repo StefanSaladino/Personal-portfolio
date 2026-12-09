@@ -42,13 +42,12 @@ export default function Home() {
           <SoftwareHandoff />
           <CrmScene />
           <div className="software-studies">
-            {cases.slice(1).map(([name, category, path], i) => (
+            {cases.slice(2).map(([name, category, path], i) => (
               <a className={"software-study study-" + path} key={path} href={"/work/" + path + "/"} data-analytics-event="case_study_open" data-analytics-label={name}>
                 <div className="study-visual">
-                  <img src={["/projects/home-run-derby-dashboard.png", "/projects/collaborative-pwa-private-blurred.png", "/projects/top-set-active-workout.jpeg"][i]} alt={name + " product interface"} loading="lazy" decoding="async" />
+                  <img src={["/projects/collaborative-pwa-private-blurred.png", "/projects/top-set-active-workout.jpeg"][i]} alt={name + " product interface"} loading="lazy" decoding="async" />
                 </div>
                 <div className="study-copy"><p className="study-category">{category}</p><h3>{name}</h3><p>{[
-                  "A browser game where player progression, gameplay and saved profiles share the same rules.",
                   "A shared mobile space built around real-time updates and carefully defined privacy boundaries.",
                   "A published lifting-first fitness app designed for durable workout logging and fair competition."
                 ][i]}</p><span className="study-link">Read case study</span></div>

@@ -5,6 +5,7 @@ import { mountCinema } from "./cinema/lifecycle.mjs";
 import { crmFrame } from "./cinema/crm-motion.mjs";
 import { bridgeFrame } from "./cinema/bridge-motion.mjs";
 import { derbyFrame, filmSeek, filmWeights } from "./cinema/derby-motion.mjs";
+import { revealFrame } from "./cinema/reveal-motion.mjs";
 import styles from "./CrmScene.module.css";
 
 const PHOTO="/software-media/crm/monolith.webp";
@@ -34,6 +35,30 @@ const LAYERS=[
   }
 ];
 
+function DerbyProduct({ fallback=false }: {fallback?:boolean}) {
+ const titleId=fallback?"derby-static-title":"derby-product-title";
+ return (
+  <section className={fallback?styles.productFallback:styles.productReveal} aria-labelledby={titleId}>
+   <div className={styles.productInner}>
+    <header className={styles.productHeader}>
+     <div><p className={styles.eyebrow}>Inside the game</p><h3 id={titleId}>Home Run Derby<span>.</span></h3></div>
+     <p className={styles.productKicker}>Practice setup · Oracle Park</p>
+    </header>
+    <figure className={styles.productFigure}>
+     <div className={styles.productCapture}>
+      <img src="/projects/home-run-derby-dashboard.png" width={1900} height={951} alt="Actual Home Run Derby practice setup showing the selected player, practice rules, Oracle Park and the Start Practice control." decoding="async"/>
+     </div>
+     <figcaption className={styles.productCaption}><span>Actual product interface</span><span className={styles.cropCaption}>Practice panel detail</span></figcaption>
+    </figure>
+    <div className={styles.productDetails}>
+     <p>React handles the application and player profiles. Phaser runs the game. Shared TypeScript rules keep both in sync.</p>
+     <a className={styles.link} href="/work/home-run-derby/" data-analytics-event="case_study_open" data-analytics-label="Home Run Derby">Read case study</a>
+    </div>
+   </div>
+  </section>
+ );
+}
+
 export default function CrmScene() {
  const track=useRef<HTMLElement>(null);
  const stage=useRef<HTMLDivElement>(null);
@@ -54,7 +79,7 @@ export default function CrmScene() {
   const videoFailed=()=>{filmReady=false;invalidate?.();};
   clip.addEventListener("loadeddata",videoReady);clip.addEventListener("seeked",videoReady);clip.addEventListener("error",videoFailed);
   const reset=()=>{
-   for(const name of ["--blend","--crm-zoom","--detail","--exit","--push","--out","--flare","--night","--lamps","--ball","--derby-title","--light-x","--light-y","--approach","--arrival","--film-opacity","--macro-opacity","--macro-scale","--flight-title"])screen.style.removeProperty(name);
+   for(const name of ["--blend","--crm-zoom","--detail","--exit","--push","--out","--flare","--night","--lamps","--ball","--derby-title","--light-x","--light-y","--approach","--arrival","--film-opacity","--macro-opacity","--macro-scale","--flight-title","--product-radius","--product-surface","--product-capture","--product-copy","--product-scale","--product-visibility","--product-link"])screen.style.removeProperty(name);
    invalidate=undefined;clip.pause();
    plates.forEach(plate=>plate.removeAttribute("transform"));
   };
@@ -67,11 +92,13 @@ export default function CrmScene() {
    root.setAttribute("data-motion","true");
    stop=mountCinema([{
     track:root,stage:screen,
+    onError(){root.removeAttribute("data-motion");},
     create({invalidate:request}){
      invalidate=request;
      return {
       render({progress,layout,size}){
-       const derby=derbyFrame(progress,layout==="compact");
+       const reveal=revealFrame(progress,layout==="compact");
+       const derby=derbyFrame(reveal.derby,layout==="compact");
        const bridge=bridgeFrame(derby.bridge,layout==="compact");
        const state=crmFrame(bridge.crm);
        const width=frame.offsetWidth;
@@ -94,6 +121,7 @@ export default function CrmScene() {
         if(target!==null&&Math.abs(clip.currentTime-target)>.045){try{clip.currentTime=target;}catch{filmReady=false;}}
        }
        const weights=filmWeights(derby,filmReady&&!clip.error);
+       for(const [key,value] of Object.entries({"--product-radius":reveal.radius+"vmax","--product-surface":reveal.surface,"--product-capture":reveal.capture,"--product-copy":reveal.copy,"--product-scale":reveal.scale,"--product-visibility":reveal.visible?"visible":"hidden","--product-link":reveal.link?"visible":"hidden"}))screen.style.setProperty(key,String(value));
        for(const [key,value] of Object.entries({"--arrival":weights.arrival,"--film-opacity":weights.film,"--macro-opacity":weights.macro,"--macro-scale":derby.macroScale,"--flight-title":filmReady?derby.title:1-derby.macro}))screen.style.setProperty(key,String(value));
       },
       dispose:reset
@@ -115,7 +143,7 @@ export default function CrmScene() {
  },[]);
 
  return (
-  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-07-film">
+  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-08">
    <div ref={stage} className={styles.stage}>
     <div className={styles.visual} ref={visual} aria-hidden="true">
      <img ref={photo} className={styles.assembled} src={PHOTO} width={800} height={450} alt="" decoding="async"/>
@@ -147,6 +175,7 @@ export default function CrmScene() {
      <div className={styles.derbyHeading}><p className={styles.eyebrow}>Browser game</p><p className={styles.derbyTitle}>Home Run<br/>Derby<span>.</span></p></div>
     </div>
     <div className={styles.matchLight} aria-hidden="true"/>
+    <DerbyProduct/>
     <div className={styles.heading}>
      <p className={styles.eyebrow}>Multi-tenant platform</p>
      <h3 id="crm-scene-title">Boomer Automation<br/>CRM<span>.</span></h3>
@@ -158,6 +187,7 @@ export default function CrmScene() {
     <div className={styles.annotation} aria-hidden="true"><span/>Separate organizations. Shared platform.</div>
     <p className={styles.caption}>Conceptual architecture · Private product</p>
    </div>
+   <DerbyProduct fallback/>
   </section>
  );
 }
