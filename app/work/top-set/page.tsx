@@ -31,8 +31,8 @@ const data: CaseStudyData = {
   outcome: "The published PWA now supports lift and cardio logging, exercise progress, weekly goals, badges, group standings, chat, reactions and a global leaderboard in an app-first mobile interface. It can be installed and continue loading its shell offline, while private data and scoring paths remain protected.",
   nodes: ["Workout UI", "Durable session", "Supabase boundary", "Scoring ledger", "Progress + standings"],
   principles: [{ value: "Published", label: "installable PWA" }, { value: "125 XP", label: "daily scoring ceiling" }, { value: "Offline", label: "session recovery" }, { value: "RLS", label: "data boundaries" }],
-  nextHref: "/#work",
-  nextLabel: "Return to selected work",
+  nextHref: "/#software",
+  nextLabel: "Return to software projects",
 };
 
 export default function Page() { return <CaseStudy data={data} />; }

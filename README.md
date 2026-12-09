@@ -1,54 +1,24 @@
-# Stefan Saladino Portfolio
+# Stefan Saladino | Portfolio
 
-Frontend-only portfolio built with Next.js, React, TypeScript and custom CSS. The production build is a fully static export for Cloudflare Pages.
+The site is a static Next.js export for Cloudflare Pages. Run `npm ci` on Node 22.16.0, then `npm run dev` for a local preview. Run `npm test` to build all routes and check the exported site, followed by `npm run typecheck`.
 
-## Run locally
+## Release
 
-```powershell
-npm ci
-npm run dev
-```
+The `redesign` branch is the preview. Cloudflare builds with `npm run build` and serves `out`. Production uses `main` and is promoted separately. Set `NEXT_PUBLIC_SITE_URL` for a custom canonical origin.
 
-## Validate locally
+## Filmstrip
 
-```powershell
-npm run typecheck
-npm test
-```
+The opening bends a single WebGL2 strip around the two turns of an S. The selected photograph travels to the project image’s measured bounds, then a horizontal aperture opens to the actual site capture. Pointer, frame controls, touch and native scroll all share that selection. No automatic carousel or scroll interception. The GPU only draws for changes, including a short entrance highlight. Reduced motion, disabled WebGL and lost contexts get a still rendered from the same scene. The 16-second reel loads on request.
 
-`npm test` creates the static export in `out` and verifies all public routes, the complete Top Set project entry, contact privacy, LinkedIn, GA4 events, the persistent and mobile-safe navigation, the web résumé route, mobile-safe case-study titles, homepage orbit and CRM framing, and the absence of backend starter files.
+Project names, descriptions and destinations live in `app/projects.ts`. The eight matching photographic crops are in `app/film.ts` in the same order. Client and studio previews can be viewed locally without promoting an unlisted development URL. The four software case studies and the HTML résumé with PDF actions keep their original routes.
 
-## Cloudflare Pages with native Git integration
+## Source material
 
-Push this source project to a private GitHub repository, then create a Git-connected Cloudflare Pages project with:
+- Website templates at `bbac73e7e10850a218949c2a151d26be4ae7ee14`. Æther and Threshold gallery captures, the Æther listening portrait, Oltre Vetta still, Sticazzi espresso photograph, Calibre, Longonot, Oltre and Sticazzi site captures. Boomer frames captured from the editorial studio experience. Original source and license records live alongside the template assets.
+- White Forest Homes at `7e2e5a928ee0616853ac9ca9a56e46a69bd3a762`. Homepage and custom home captures, and client-supplied kitchen photography.
+- The 1280 × 800 reel uses the rendered Threshold, Sticazzi, Æther and Boomer websites, sampled at progressive scroll positions and encoded as 384 silent frames at 24 fps. Photo credits and the Sticazzi pouch license are on the homepage.
+- Existing private product redactions, engagement tracking, résumé and contact handling are preserved.
 
-| Setting | Value |
-| --- | --- |
-| Production branch | `main` |
-| Framework preset | Next.js (Static HTML Export) |
-| Build command | `npm run build` |
-| Build output directory | `out` |
-| Root directory | `/` |
+## Browser checks
 
-Node.js is pinned to `22.16.0` in `.node-version` so Cloudflare and local builds use a known compatible runtime. The committed lockfile keeps dependency installation deterministic.
-
-The build includes GA4 measurement ID `G-7ZZLSDQWS9`. The canonical fallback is `https://stefansaladino.pages.dev`. If Cloudflare assigns a different project URL or you later connect a custom domain, set `NEXT_PUBLIC_SITE_URL` in both Production and Preview environment variables, then redeploy.
-
-Recommended release workflow:
-
-1. Create a feature branch.
-2. Push changes and review Cloudflare's preview deployment.
-3. Merge the approved branch into `main`.
-4. Cloudflare builds and publishes production automatically.
-
-## Readable copies of generated HTML
-
-Next.js intentionally compresses production HTML into one line. That is expected and should remain unchanged for deployment.
-
-To make every exported HTML page readable for code review, run:
-
-```powershell
-node .\tools\format-exported-pages.mjs .\out
-```
-
-The script creates `out-formatted-review` and formats every `.html` file inside it. It never alters `out`.
+Exercise both directions of the scroll transition, reload at the work anchor, step through all eight projects, check keyboard focus and Escape on each dialog, swipe on touch screens and test the still fallback with motion reduction enabled. Check case studies for overflow at 320 px and verify both résumé actions.

@@ -8,6 +8,7 @@ const out = path.join(root, "out");
 
 const routeFiles = [
   "index.html",
+  "work-media/stefan-saladino.jpg",
   "resume/index.html",
   "work/boomer-automation-crm/index.html",
   "work/collaborative-pwa/index.html",
@@ -43,10 +44,7 @@ test("publishes Top Set as a complete portfolio case study", async () => {
 test("keeps the contact details private and LinkedIn exact", async () => {
   const homepage = await readFile(path.join(out, "index.html"), "utf8");
   assert.match(homepage, /Email me/i);
-  assert.match(
-    homepage,
-    /https:\/\/www\.linkedin\.com\/in\/stefan-saladino-32101a1a4/i,
-  );
+  assert.match(homepage, /https:\/\/www\.linkedin\.com\/in\/stefan-saladino-32101a1a4/i);
   assert.doesNotMatch(homepage, /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
 });
 
@@ -87,45 +85,65 @@ test("keeps every case-study hero inside the mobile viewport", async () => {
   assert.doesNotMatch(crmPage, /BoomerAutomationCRM/);
   assert.doesNotMatch(homepageSource, /BoomerAutomationCRM/);
 
-  const visibleText = crmExport
-    .replace(/<[^>]+>/g, " ")
-    .replace(/\s+/g, " ");
+  const visibleText = crmExport.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   assert.match(visibleText, /Boomer\s+Automation CRM/);
 });
 
-test("keeps the cinematic opening and CRM visual mobile-safe", async () => {
-  const stylesheet = await readFile(path.join(root, "app/globals.css"), "utf8");
-
-  assert.match(stylesheet, /\.crm-visual\s*\{\s*width:\s*100%;\s*max-width:\s*100%;\s*margin:\s*10px auto 0/);
-  assert.match(stylesheet, /\.crm-window\s*\{\s*width:\s*100%;\s*transform:\s*none/);
-  assert.doesNotMatch(stylesheet, /\.crm-visual\s*\{\s*width:\s*128%/);
-  assert.doesNotMatch(stylesheet, /margin:\s*-6px\s+-82px/);
+test("exports eight selectable projects, the filmstrip poster and silent showreel", async () => {
+  const home = await readFile(path.join(out, "index.html"), "utf8");
+  const film = await readFile(path.join(root, "app/film.ts"), "utf8");
+  const showcase = await readFile(path.join(root, "app/Showcase.tsx"), "utf8");
+  assert.match(home, /Play showreel/);
+  assert.match(home, /Scroll to explore/);
+  assert.match(home, /id="work"/);
+  assert.match(home, /id="software"/);
+  for (const name of [
+    "Æther",
+    "Calibre",
+    "Oltre",
+    "White Forest Homes",
+    "Longonot Group",
+    "Sticazzi",
+    "Boomer Automation",
+    "Threshold",
+  ]) {
+    assert.ok(home.includes('aria-label="' + name + '"'));
+  }
+  assert.equal(home.match(/aria-pressed="true"/g)?.length, 1);
+  for (const file of ["strip.webp", "showreel.mp4", "custom-home.webp", "exhibition.webp"]) {
+    await access(path.join(out, "work-media", file));
+  }
+  for (const match of home.matchAll(/src="(\/work-media\/[^"]+)"/g)) {
+    await access(path.join(out, match[1]));
+  }
+  for (const match of film.matchAll(/"(.*?)\.(webp|jpg)"/g)) {
+    await access(path.join(out, "work-media", match[1] + "." + match[2]));
+  }
+  assert.match(showcase, /prefers-reduced-motion: reduce/);
+  assert.match(showcase, /webglcontextlost/);
+  assert.match(showcase, /webglcontextrestored/);
+  assert.match(showcase, /cancelAnimationFrame/);
+  assert.match(showcase, /preload="none"/);
+  assert.match(film, /TRIANGLE_STRIP/);
+  assert.doesNotMatch(home, /Ideas made|signal-stage|crm-window|oltre-apertura/);
 });
 
-test("keeps the header fixed and uses a viewport-level mobile navigation overlay", async () => {
-  const [header, homepage, stylesheet, headerStyles] = await Promise.all([
-    readFile(path.join(root, "app/SiteHeader.tsx"), "utf8"),
-    readFile(path.join(root, "app/page.tsx"), "utf8"),
-    readFile(path.join(root, "app/globals.css"), "utf8"),
-    readFile(path.join(root, "app/SiteHeader.module.css"), "utf8"),
-  ]);
-
-  assert.match(homepage, /<SiteHeader\s*\/>/);
-  assert.doesNotMatch(homepage, /Stefan_Saladino_Resume_2026\.pdf/);
-  assert.match(header, /href="\/resume"/);
+test("the responsive navigation uses a fixed header and a native modal", async () => {
+  const header = await readFile(path.join(root, "app/SiteHeader.tsx"), "utf8");
+  const styles = await readFile(path.join(root, "app/SiteHeader.module.css"), "utf8");
+  const css = await readFile(path.join(root, "app/globals.css"), "utf8");
   assert.match(header, /aria-controls="mobile-navigation"/);
-  assert.match(header, /aria-modal="true"/);
-  assert.match(header, /root\.classList\.add\("menu-open"\)/);
-  assert.match(header, /event\.key === "Escape"/);
-  assert.match(header, /<\/header>\s*\n\s*\{menuOpen && \(/s);
-  assert.match(headerStyles, /\.header\s*\{[^}]*position:\s*fixed/s);
-  assert.match(
-    headerStyles,
-    /\.mobileMenu\s*\{[\s\S]*?position:\s*fixed;[\s\S]*?inset:\s*0;[\s\S]*?height:\s*100dvh;/,
-  );
-  assert.match(headerStyles, /overflow-y:\s*auto/);
-  assert.match(stylesheet, /html\.menu-open,\s*html\.menu-open body\s*\{[^}]*overflow:\s*hidden/s);
-  assert.match(stylesheet, /scroll-padding-top:\s*108px/);
+  assert.match(header, /showModal\(\)/);
+  assert.match(header, /Close navigation/);
+  assert.match(styles, /\.header\s*\{[^}]*position:\s*fixed/s);
+  assert.match(styles, /height:\s*100dvh/);
+  assert.match(css, /html:has\(dialog\[open\]\)\s*\{\s*overflow:\s*hidden/s);
+  for (const page of routeFiles.filter((f) => f.endsWith(".html"))) {
+    const html = await readFile(path.join(out, page), "utf8");
+    assert.match(html, /<dialog[^>]+id="mobile-navigation"/);
+    assert.match(html, /href="\/resume"/);
+    assert.match(html, /href="\/#contact"/);
+  }
 });
 
 test("serves the résumé as a web page with explicit PDF actions", async () => {
@@ -155,36 +173,4 @@ test("contains no backend or hosting starter scaffold", async () => {
   ]) {
     await assert.rejects(access(path.join(root, forbidden)));
   }
-});
-
-
-test("exports the film-first opening and original media",async()=>{
- const [homepage,component,css,scene]=await Promise.all([
- readFile(path.join(out,"index.html"),"utf8"),
- readFile(path.join(root,"app/CinematicOpening.tsx"),"utf8"),
- readFile(path.join(root,"app/CinematicOpening.module.css"),"utf8"),
- readFile(path.join(out,"cinema/opening-scene.mjs"),"utf8"),
- access(path.join(out,"cinema/oltre-apertura.jpg")),
- access(path.join(out,"cinema/oltre-apertura.mp4")),
- access(path.join(out,"cinema/vendor/three.module.js")),
- access(path.join(out,"cinema/vendor/three.core.js")),
- access(path.join(out,"cinema/vendor/LICENSE")),
- ]);
- assert.match(homepage,/id="opening-title"/);
- assert.match(homepage,/Ideas made/);
- assert.match(homepage,/Explore my work/);
- assert.match(homepage,/\/cinema\/oltre-apertura.jpg/);
- assert.doesNotMatch(homepage,/stefan-face.webp|signal-core|oltre-opening.webp/);
- assert.match(component,/playsInline/);
- assert.match(component,/prefers-reduced-motion: reduce/);
- assert.match(component,/cancelAnimationFrame/);
- assert.match(component,/Pause film/);
- assert.match(css,/position:sticky/);
- assert.match(css,/preserve-3d/);
- assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
- assert.match(scene,/new THREE\.PerspectiveCamera/);
- assert.match(scene,/new THREE\.VideoTexture/);
- assert.match(scene,/webglcontextlost/);
- assert.match(component,/webpackIgnore: true/);
- assert.match(component,/removeAttribute\("data-webgl"\)/);
 });
