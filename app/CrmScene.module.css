@@ -324,3 +324,50 @@
  .track[data-motion="true"]{height:auto}
  .track[data-motion="true"] .topFallback{display:block}
 }
+
+/* R03.12 — physical effort, then the meaning of a captured completed set. */
+.track[data-motion="true"]{height:1410svh}
+.stage{--training-film:0;--progress-copy:0;--progress-detail:0;--progress-history:0;--progress-metric:0;--progress-compete:0;--progress-scale:1;--progress-phone:1;--progress-link:hidden;--progress-visible:hidden}
+.trainingFilm{position:absolute;inset:0;z-index:6;opacity:var(--training-film);pointer-events:none;overflow:hidden;background:#090a0b}
+.trainingFilm video{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 50%;filter:brightness(.77) saturate(.75)}
+.trainingFilm::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090a0bb8,transparent 28%,transparent 74%,#090a0b4d);pointer-events:none}
+.trainingFilm p{position:absolute;bottom:var(--edge);left:var(--edge);font:11px var(--mono);color:#eee;letter-spacing:.1em;text-transform:uppercase;z-index:1}
+.collabWorld .topCopy{opacity:calc(var(--top-copy) * (1 - var(--progress-copy)))}
+.collabWorld .topCredit{opacity:calc(var(--top-copy) * (1 - var(--progress-copy)))}
+.collabWorld .deviceCool{transform:translate(-50%,-50%) translateX(var(--device-x)) translate(var(--top-dx),var(--top-dy)) scale(calc((1 + .13 * var(--sync-focus)) * var(--top-scale) * var(--progress-scale)));opacity:var(--progress-phone)}
+.topScreen::after{content:"";position:absolute;inset:47% 10.8% 20.6%;border:1px solid #ed8b4f;box-shadow:0 0 16px #ed662644;opacity:calc(var(--progress-detail) * (1 - var(--progress-history)));border-radius:5%;pointer-events:none}
+.progressStory{position:absolute;left:var(--edge);top:50%;transform:translateY(-50%);width:min(38%,560px);z-index:5;display:grid;gap:clamp(8px,1.5svh,18px);visibility:var(--progress-visible);opacity:var(--progress-copy);pointer-events:none}
+.progressStory p{margin:0;color:#d0cbc6;font-size:clamp(13px,1.1vw,17px);line-height:1.45}
+.progressStory .eyebrow{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#eaa079;margin-bottom:5px}
+.progressIntro h3{font-size:clamp(25px,3.2vw,52px);line-height:1;letter-spacing:-.055em;font-weight:550;margin:0 0 8px}
+.progressIntro h3 span{color:#ed6626}
+.progressIntro .progressLoad{font-size:clamp(38px,5vw,72px);line-height:1;font-weight:600;letter-spacing:-.055em;color:#f6f5f0}
+.progressLoad small{font-size:.45em;letter-spacing:0;font-weight:500}
+.progressIntro .progressStageLabel{font-size:11px;margin-top:5px;color:#b9b2ab}
+.progressHistory,.progressMetric,.progressCompetition{border-top:1px solid #ffffff28;padding-top:10px;opacity:var(--progress-history);transform:translateY(calc((1 - var(--progress-history)) * 9px))}
+.progressHistory strong,.progressMetric strong{font-size:clamp(18px,2vw,30px);font-weight:550;line-height:1.15;color:#f6f5f0}
+.progressMetric{opacity:var(--progress-metric);transform:translateY(calc((1 - var(--progress-metric)) * 9px))}
+.progressMetric strong small{font-size:.55em}
+.progressCompetition{opacity:var(--progress-compete);transform:translateY(calc((1 - var(--progress-compete)) * 9px))}
+.progressStory .link{margin:0;visibility:var(--progress-link);pointer-events:auto;justify-self:start}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .track[data-motion="true"]{height:1425svh}
+ .collabWorld .deviceCool{transform:translate(-50%,-50%) translateX(var(--device-x)) translate(var(--top-dx),var(--top-dy)) translateY(calc(-7svh * var(--progress-copy))) scale(calc((1 + .06 * var(--sync-focus)) * var(--top-scale) * var(--progress-scale) * (1 - .30 * var(--progress-copy))))}
+ .trainingFilm video{object-position:49% 50%}
+ .progressStory{top:clamp(62px,10svh,100px);bottom:24px;right:var(--edge);width:auto;transform:none;display:block}
+ .progressIntro h3{font-size:clamp(23px,6vw,38px);margin-bottom:4px}
+ .progressIntro .progressLoad{font-size:clamp(32px,9vw,50px)}
+ .progressStory p{font-size:12px;line-height:1.35}
+ .progressStory .eyebrow{font-size:9px;margin-bottom:3px}
+ .progressIntro .progressStageLabel{font-size:10px}
+ .progressHistory,.progressMetric,.progressCompetition{position:absolute;left:0;right:0;bottom:0;padding-top:6px;border-top:1px solid #ffffff26}
+ .progressHistory{bottom:146px}
+ .progressMetric{bottom:87px}
+ .progressCompetition{bottom:32px}
+ .progressHistory strong,.progressMetric strong{font-size:16px}
+ .progressStory .link{position:absolute;bottom:0;left:0;font-size:13px}
+}
+@media(max-height:540px) and (orientation:landscape),(prefers-reduced-motion:reduce){
+ .track[data-motion="true"]{height:auto}
+ .trainingFilm,.progressStory{display:none}
+}

@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "npm run build && node --test tests/*.test.mjs",
     "test:cinema": "node --test tests/cinema.test.mjs",
-    "prebuild": "node tools/prepare-derby-media.mjs && node tools/prepare-top-set-media.mjs"
+    "prebuild": "node tools/prepare-derby-media.mjs && node tools/prepare-top-set-media.mjs && node tools/prepare-top-training.mjs"
   },
   "dependencies": {
     "next": "16.3.1",

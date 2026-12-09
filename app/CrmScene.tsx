@@ -9,6 +9,7 @@ import { revealFrame } from "./cinema/reveal-motion.mjs";
 import { collabFrame } from "./cinema/collab-motion.mjs";
 import { syncFrame, DEMO_NOTE } from "./cinema/sync-motion.mjs";
 import { topFrame } from "./cinema/top-motion.mjs";
+import { progressFrame, EXAMPLE_SET, setMetrics } from "./cinema/progress-motion.mjs";
 import styles from "./CrmScene.module.css";
 
 const PHOTO="/software-media/crm/monolith.webp";
@@ -98,6 +99,22 @@ function NoteDemo({side}:{side:"warm"|"cool"}){
  );
 }
 
+function ProgressStory(){
+ const metrics=setMetrics(EXAMPLE_SET);
+ return <div className={styles.progressStory} aria-label="Illustrative workout-to-progress sequence based on the captured set">
+  <div className={styles.progressIntro}>
+   <p className={styles.eyebrow}>One set, lasting progress</p>
+   <h3>{EXAMPLE_SET.exercise}<span>.</span></h3>
+   <p className={styles.progressLoad}>{EXAMPLE_SET.weightKg}<small> kg</small> × {EXAMPLE_SET.reps}</p>
+   <p className={styles.progressStageLabel}>Completed set shown in the original capture</p>
+  </div>
+  <div className={styles.progressHistory}><p className={styles.eyebrow}>Recent lifting</p><p>Set 1 · Working</p><strong>{EXAMPLE_SET.weightKg} kg × {EXAMPLE_SET.reps}</strong><p>Recorded in history after the workout is saved.</p></div>
+  <div className={styles.progressMetric}><p className={styles.eyebrow}>Exercise progress</p><strong>{metrics.e1rm?.toFixed(1)} <small>kg</small></strong><p>Epley estimated 1RM · {metrics.volume} kg·reps set volume</p></div>
+  <div className={styles.progressCompetition}><p className={styles.eyebrow}>Fair competition</p><p>Completed eligible workouts are evaluated by server-side rules. A single set does not establish a rank or XP award.</p></div>
+  <a className={styles.link} href="/work/top-set/" data-analytics-event="case_study_open" data-analytics-label="Top Set">Read case study</a>
+ </div>;
+}
+
 function TopSetCopy({fallback=false}:{fallback?:boolean}){
  return <div className={styles.topCopy}>
   <p className={styles.eyebrow}>Published product · Fitness PWA</p>
@@ -152,6 +169,8 @@ function CollabProduct({fallback=false}:{fallback?:boolean}){
     ))}
    </div>
    {!fallback&&<TopSetCopy/>}
+   {!fallback&&<ProgressStory/>}
+   {!fallback&&<div className={styles.trainingFilm} aria-hidden="true"><video data-training-film src="/software-media/top-set/bench.mp4" muted playsInline preload="none" disablePictureInPicture tabIndex={-1}/><p>Bench press · Training footage</p></div>}
    {!fallback&&<p className={styles.topCredit}>Actual active-workout capture</p>}
    {!fallback&&<div className={styles.syncPulse} aria-hidden="true"><span/></div>}
    <p className={styles.collabCredit}><span className={styles.captureCredit}>Actual shared-home capture · Private names redacted</span>{!fallback&&<span className={styles.demoCredit}>Local demo · Fictional note · No live account</span>}</p>
@@ -169,18 +188,23 @@ export default function CrmScene() {
  useEffect(()=>{
   const root=track.current,screen=stage.current,frame=visual.current,image=photo.current;
   const clip=derbyVideo.current;
+  const training=screen?.querySelector<HTMLVideoElement>("[data-training-film]");
   if(!root||!screen||!frame||!image||!clip)return;
   const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
   const short=window.matchMedia("(max-height: 540px) and (orientation: landscape)");
   const plates=Array.from(frame.querySelectorAll<SVGGElement>("[data-crm-layer]"));
   let alive=true,loaded=false,stop:(()=>void)|undefined;
   let invalidate:(()=>void)|undefined,filmReady=false,requested=false;
+  let trainingReady=false,trainingRequested=false;
+  const liftReady=()=>{trainingReady=!!training&&training.readyState>=2;invalidate?.();};
+  const liftFailed=()=>{trainingReady=false;invalidate?.();};
+  training?.addEventListener("loadeddata",liftReady);training?.addEventListener("seeked",liftReady);training?.addEventListener("error",liftFailed);
   const videoReady=()=>{filmReady=clip.readyState>=2;invalidate?.();};
   const videoFailed=()=>{filmReady=false;invalidate?.();};
   clip.addEventListener("loadeddata",videoReady);clip.addEventListener("seeked",videoReady);clip.addEventListener("error",videoFailed);
   const reset=()=>{
-   for(const name of ["--blend","--crm-zoom","--detail","--exit","--push","--out","--flare","--night","--lamps","--ball","--derby-title","--light-x","--light-y","--approach","--arrival","--film-opacity","--macro-opacity","--macro-scale","--flight-title","--product-radius","--product-surface","--product-capture","--product-copy","--product-scale","--product-visibility","--product-link","--derby-departure","--collab-world","--collab-visible","--collab-left","--collab-right","--collab-left-yaw","--collab-right-yaw","--collab-left-x","--collab-right-x","--collab-left-light","--collab-right-light","--collab-copy","--collab-link","--sync-compose","--sync-sent","--sync-received","--sync-seen","--sync-pulse","--sync-x","--sync-y","--sync-focus","--sync-caption","--sync-sender","--sync-recipient","--top-departure","--top-gym","--top-travel","--top-yaw","--top-screen","--top-copy","--top-link","--top-scale","--top-dx","--top-dy","--top-tilt","--top-visible"])screen.style.removeProperty(name);
-   invalidate=undefined;clip.pause();
+   for(const name of ["--blend","--crm-zoom","--detail","--exit","--push","--out","--flare","--night","--lamps","--ball","--derby-title","--light-x","--light-y","--approach","--arrival","--film-opacity","--macro-opacity","--macro-scale","--flight-title","--product-radius","--product-surface","--product-capture","--product-copy","--product-scale","--product-visibility","--product-link","--derby-departure","--collab-world","--collab-visible","--collab-left","--collab-right","--collab-left-yaw","--collab-right-yaw","--collab-left-x","--collab-right-x","--collab-left-light","--collab-right-light","--collab-copy","--collab-link","--sync-compose","--sync-sent","--sync-received","--sync-seen","--sync-pulse","--sync-x","--sync-y","--sync-focus","--sync-caption","--sync-sender","--sync-recipient","--top-departure","--top-gym","--top-travel","--top-yaw","--top-screen","--top-copy","--top-link","--top-scale","--top-dx","--top-dy","--top-tilt","--top-visible","--training-film","--progress-copy","--progress-detail","--progress-history","--progress-metric","--progress-compete","--progress-scale","--progress-phone","--progress-link","--progress-visible"])screen.style.removeProperty(name);
+   invalidate=undefined;clip.pause();training?.pause();
    plates.forEach(plate=>plate.removeAttribute("transform"));
   };
   const sync=()=>{
@@ -197,7 +221,8 @@ export default function CrmScene() {
      invalidate=request;
      return {
       render({progress,layout,size}){
-       const top=topFrame(progress,layout==="compact");
+       const workout=progressFrame(progress,layout==="compact");
+       const top=topFrame(workout.top,layout==="compact");
        const syncShot=syncFrame(top.sync,layout==="compact");
        const collab=collabFrame(syncShot.collab,layout==="compact");
        const reveal=revealFrame(collab.reveal,layout==="compact");
@@ -224,7 +249,14 @@ export default function CrmScene() {
         if(target!==null&&Math.abs(clip.currentTime-target)>.045){try{clip.currentTime=target;}catch{filmReady=false;}}
        }
        const weights=filmWeights(derby,filmReady&&!clip.error);
-       for(const [key,value] of Object.entries({"--top-departure":top.departure,"--top-gym":top.gym,"--top-travel":top.travel,"--top-yaw":top.yaw+"deg","--top-screen":top.screen,"--top-copy":top.copy,"--top-link":top.link?"visible":"hidden","--top-scale":top.scale,"--top-dx":top.dx+"vw","--top-dy":top.dy+"svh","--top-tilt":top.tilt+"deg","--top-visible":top.copy>0?"visible":"hidden"}))screen.style.setProperty(key,String(value));
+       if(training&&top.q>.6&&!trainingRequested){trainingRequested=true;training.preload="auto";training.load();}
+       if(training&&workout.q>0&&training.readyState>=1&&!training.seeking){
+        const target=filmSeek(workout.filmTime,training.duration);
+        if(target!==null&&Math.abs(training.currentTime-target)>.045){try{training.currentTime=target;}catch{trainingReady=false;}}
+       }
+       const liftOpacity=trainingReady&&!training?.error?workout.film:0;
+       for(const [key,value] of Object.entries({"--training-film":liftOpacity,"--progress-copy":workout.copy,"--progress-detail":workout.detail,"--progress-history":workout.history,"--progress-metric":workout.metric,"--progress-compete":workout.competition,"--progress-scale":workout.phoneScale,"--progress-phone":workout.phoneDim,"--progress-link":workout.link?"visible":"hidden","--progress-visible":workout.copy>0?"visible":"hidden"}))screen.style.setProperty(key,String(value));
+       for(const [key,value] of Object.entries({"--top-departure":top.departure,"--top-gym":top.gym,"--top-travel":top.travel,"--top-yaw":top.yaw+"deg","--top-screen":top.screen,"--top-copy":top.copy,"--top-link":top.link&&workout.copy<.1?"visible":"hidden","--top-scale":top.scale,"--top-dx":top.dx+"vw","--top-dy":top.dy+"svh","--top-tilt":top.tilt+"deg","--top-visible":top.copy>0?"visible":"hidden"}))screen.style.setProperty(key,String(value));
        for(const [key,value] of Object.entries({"--sync-compose":syncShot.compose,"--sync-sent":syncShot.sent,"--sync-received":syncShot.received,"--sync-seen":syncShot.seen,"--sync-pulse":syncShot.pulse,"--sync-x":syncShot.x+"%","--sync-y":syncShot.y+"%","--sync-focus":syncShot.focus,"--sync-caption":syncShot.caption,"--sync-sender":syncShot.senderLight,"--sync-recipient":syncShot.recipientLight}))screen.style.setProperty(key,String(value));
        for(const [key,value] of Object.entries({"--derby-departure":collab.departure,"--collab-world":collab.world,"--collab-visible":collab.visible?"visible":"hidden","--collab-left":collab.left,"--collab-right":collab.right,"--collab-left-yaw":collab.leftYaw+"deg","--collab-right-yaw":collab.rightYaw+"deg","--collab-left-x":collab.leftX+"vw","--collab-right-x":collab.rightX+"vw","--collab-left-light":collab.leftLight,"--collab-right-light":collab.rightLight,"--collab-copy":collab.copy,"--collab-link":collab.link&&top.departure<.15?"visible":"hidden"}))screen.style.setProperty(key,String(value));
        for(const [key,value] of Object.entries({"--product-radius":reveal.radius+"vmax","--product-surface":reveal.surface,"--product-capture":reveal.capture,"--product-copy":reveal.copy,"--product-scale":reveal.scale,"--product-visibility":reveal.visible&&collab.departure<1?"visible":"hidden","--product-link":reveal.link&&collab.departure<.20?"visible":"hidden"}))screen.style.setProperty(key,String(value));
@@ -245,11 +277,12 @@ export default function CrmScene() {
    image.removeEventListener("load",ready);image.removeEventListener("error",failure);
    reduce.removeEventListener("change",sync);short.removeEventListener("change",sync);
    clip.removeEventListener("loadeddata",videoReady);clip.removeEventListener("seeked",videoReady);clip.removeEventListener("error",videoFailed);clip.pause();
+   training?.removeEventListener("loadeddata",liftReady);training?.removeEventListener("seeked",liftReady);training?.removeEventListener("error",liftFailed);training?.pause();
   };
  },[]);
 
  return (
-  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-11">
+  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-12">
    <div ref={stage} className={styles.stage}>
     <div className={styles.visual} ref={visual} aria-hidden="true">
      <img ref={photo} className={styles.assembled} src={PHOTO} width={800} height={450} alt="" decoding="async"/>
