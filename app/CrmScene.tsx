@@ -46,7 +46,7 @@ export default function CrmScene() {
   const plates=Array.from(frame.querySelectorAll<SVGGElement>("[data-crm-layer]"));
   let alive=true,loaded=false,stop:(()=>void)|undefined;
   const reset=()=>{
-   for(const name of ["--blend","--crm-zoom","--detail","--exit","--push","--out","--flare","--night","--lamps","--ball","--derby-title","--light-x"])screen.style.removeProperty(name);
+   for(const name of ["--blend","--crm-zoom","--detail","--exit","--push","--out","--flare","--night","--lamps","--ball","--derby-title","--light-x","--light-y","--approach"])screen.style.removeProperty(name);
    plates.forEach(plate=>plate.removeAttribute("transform"));
   };
   const sync=()=>{
@@ -76,7 +76,7 @@ export default function CrmScene() {
        screen.style.setProperty("--crm-zoom",String(compact?1+(state.zoom-1)*.5:state.zoom));
        screen.style.setProperty("--detail",String(state.detail));
        screen.style.setProperty("--exit",String(state.exit));
-       for(const [key,value] of Object.entries({"--push":bridge.push,"--out":bridge.out,"--flare":bridge.flare,"--night":bridge.night,"--lamps":bridge.lamps,"--ball":bridge.ball,"--derby-title":bridge.title,"--light-x":bridge.lightX+"%"}))screen.style.setProperty(key,String(value));
+       for(const [key,value] of Object.entries({"--push":bridge.push,"--out":bridge.out,"--flare":bridge.flare,"--night":bridge.night,"--lamps":bridge.lamps,"--ball":bridge.ball,"--derby-title":bridge.title,"--light-x":bridge.lightX+"%","--light-y":bridge.lightY+"%","--approach":bridge.approach}))screen.style.setProperty(key,String(value));
       },
       dispose:reset
      };
@@ -96,7 +96,7 @@ export default function CrmScene() {
  },[]);
 
  return (
-  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-06">
+  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-06-refined">
    <div ref={stage} className={styles.stage}>
     <div className={styles.visual} ref={visual} aria-hidden="true">
      <img ref={photo} className={styles.assembled} src={PHOTO} width={800} height={450} alt="" decoding="async"/>
