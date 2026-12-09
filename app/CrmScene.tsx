@@ -8,6 +8,7 @@ import { derbyFrame, filmSeek, filmWeights } from "./cinema/derby-motion.mjs";
 import { revealFrame } from "./cinema/reveal-motion.mjs";
 import { collabFrame } from "./cinema/collab-motion.mjs";
 import { syncFrame, DEMO_NOTE } from "./cinema/sync-motion.mjs";
+import { topFrame } from "./cinema/top-motion.mjs";
 import styles from "./CrmScene.module.css";
 
 const PHOTO="/software-media/crm/monolith.webp";
@@ -97,11 +98,35 @@ function NoteDemo({side}:{side:"warm"|"cool"}){
  );
 }
 
+function TopSetCopy({fallback=false}:{fallback?:boolean}){
+ return <div className={styles.topCopy}>
+  <p className={styles.eyebrow}>Published product · Fitness PWA</p>
+  <h3 id={fallback?"top-static-title":"top-scene-title"}>Top Set<span>.</span></h3>
+  <p className={styles.topThesis}>The work behind progress.</p>
+  <p className={styles.topDescription}>A lifting-first workout tracker built around durable sessions, personal progress and fair competition.</p>
+  <a className={styles.link} href="/work/top-set/" data-analytics-event="case_study_open" data-analytics-label="Top Set">Read case study</a>
+ </div>;
+}
+function GymBackdrop(){
+ return <div className={styles.gymBackdrop} aria-hidden="true">
+  <img src="/software-media/top-set/gym.jpg" alt="" decoding="async" loading="lazy" onError={e=>{e.currentTarget.hidden=true;}}/>
+ </div>;
+}
+function TopSetFallback(){
+ return <section className={styles.topFallback} aria-labelledby="top-static-title" data-top-set="static">
+  <GymBackdrop/>
+  <TopSetCopy fallback/>
+  <div className={styles.topStaticPhone}><img src="/projects/top-set-active-workout.jpeg" width={1007} height={2047} alt="Actual Top Set active workout screen, with a completed barbell bench press set." loading="lazy" decoding="async"/></div>
+  <p className={styles.topCredit}>Actual active-workout capture</p>
+ </section>;
+}
+
 function CollabProduct({fallback=false}:{fallback?:boolean}){
  const titleId=fallback?"collab-static-title":"collab-scene-title";
  return (
   <section className={fallback?styles.collabFallback:styles.collabWorld} aria-labelledby={titleId} data-collab-stage="r03-10">
    <div className={styles.collabLighting} aria-hidden="true"/>
+   {!fallback&&<GymBackdrop/>}
    <div className={styles.collabCopy}>
     <p className={styles.eyebrow}>Real-time product · Mobile-first PWA</p>
     <h3 id={titleId}>Two separate worlds.<br/>One shared space<span>.</span></h3>
@@ -118,6 +143,7 @@ function CollabProduct({fallback=false}:{fallback?:boolean}){
        <div className={styles.deviceScreen}>
         <img src="/projects/collaborative-pwa-private-blurred.png" width={1013} height={2048} alt="" decoding="async"/>
         {!fallback&&<NoteDemo side={side}/>}
+        {!fallback&&side==="cool"&&<div className={styles.topScreen}><img src="/projects/top-set-active-workout.jpeg" width={1007} height={2047} alt="" decoding="async"/></div>}
        </div>
        <div className={styles.deviceGlass}/>
        <div className={styles.deviceButton}/>
@@ -125,6 +151,8 @@ function CollabProduct({fallback=false}:{fallback?:boolean}){
      </div>
     ))}
    </div>
+   {!fallback&&<TopSetCopy/>}
+   {!fallback&&<p className={styles.topCredit}>Actual active-workout capture</p>}
    {!fallback&&<div className={styles.syncPulse} aria-hidden="true"><span/></div>}
    <p className={styles.collabCredit}><span className={styles.captureCredit}>Actual shared-home capture · Private names redacted</span>{!fallback&&<span className={styles.demoCredit}>Local demo · Fictional note · No live account</span>}</p>
   </section>
@@ -151,7 +179,7 @@ export default function CrmScene() {
   const videoFailed=()=>{filmReady=false;invalidate?.();};
   clip.addEventListener("loadeddata",videoReady);clip.addEventListener("seeked",videoReady);clip.addEventListener("error",videoFailed);
   const reset=()=>{
-   for(const name of ["--blend","--crm-zoom","--detail","--exit","--push","--out","--flare","--night","--lamps","--ball","--derby-title","--light-x","--light-y","--approach","--arrival","--film-opacity","--macro-opacity","--macro-scale","--flight-title","--product-radius","--product-surface","--product-capture","--product-copy","--product-scale","--product-visibility","--product-link","--derby-departure","--collab-world","--collab-visible","--collab-left","--collab-right","--collab-left-yaw","--collab-right-yaw","--collab-left-x","--collab-right-x","--collab-left-light","--collab-right-light","--collab-copy","--collab-link","--sync-compose","--sync-sent","--sync-received","--sync-seen","--sync-pulse","--sync-x","--sync-y","--sync-focus","--sync-caption","--sync-sender","--sync-recipient"])screen.style.removeProperty(name);
+   for(const name of ["--blend","--crm-zoom","--detail","--exit","--push","--out","--flare","--night","--lamps","--ball","--derby-title","--light-x","--light-y","--approach","--arrival","--film-opacity","--macro-opacity","--macro-scale","--flight-title","--product-radius","--product-surface","--product-capture","--product-copy","--product-scale","--product-visibility","--product-link","--derby-departure","--collab-world","--collab-visible","--collab-left","--collab-right","--collab-left-yaw","--collab-right-yaw","--collab-left-x","--collab-right-x","--collab-left-light","--collab-right-light","--collab-copy","--collab-link","--sync-compose","--sync-sent","--sync-received","--sync-seen","--sync-pulse","--sync-x","--sync-y","--sync-focus","--sync-caption","--sync-sender","--sync-recipient","--top-departure","--top-gym","--top-travel","--top-yaw","--top-screen","--top-copy","--top-link","--top-scale","--top-dx","--top-dy","--top-tilt","--top-visible"])screen.style.removeProperty(name);
    invalidate=undefined;clip.pause();
    plates.forEach(plate=>plate.removeAttribute("transform"));
   };
@@ -169,7 +197,8 @@ export default function CrmScene() {
      invalidate=request;
      return {
       render({progress,layout,size}){
-       const syncShot=syncFrame(progress,layout==="compact");
+       const top=topFrame(progress,layout==="compact");
+       const syncShot=syncFrame(top.sync,layout==="compact");
        const collab=collabFrame(syncShot.collab,layout==="compact");
        const reveal=revealFrame(collab.reveal,layout==="compact");
        const derby=derbyFrame(reveal.derby,layout==="compact");
@@ -195,8 +224,9 @@ export default function CrmScene() {
         if(target!==null&&Math.abs(clip.currentTime-target)>.045){try{clip.currentTime=target;}catch{filmReady=false;}}
        }
        const weights=filmWeights(derby,filmReady&&!clip.error);
+       for(const [key,value] of Object.entries({"--top-departure":top.departure,"--top-gym":top.gym,"--top-travel":top.travel,"--top-yaw":top.yaw+"deg","--top-screen":top.screen,"--top-copy":top.copy,"--top-link":top.link?"visible":"hidden","--top-scale":top.scale,"--top-dx":top.dx+"vw","--top-dy":top.dy+"svh","--top-tilt":top.tilt+"deg","--top-visible":top.copy>0?"visible":"hidden"}))screen.style.setProperty(key,String(value));
        for(const [key,value] of Object.entries({"--sync-compose":syncShot.compose,"--sync-sent":syncShot.sent,"--sync-received":syncShot.received,"--sync-seen":syncShot.seen,"--sync-pulse":syncShot.pulse,"--sync-x":syncShot.x+"%","--sync-y":syncShot.y+"%","--sync-focus":syncShot.focus,"--sync-caption":syncShot.caption,"--sync-sender":syncShot.senderLight,"--sync-recipient":syncShot.recipientLight}))screen.style.setProperty(key,String(value));
-       for(const [key,value] of Object.entries({"--derby-departure":collab.departure,"--collab-world":collab.world,"--collab-visible":collab.visible?"visible":"hidden","--collab-left":collab.left,"--collab-right":collab.right,"--collab-left-yaw":collab.leftYaw+"deg","--collab-right-yaw":collab.rightYaw+"deg","--collab-left-x":collab.leftX+"vw","--collab-right-x":collab.rightX+"vw","--collab-left-light":collab.leftLight,"--collab-right-light":collab.rightLight,"--collab-copy":collab.copy,"--collab-link":collab.link?"visible":"hidden"}))screen.style.setProperty(key,String(value));
+       for(const [key,value] of Object.entries({"--derby-departure":collab.departure,"--collab-world":collab.world,"--collab-visible":collab.visible?"visible":"hidden","--collab-left":collab.left,"--collab-right":collab.right,"--collab-left-yaw":collab.leftYaw+"deg","--collab-right-yaw":collab.rightYaw+"deg","--collab-left-x":collab.leftX+"vw","--collab-right-x":collab.rightX+"vw","--collab-left-light":collab.leftLight,"--collab-right-light":collab.rightLight,"--collab-copy":collab.copy,"--collab-link":collab.link&&top.departure<.15?"visible":"hidden"}))screen.style.setProperty(key,String(value));
        for(const [key,value] of Object.entries({"--product-radius":reveal.radius+"vmax","--product-surface":reveal.surface,"--product-capture":reveal.capture,"--product-copy":reveal.copy,"--product-scale":reveal.scale,"--product-visibility":reveal.visible&&collab.departure<1?"visible":"hidden","--product-link":reveal.link&&collab.departure<.20?"visible":"hidden"}))screen.style.setProperty(key,String(value));
        for(const [key,value] of Object.entries({"--arrival":weights.arrival,"--film-opacity":weights.film,"--macro-opacity":weights.macro,"--macro-scale":derby.macroScale,"--flight-title":filmReady?derby.title:1-derby.macro}))screen.style.setProperty(key,String(value));
       },
@@ -219,7 +249,7 @@ export default function CrmScene() {
  },[]);
 
  return (
-  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-10">
+  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-11">
    <div ref={stage} className={styles.stage}>
     <div className={styles.visual} ref={visual} aria-hidden="true">
      <img ref={photo} className={styles.assembled} src={PHOTO} width={800} height={450} alt="" decoding="async"/>
@@ -266,6 +296,7 @@ export default function CrmScene() {
    </div>
    <DerbyProduct fallback/>
    <CollabProduct fallback/>
+   <TopSetFallback/>
   </section>
  );
 }

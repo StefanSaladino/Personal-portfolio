@@ -181,7 +181,7 @@ test("editorial portfolio retains case studies and eliminates directional link i
     assert.doesNotMatch(content, /<Arrow\b|<FrameStep\b|[←→↑↓↗↘↖↙]/u);
   }
   const home = await readFile(path.join(out, "index.html"), "utf8");
-  assert.match(home, /software-studies/);
+  assert.match(home, /data-top-set="static"/);
   assert.match(home, /editorial-about/);
   assert.match(home, /study-boomer-automation-crm/);
   for (const image of ["home-run-derby-dashboard.png","collaborative-pwa-private-blurred.png","top-set-active-workout.jpeg"]) {

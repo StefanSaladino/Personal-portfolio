@@ -1,0 +1,1 @@
+export function topFrame(progress:number,compact?:boolean):{sync:number;q:number;departure:number;gym:number;travel:number;yaw:number;screen:number;copy:number;link:boolean;scale:number;dx:number;dy:number;tilt:number};

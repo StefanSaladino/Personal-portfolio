@@ -6,7 +6,6 @@ import Showcase from "./Showcase";
 import SoftwareHandoff from "./SoftwareHandoff";
 import CrmScene from "./CrmScene";
 import { Mark } from "./Icons";
-import { cases } from "./projects";
 
 const EMAIL_CODEPOINTS = [
   115, 116, 101, 102, 97, 110, 46, 115, 97, 108, 97, 100, 105, 110, 111, 64, 103, 109, 97, 105, 108, 46,
@@ -41,18 +40,6 @@ export default function Home() {
         <section id="software" className="software editorial-software" aria-labelledby="software-title">
           <SoftwareHandoff />
           <CrmScene />
-          <div className="software-studies">
-            {cases.slice(3).map(([name, category, path], i) => (
-              <a className={"software-study study-" + path} key={path} href={"/work/" + path + "/"} data-analytics-event="case_study_open" data-analytics-label={name}>
-                <div className="study-visual">
-                  <img src={["/projects/top-set-active-workout.jpeg"][i]} alt={name + " product interface"} loading="lazy" decoding="async" />
-                </div>
-                <div className="study-copy"><p className="study-category">{category}</p><h3>{name}</h3><p>{[
-                  "A published lifting-first fitness app designed for durable workout logging and fair competition."
-                ][i]}</p><span className="study-link">Read case study</span></div>
-              </a>
-            ))}
-          </div>
           <div className="other-clients">
             <p>More client websites</p>
             <a href="https://davidcolavita.com/" target="_blank" rel="noreferrer" data-analytics-event="client_site_visit" data-analytics-label="David Colavita">David Colavita</a>
@@ -113,7 +100,7 @@ export default function Home() {
           The filmstrip and silent reel feature my interface work. Photography for Æther by Darina
           Belonogova and Sound On, Calibre by Tony Litvyak, Oltre by Rui Veiga, and Sticazzi by Firas
           Chougari, all via <a href="https://www.pexels.com/license/">Pexels</a>. White Forest Homes
-          supplied its project photography. The Derby transition baseball photograph is by <a href="https://stocksnap.io/photo/baseball-ball-TXQJEEV01S">Kai Oberhäuser via StockSnap (CC0)</a>. Derby action footage is sourced from <a href="https://mixkit.co/free-stock-video/batter-hits-a-baseball-853/">Mixkit (Stock Video Free License)</a>, with <a href="https://www.pexels.com/video/dynamic-nighttime-baseball-game-action-scene-33930470/">Marc Alz via Pexels</a> as an alternate source.
+          supplied its project photography. The Derby transition baseball photograph is by <a href="https://stocksnap.io/photo/baseball-ball-TXQJEEV01S">Kai Oberhäuser via StockSnap (CC0)</a>. Derby action footage is sourced from <a href="https://mixkit.co/free-stock-video/batter-hits-a-baseball-853/">Mixkit (Stock Video Free License)</a>, with <a href="https://www.pexels.com/video/dynamic-nighttime-baseball-game-action-scene-33930470/">Marc Alz via Pexels</a> as an alternate source. Top Set gym photography by <a href="https://www.pexels.com/photo/close-up-shot-of-a-barbell-6389516/">Tima Miroshnichenko via Pexels</a>.
         </p>
         <p>
           The Sticazzi cup is adapted from{" "}
