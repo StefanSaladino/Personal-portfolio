@@ -6,6 +6,7 @@ import SiteHeader from "../SiteHeader";
 import { CaseSection, ChapterHeading, CaseMedia, CaseNarrative } from "./CaseStudyPrimitives";
 import styles from "./CaseStudy.module.css";
 import "../case-navigation.css";
+import CrmHeroArtwork from "./CrmHeroArtwork";
 
 type CaseStudyData = {
   index: string;
@@ -54,7 +55,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
         <span className="case-edition">Software / {data.index}</span>
       </div>
 
-      <CaseSection className="case-hero" labelledBy="case-title">
+      <CaseSection className={data.theme === "crm" ? `case-hero ${styles.crmHero}` : "case-hero"} labelledBy="case-title">
         <p className="section-index">Case study / {data.index}</p>
         <div className="case-title">
           <p>{data.kicker}</p>
@@ -64,6 +65,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
           </h1>
         </div>
         <p className="case-thesis">{data.thesis}</p>
+        {data.theme === "crm" && <CrmHeroArtwork />}
       </CaseSection>
 
       <nav className="case-chapters" aria-label="Case study chapters">

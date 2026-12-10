@@ -138,3 +138,106 @@
 @media (prefers-reduced-motion: reduce) {
   .foundation *, .foundation *::before, .foundation *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* R04.03 — CRM only. A single continuous graphite studio, not a media card.
+   The original-resolution photograph is the object. No effects on its pixels. */
+.foundation[data-case-theme="crm"] { --case-bg: #09090a; }
+.foundation[data-case-theme="crm"] :global(.case-masthead) { border-color: #ffffff1c; }
+.foundation:global(.case-study) .crmHero:global(.case-hero) {
+  position: relative;
+  isolation: isolate;
+  min-height: max(460px, calc(100svh - clamp(110px, 15svh, 170px) - 49px));
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  grid-template-areas: "index artwork" "title artwork" "thesis artwork";
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  align-items: center;
+  column-gap: clamp(16px, 2.5vw, 52px);
+  row-gap: clamp(14px, 2.8svh, 30px);
+  padding-block: clamp(32px, 5svh, 68px);
+  overflow: hidden;
+  background: #09090a;
+}
+.crmHero > :global(.section-index) { grid-area: index; align-self: end; }
+.crmHero > :global(.case-title) { grid-area: title; z-index: 1; }
+.foundation:global(.case-study) .crmHero :global(.case-title) h1 {
+  font-size: clamp(44px, 5.4vw, 100px);
+  line-height: .99;
+  letter-spacing: -.065em;
+  text-wrap: initial;
+  overflow-wrap: normal;
+}
+.crmHero :global(.case-title) p { margin-bottom: clamp(12px, 2svh, 20px); font-size: clamp(13px, 1.05vw, 17px); }
+.crmHero :global(.case-title-accent) { color: var(--case-accent); }
+.foundation .crmHero :global(.case-thesis) {
+  grid-area: thesis;
+  align-self: start;
+  z-index: 1;
+  max-width: 34ch;
+  font-size: clamp(17px, 1.65vw, 27px);
+  line-height: 1.45;
+  color: #c3c2bd;
+}
+.crmArtwork {
+  grid-area: artwork;
+  position: relative;
+  align-self: center;
+  min-width: 0;
+  margin: 0;
+  z-index: 0;
+}
+.crmArtworkSurface {
+  width: 126%;
+  margin-inline-start: -10%;
+  aspect-ratio: 1672 / 940;
+  position: relative;
+  /* A fixed edge blend hides the photograph boundary, without blurring the object. */
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+}
+.crmArtworkSurface img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+}
+.crmArtworkSurface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, #09090a 0%, transparent 10%, transparent 85%, #09090a 100%);
+}
+.crmArtworkCaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-top: clamp(10px, 1.6svh, 20px);
+  color: #bcb3a7;
+  font: 400 10px/1.6 var(--mono);
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+.crmArtworkCaption span:first-child { color: var(--case-accent); }
+@media (min-width: 761px) and (min-aspect-ratio: 4/5) and (max-height: 650px) {
+  .foundation:global(.case-study) .crmHero:global(.case-hero) { min-height: 420px; }
+  .foundation:global(.case-study) .crmHero :global(.case-title) h1 { font-size: clamp(44px, 4.8vw, 80px); }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .foundation:global(.case-study) .crmHero:global(.case-hero) {
+    min-height: max(0px, calc(100svh - 135px));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "index" "title" "thesis" "artwork";
+    grid-template-rows: auto;
+    align-content: center;
+    row-gap: clamp(12px, 2svh, 22px);
+    padding-block: clamp(26px, 4svh, 48px);
+  }
+  .foundation:global(.case-study) .crmHero :global(.case-title) h1 { font-size: clamp(42px, 11vw, 76px); }
+  .crmHero :global(.case-title) p { margin-bottom: 10px; }
+  .foundation .crmHero :global(.case-thesis) { font-size: clamp(16px, 4.3vw, 22px); max-width: 36ch; }
+  .crmArtworkSurface { width: 116%; max-width: 1000px; margin-inline: auto; margin-inline-start: -8%; }
+  .crmArtworkCaption { font-size: 9px; margin-top: 4px; }
+}
