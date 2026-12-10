@@ -425,3 +425,30 @@
 .deviceGlass{background:linear-gradient(124deg,#ffffff0b,transparent 23%,transparent 83%,#ffffff04)}
 .noteReceive{backdrop-filter:none;-webkit-backdrop-filter:none}
 .deviceScreen{text-rendering:optimizeLegibility}
+
+/* Native-resolution detail. At a readable desktop hold the device face is
+   ordinary 2D layout, not a small 3D raster enlarged by a camera transform.
+   Enter/exit rotations retain the original depth model and scroll allocation. */
+@media(min-width:761px) and (min-aspect-ratio:4/5) and (min-height:551px) and (prefers-reduced-motion:no-preference){
+ .stage[data-cinema-ready="true"] .collabWorld .devicePosition{
+  --device-base-width:min(23vw,30svh,350px);
+  width:var(--device-base-width);
+ }
+ .stage[data-cinema-ready="true"] .collabWorld .deviceWarm{--yaw:var(--collab-display-warm-yaw,var(--collab-left-yaw))}
+ .stage[data-cinema-ready="true"] .collabWorld .deviceCool{--yaw:var(--collab-display-cool-yaw,var(--collab-right-yaw))}
+ .stage[data-cinema-ready="true"] .collabWorld .deviceWarm[data-flat-screen]{
+  width:calc(var(--device-base-width) * var(--collab-display-warm-scale,1));
+  transform:translate(-50%,-50%) translateX(var(--device-x));
+ }
+ .stage[data-cinema-ready="true"] .collabWorld .deviceCool[data-flat-screen]{
+  width:calc(var(--device-base-width) * var(--collab-display-cool-scale,1));
+  transform:translate(-50%,-50%) translateX(var(--device-x)) translate(var(--top-dx),var(--top-dy));
+ }
+ .stage[data-cinema-ready="true"] .devicePosition[data-flat-screen]{perspective:none;transform-style:flat}
+ .stage[data-cinema-ready="true"] .devicePosition[data-flat-screen] .deviceBody{transform:rotate(var(--tilt));transform-style:flat}
+ .stage[data-cinema-ready="true"] .devicePosition[data-flat-screen] :is(.deviceRail,.deviceScreen,.deviceGlass,.deviceButton){transform:none;backface-visibility:visible}
+ .stage[data-cinema-ready="true"] .devicePosition[data-flat-screen] .deviceBack{display:none}
+}
+@media(min-width:1000px) and (min-aspect-ratio:6/5) and (min-height:551px) and (prefers-reduced-motion:no-preference){
+ .stage[data-cinema-ready="true"] .collabWorld .devicePosition{--device-base-width:min(24vw,34svh,400px)}
+}

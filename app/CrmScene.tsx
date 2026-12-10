@@ -12,9 +12,10 @@ import { topFrame } from "./cinema/top-motion.mjs";
 import { progressFrame, EXAMPLE_SET, setMetrics } from "./cinema/progress-motion.mjs";
 import { createStyleCache, visibleLayers, scopeFor, createPaintCache } from "./cinema/render-budget.mjs";
 import { createNativeShot } from "./cinema/native-shot.mjs";
+import { displayPose } from "./cinema/phone-display.mjs";
 import styles from "./CrmScene.module.css";
 
-const PHOTO="/software-media/crm/monolith-display.webp";
+const PHOTO="/software-media/crm/monolith-master.webp";
 const BASEBALL="https://cdn.stocksnap.io/img-thumbs/960w/baseball-ball_TXQJEEV01S.jpg";
 const DERBY_VIDEO="/software-media/derby/swing.mp4";
 const TOP="112,175 273,126 717,172 581,235";
@@ -199,13 +200,19 @@ export default function CrmScene() {
   const scoped={stage:createStyleCache(screen.style),derby:createStyleCache((find(styles.derbyWorld)??screen).style),product:createStyleCache((find(styles.productReveal)??screen).style),collab:createStyleCache((find(styles.collabWorld)??screen).style)};
   const stylesCache={set(key:string,value:string|number){return scoped[scopeFor(key)].set(key,value);},clear(){Object.values(scoped).forEach(cache=>cache.clear());}};
   const paintCache=createPaintCache({assembled:find(styles.assembled),exploded:find(styles.exploded),derby:find(styles.derbyWorld),flare:find(styles.matchLight),film:find(styles.swingFilm),arrival:find(styles.baseball),macro:find(styles.macroBall),gym:find(styles.gymBackdrop),training:find(styles.trainingFilm),warm:find(styles.deviceWarm),product:find(styles.productReveal),collab:find(styles.collabWorld)});
+  const warmDevice=find(styles.deviceWarm),coolDevice=find(styles.deviceCool);
+  let warmFlat=false,coolFlat=false;
+  const flatScreens=(warm:boolean,cool:boolean)=>{
+   if(warm!==warmFlat){warmFlat=warm;warmDevice?.toggleAttribute("data-flat-screen",warm);}
+   if(cool!==coolFlat){coolFlat=cool;coolDevice?.toggleAttribute("data-flat-screen",cool);}
+  };
   let lastSpread:number|undefined;
   let alive=true,loaded=false,stop:(()=>void)|undefined;
   let invalidate:(()=>void)|undefined,requested=false,trainingRequested=false;
   const derbyShot=createNativeShot(clip,()=>invalidate?.());
   const trainingShot=training?createNativeShot(training,()=>invalidate?.()):null;
   const reset=()=>{
-   stylesCache.clear();paintCache.clear();derbyShot.reset();trainingShot?.reset();lastSpread=undefined;
+   stylesCache.clear();paintCache.clear();flatScreens(false,false);derbyShot.reset();trainingShot?.reset();lastSpread=undefined;
    invalidate=undefined;
    plates.forEach(plate=>plate.removeAttribute("transform"));
   };
@@ -232,6 +239,9 @@ export default function CrmScene() {
        const bridge=bridgeFrame(derby.bridge,layout==="compact");
        const state=crmFrame(bridge.crm);
        const compact=layout==="compact";
+       const phones=displayPose(collab,top,syncShot,workout,compact);
+       flatScreens(phones.warmFlat,phones.coolFlat);
+       for(const [key,value] of Object.entries({"--collab-display-warm-yaw":phones.warmYaw+"deg","--collab-display-cool-yaw":phones.coolYaw+"deg","--collab-display-warm-scale":phones.warmScale,"--collab-display-cool-scale":phones.coolScale}))stylesCache.set(key,String(value));
        const width=Math.min(window.innerWidth*(compact?1.24:.82),compact?820:1480);
        const maxGap=Math.min(compact?30:52,size.cssHeight*(compact ? .046 : .065));
        const spread=state.separation*maxGap*836/width;
@@ -290,10 +300,10 @@ export default function CrmScene() {
  },[]);
 
  return (
-  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-12-image-clarity">
+  <section ref={track} className={styles.track+" study-boomer-automation-crm"} aria-labelledby="crm-scene-title" data-scene="crm" data-revision="r03-12-native-image-detail">
    <div ref={stage} className={styles.stage}>
     <div className={styles.visual} ref={visual} aria-hidden="true">
-     <img ref={photo} className={styles.assembled} src={PHOTO} width={2400} height={1350} alt="" decoding="async"/>
+     <img ref={photo} className={styles.assembled} src={PHOTO} width={1672} height={940} alt="" decoding="async"/>
      <svg className={styles.exploded} viewBox="0 0 836 470" preserveAspectRatio="none" focusable="false">
       <defs>
        <clipPath id="crm-top-photo"><polygon points={TOP}/></clipPath>

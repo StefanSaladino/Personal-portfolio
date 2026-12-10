@@ -1,0 +1,1 @@
+export function displayPose(collab:{left:number;right:number;leftYaw:number;rightYaw:number},top:{q:number;yaw:number;scale:number},sync:{focus:number},workout:{phoneScale:number},compact?:boolean):{warmYaw:number;coolYaw:number;warmScale:number;coolScale:number;warmFlat:boolean;coolFlat:boolean};
