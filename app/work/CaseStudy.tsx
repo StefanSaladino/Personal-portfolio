@@ -14,6 +14,7 @@ import CrmIntelligenceChapter from "./CrmIntelligenceChapter";
 import CrmEngineeringChapter from "./CrmEngineeringChapter";
 import CrmClosing from "./CrmClosing";
 import DerbyHero from "./DerbyHero";
+import DerbyOpeningFilm from "./DerbyOpeningFilm";
 
 type CaseStudyData = {
   index: string;
@@ -47,6 +48,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
   usePortfolioAnalytics();
   const nextHref = data.nextHref.startsWith("/work/") ? data.nextHref.replace(/\/+$/, "") + "/" : data.nextHref;
   const chapters = [
+    ...(data.theme === "hrd" ? [{ id: "opening-pitch", label: "Opening pitch" }] : []),
     { id: "overview", label: "Overview" },
     ...(data.imageSrc ? [{ id: "interface", label: "Product" }] : []),
     { id: "architecture", label: "Architecture" },
@@ -83,6 +85,8 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
       <nav className="case-chapters" aria-label="Case study chapters">
         <ol>{chapters.map(chapter => <li key={chapter.id}><a href={`#${chapter.id}`}>{chapter.label}</a></li>)}</ol>
       </nav>
+
+      {data.theme === "hrd" && <DerbyOpeningFilm />}
 
       <CaseSection id="overview" className="case-brief" labelledBy="overview-heading">
         <ChapterHeading id="overview-heading" label="Project overview" title="The product." />
