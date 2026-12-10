@@ -1,6 +1,6 @@
 /* R04.17 — a warm, intimate editorial environment, distinct from the homepage's dark studio.
    Use the original shared device classes; no new CSS-drawn hardware. */
-:global(.case-study) .hero:global(.case-hero){display:block;position:relative;overflow:hidden;padding:0;min-width:0;color:#392732;background:#efe5dc}
+:global(.case-study) .hero:global(.case-hero){display:block;position:relative;overflow:clip;padding:0;min-width:0;color:#392732;background:#efe5dc}
 .composition{position:relative;isolation:isolate;max-width:1720px;margin-inline:auto;padding:clamp(24px,3.5vw,60px) var(--case-gutter);display:grid;gap:clamp(18px,2.5vw,36px);background:radial-gradient(ellipse at 74% 46%,#fff9f0 0%,#f2e5dc 37%,#e6d0cc 76%,#dbc3c5 100%)}
 .edition,.endnote{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 20px;border-block:1px solid #603c4e40;padding-block:11px;font:500 11px/1.5 var(--mono);letter-spacing:.075em;color:#704653;text-transform:uppercase}
 .layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(20px,3vw,56px)}
@@ -48,7 +48,7 @@
 .deviceSpace .deviceFace{transform:none;backface-visibility:visible}
 .deviceSpace .deviceBack{display:none}
 @media(prefers-reduced-motion:no-preference){
- .track[data-collab-motion="pinned"]::after{content:"";display:block;height:clamp(280px,65svh,620px);pointer-events:none}
+ .track[data-collab-motion="pinned"]::after{content:"";display:block;height:clamp(360px,80svh,760px);pointer-events:none}
  :global(.case-study) .track[data-collab-motion="pinned"] .hero:global(.case-hero){position:sticky;top:72px}
  .track[data-collab-motion] .productStage .deviceSpace{--collab-left-x:var(--case-warm-x,0px);--collab-right-x:var(--case-cool-x,0px);--collab-left-yaw:var(--case-warm-yaw,0deg);--collab-right-yaw:var(--case-cool-yaw,0deg);--collab-left-light:var(--case-shared-light,1);--collab-right-light:var(--case-shared-light,1)}
  .track[data-collab-motion] .devicePosition[data-device="warm"]{transform:translate(-50%,-50%) translate(var(--device-x),var(--case-warm-y,0px));opacity:var(--case-warm-opacity,1)}
@@ -56,7 +56,6 @@
  .track[data-collab-motion] .composition[data-collab-settled="false"] .devicePosition{perspective:1000px;transform-style:preserve-3d}
  .track[data-collab-motion] .composition[data-collab-settled="false"] .deviceBody{transform:rotateZ(var(--tilt)) rotateY(var(--yaw));transform-style:preserve-3d}
  .track[data-collab-motion] .composition[data-collab-settled="false"] .deviceBack{display:block}
- .track[data-collab-motion] .composition[data-collab-settled="false"] .deviceFace{transform:revert-layer}
  /* Retain the actual shared frame depths when rotating, then use flat layout at rest. */
  .track[data-collab-motion] .composition[data-collab-settled="false"] .deviceFace:nth-child(2){transform:translateZ(0)}
  .track[data-collab-motion] .composition[data-collab-settled="false"] .deviceFace:nth-child(3){transform:translateZ(2px)}
@@ -68,3 +67,19 @@
  .composition{padding-block:clamp(20px,3svh,42px);gap:clamp(15px,2svh,30px)}
 }
 @media(prefers-reduced-motion:reduce){.devicePosition{opacity:1!important}.deviceBody{transform:rotate(var(--tilt))!important}}
+
+/* R04.18R: keep the phone stage itself in view, with native scrolling through its travel. */
+.productTrack{position:relative;width:100%;min-width:0}
+.productTrack .productStage{margin-inline:auto}
+@media(prefers-reduced-motion:no-preference){
+ .track[data-collab-motion="product"] .productTrack{padding-bottom:clamp(320px,72svh,650px)}
+ .track[data-collab-motion="product"] .productStage{position:sticky;top:88px}
+ .track[data-collab-motion="product"] .layout{align-items:start}
+ .track[data-collab-motion="product"] .copy{align-self:start}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .productStage{width:min(100%,440px,max(230px,calc((100svh - 120px)/1.08)))}
+ .deviceSpace .devicePosition{width:43%}
+ .deviceSpace .devicePosition[data-device="warm"]{left:27%;top:44%}
+ .deviceSpace .devicePosition[data-device="cool"]{left:73%;top:56%}
+}

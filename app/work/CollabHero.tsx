@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { mountCinema } from "../cinema/lifecycle.mjs";
 import { createStyleCache } from "../cinema/render-budget.mjs";
-import { collabCaseFrame } from "./collab-case-motion.mjs";
+import { collabCaseFrame, collabFlowProgress } from "./collab-case-motion.mjs";
 import type { CaseStudyData } from "./CaseStudy";
 import { CaseSection } from "./CaseStudyPrimitives";
 import deviceStyles from "../CrmScene.module.css";
@@ -14,11 +14,11 @@ const CAPTURE="/projects/collaborative-pwa-private-blurred.png";
 /** R04.17 — existing approved device frame, not new hardware artwork. */
 export default function CollabHero({data}:{data:Pick<CaseStudyData,"index"|"title"|"accent"|"imageSrc">}){
  const src=data.imageSrc||CAPTURE;
- const track=useRef<HTMLDivElement>(null),composition=useRef<HTMLDivElement>(null),productStage=useRef<HTMLDivElement>(null);
+ const track=useRef<HTMLDivElement>(null),composition=useRef<HTMLDivElement>(null),productStage=useRef<HTMLDivElement>(null),productTrack=useRef<HTMLDivElement>(null);
  useEffect(()=>{
-  const t=track.current,scene=composition.current,product=productStage.current;
+  const t=track.current,scene=composition.current,product=productStage.current,productRun=productTrack.current;
   const stage=scene?.closest<HTMLElement>(".case-hero");
-  if(!t||!scene||!product||!stage||window.location.hash)return;
+  if(!t||!scene||!product||!productRun||!stage||window.location.hash)return;
   const reduce=window.matchMedia("(prefers-reduced-motion: reduce)"),compact=window.matchMedia("(max-width:760px), (max-aspect-ratio:4/5), (max-height:550px)");
   const cache=createStyleCache(scene.style);
   let stop:(()=>void)|undefined,mode="",failed=false;
@@ -26,15 +26,18 @@ export default function CollabHero({data}:{data:Pick<CaseStudyData,"index"|"titl
   const disable=()=>{stop?.();stop=undefined;mode="";t.removeAttribute("data-collab-motion");reset();};
   const sync=()=>{
    if(failed||reduce.matches){disable();return;}
-   // Pin only if the entire composition fits below the fixed header. Compact/short screens stay in flow.
-   const desired=!compact.matches&&stage.getBoundingClientRect().height<=window.innerHeight-72+2?"pinned":"flow";
+   // Compact screens pin just the product, not the entire editorial hero.
+   const fullFits=!compact.matches&&stage.getBoundingClientRect().height<=window.innerHeight-72+2;
+   const productFits=window.innerHeight>=560&&product.getBoundingClientRect().height<=window.innerHeight-100;
+   const desired=fullFits?"pinned":productFits?"product":"flow";
    if(stop&&mode===desired)return;
    disable();mode=desired;t.setAttribute("data-collab-motion",mode);
-   stop=mountCinema([{track:t,stage,inset:()=>72,create(){
+   const run=mode==="product"?productRun:t,screen=mode==="product"?product:stage;
+   stop=mountCinema([{track:run,stage:screen,inset:()=>mode==="product"?88:72,create(){
     let settled:boolean|undefined;
     return {render({progress,layout}){
      const rect=product.getBoundingClientRect();
-     const p=mode==="pinned"?progress:(window.innerHeight-rect.top)/Math.max(1,Math.min(window.innerHeight*.66,rect.height*.72));
+     const p=mode==="flow"?collabFlowProgress(rect.top,rect.height,window.innerHeight):progress;
      const f=collabCaseFrame(p,layout==="compact");
      cache.set("--case-warm-yaw",f.warmYaw.toFixed(3)+"deg");cache.set("--case-cool-yaw",f.coolYaw.toFixed(3)+"deg");
      cache.set("--case-warm-x",f.warmX.toFixed(2)+"px");cache.set("--case-cool-x",f.coolX.toFixed(2)+"px");
@@ -46,10 +49,10 @@ export default function CollabHero({data}:{data:Pick<CaseStudyData,"index"|"titl
    },onError(){failed=true;t.removeAttribute("data-collab-motion");reset();}}]);
   };
   reduce.addEventListener("change",sync);compact.addEventListener("change",sync);window.addEventListener("resize",sync,{passive:true});
-  const observer=typeof ResizeObserver==="function"?new ResizeObserver(sync):null;observer?.observe(stage);sync();
+  const observer=typeof ResizeObserver==="function"?new ResizeObserver(sync):null;observer?.observe(stage);observer?.observe(product);sync();
   return()=>{observer?.disconnect();reduce.removeEventListener("change",sync);compact.removeEventListener("change",sync);window.removeEventListener("resize",sync);disable();};
  },[]);
- return <div ref={track} className={styles.track} data-collab-case-sequence="r04-18"><CaseSection className={`case-hero ${styles.hero}`} labelledBy="case-title">
+ return <div ref={track} className={styles.track} data-collab-case-sequence="r04-18" data-collab-refinement="visible-travel"><CaseSection className={`case-hero ${styles.hero}`} labelledBy="case-title">
   <div ref={composition} className={styles.composition} data-collab-case-hero="r04-17">
    <header className={styles.edition}><span>Case study / {data.index}</span><span>Real-time product / Mobile-first PWA</span></header>
    <div className={styles.layout}>
@@ -61,6 +64,7 @@ export default function CollabHero({data}:{data:Pick<CaseStudyData,"index"|"titl
      <p className={styles.description}>A place for two people to keep the things they plan, share and remember together — while keeping the things that belong to each person private.</p>
     </div>
     <figure className={styles.product}>
+     <div ref={productTrack} className={styles.productTrack}>
      <div ref={productStage} className={styles.productStage}>
       <div className={deviceStyles.deviceSpace+" "+styles.deviceSpace} aria-hidden="true">
        {(["warm","cool"] as const).map(side=>(
@@ -77,6 +81,7 @@ export default function CollabHero({data}:{data:Pick<CaseStudyData,"index"|"titl
         </div>
        ))}
       </div>
+     </div>
      </div>
      <figcaption className={styles.caption}><span>Original shared-home capture on both devices</span><span>Private names redacted</span></figcaption>
     </figure>
