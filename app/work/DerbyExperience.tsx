@@ -180,14 +180,22 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
    <div className={styles.handoffPaper} aria-hidden="true"/>
    <div className={styles.handoffCopy}><p className={styles.kicker}>Next case study / 03</p><h2 id="next-heading">From competition<br/>to connection.</h2><p>One game ends. A shared experience begins.</p><a href={nextHref} data-analytics-event="case_study_open" data-analytics-label={data.nextLabel}>{data.nextLabel}</a></div>
    <figure className={styles.handoffDevices}>
-    <div className={styles.handoffPhone}>
-     <div className={deviceStyles.deviceBody}>
-      <div className={deviceStyles.deviceRail} aria-hidden="true"/>
-      <div className={deviceStyles.deviceScreen}><img src="/projects/collaborative-pwa-private-blurred.png" width={1013} height={2048} alt="Original Collaborative PWA shared-home interface, with private names redacted" loading="lazy" decoding="async"/></div>
-      <div className={deviceStyles.deviceGlass} aria-hidden="true"/>
-     </div>
+    <div className={deviceStyles.deviceSpace+" "+styles.handoffSpace} aria-hidden="true">
+     {(["warm","cool"] as const).map(side=>(
+      <div className={deviceStyles.devicePosition+" "+(side==="warm"?deviceStyles.deviceWarm:deviceStyles.deviceCool)+" "+styles.handoffPosition} key={side} data-device={side}>
+       <div className={deviceStyles.deviceBody}>
+        <div className={deviceStyles.deviceBack}/>
+        <div className={deviceStyles.deviceRail}/>
+        <div className={deviceStyles.deviceScreen}>
+         <img src="/projects/collaborative-pwa-private-blurred.png" width={1013} height={2048} alt="" loading="lazy" decoding="async"/>
+        </div>
+        <div className={deviceStyles.deviceGlass}/>
+        <div className={deviceStyles.deviceButton}/>
+       </div>
+      </div>
+     ))}
     </div>
-    <figcaption>Collaborative PWA / Original shared-home capture · Private names redacted</figcaption>
+    <figcaption>Collaborative PWA / Original shared-home capture on both devices · Private names redacted</figcaption>
    </figure>
   </section>
   <div className={styles.credits}><span>Photographic references: Rogers Centre, Toronto. Images illustrate the ballpark atmosphere, not the game’s exact stadium geometry.</span><span><a href="https://commons.wikimedia.org/wiki/File:Rogers_Centre,_Toronto,_Canada_-_Toronto_Blue_Jays_stadium.jpg" target="_blank" rel="noreferrer">Rogers Centre aerial / Tim Gouw, CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Interior_of_Rogers_Centre_(Roof_Open)_2024.jpg" target="_blank" rel="noreferrer">Rogers Centre interior / JFVoll</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>. Cropped and scaled in the browser.</span></div>

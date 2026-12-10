@@ -225,9 +225,25 @@
 @media(max-width:760px),(max-aspect-ratio:4/5){.handoffField::after{background:linear-gradient(180deg,#f1e6df 0%,#f1e6dff0 42%,#f1e6df80 65%,transparent 100%)}}
 
 
-/* R04.16R3 — one approved homepage-style front-facing product frame. */
-.handoffDevices{margin:0;display:grid;justify-items:center;gap:22px}
-.handoffPhone{position:relative;width:min(100%,285px);aspect-ratio:1013/2048;perspective:1400px;--tilt:5deg;--yaw:0deg;--glint:0;--edge-hot:#b49179;--edge-mid:#695548;--edge-dark:#2e2928;--light-color:#ffd5ad;transform-origin:center}
-.closing[data-handoff-motion="true"] .handoffPhone{transform:translateY(calc((1 - var(--handoff-right,1))*30px));opacity:calc(.55 + var(--handoff-right,1)*.45)}
-@media(max-width:760px),(max-aspect-ratio:4/5){.handoffPhone{width:min(68%,245px);--tilt:4deg}.handoffDevices{gap:22px;padding-block:10px}}
-@media(prefers-reduced-motion:reduce){.closing .handoffPhone{opacity:1!important;transform:none!important;--tilt:0deg}}
+/* R04.16R4 — reuse the complete approved homepage device composition.
+   Only adapt the containing stage and motion variables to the scorebook closing. */
+.handoffDevices{margin:0;display:grid;justify-items:center;gap:18px;min-width:0}
+.handoffDevices .handoffSpace{position:relative;inset:auto;width:min(100%,620px);aspect-ratio:1/1.02;perspective:1250px;--collab-left-x:0px;--collab-right-x:0px;--collab-left-yaw:0deg;--collab-right-yaw:0deg;--collab-left-light:1;--collab-right-light:1}
+.handoffSpace .handoffPosition{width:42%;filter:drop-shadow(0 16px 18px #49293645)}
+.handoffSpace .handoffPosition[data-device="warm"]{left:28%;top:46%}
+.handoffSpace .handoffPosition[data-device="cool"]{left:72%;top:54%}
+.closing[data-handoff-motion="true"] .handoffSpace{--collab-left-x:calc((1 - var(--handoff-left,1))*-26px);--collab-right-x:calc((1 - var(--handoff-right,1))*26px);--collab-left-yaw:calc((1 - var(--handoff-left,1))*-72deg);--collab-right-yaw:calc((1 - var(--handoff-right,1))*72deg);--collab-left-light:var(--handoff-left,1);--collab-right-light:var(--handoff-right,1)}
+.closing[data-handoff-motion="true"] .handoffPosition[data-device="warm"]{opacity:calc(.35 + var(--handoff-left,1)*.65)}
+.closing[data-handoff-motion="true"] .handoffPosition[data-device="cool"]{opacity:calc(.35 + var(--handoff-right,1)*.65)}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .handoffDevices{gap:14px;padding-block:8px}
+ .handoffDevices .handoffSpace{width:min(100%,420px);aspect-ratio:1/1.08;--collab-left-yaw:-12deg;--collab-right-yaw:12deg}
+ .handoffSpace .handoffPosition{width:43%;filter:drop-shadow(0 12px 15px #49293640)}
+ .handoffSpace .handoffPosition[data-device="warm"]{left:28%;top:45%}
+ .handoffSpace .handoffPosition[data-device="cool"]{left:72%;top:55%}
+ .closing[data-handoff-motion="true"] .handoffSpace{--collab-left-yaw:calc(-12deg + (1 - var(--handoff-left,1))*-60deg);--collab-right-yaw:calc(12deg + (1 - var(--handoff-right,1))*60deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ .closing[data-handoff-motion="true"] .handoffSpace{--collab-left-x:0px;--collab-right-x:0px;--collab-left-yaw:0deg;--collab-right-yaw:0deg}
+ .closing .handoffPosition{opacity:1!important}
+}
