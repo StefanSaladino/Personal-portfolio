@@ -14,6 +14,7 @@ import CrmIntelligenceChapter from "./CrmIntelligenceChapter";
 import CrmEngineeringChapter from "./CrmEngineeringChapter";
 import CrmClosing from "./CrmClosing";
 import DerbyExperience from "./DerbyExperience";
+import CollabHero from "./CollabHero";
 
 type CaseStudyData = {
   index: string;
@@ -79,7 +80,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
         <span className="case-edition">Software / {data.index}</span>
       </div>
 
-      {data.theme === "crm" ? <CrmHeroSequence>{hero}</CrmHeroSequence> : hero}
+      {data.theme === "crm" ? <CrmHeroSequence>{hero}</CrmHeroSequence> : data.theme === "collab" ? <CollabHero data={data} /> : hero}
 
       <nav className="case-chapters" aria-label="Case study chapters">
         <ol>{chapters.map(chapter => <li key={chapter.id}><a href={`#${chapter.id}`}>{chapter.label}</a></li>)}</ol>
