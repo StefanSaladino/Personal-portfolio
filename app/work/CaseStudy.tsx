@@ -26,6 +26,7 @@ import TopSetWorkoutChapter from "./TopSetWorkoutChapter";
 import TopSetProgressChapter from "./TopSetProgressChapter";
 import TopSetCompetitionChapter from "./TopSetCompetitionChapter";
 import TopSetRecoveryChapter from "./TopSetRecoveryChapter";
+import TopSetArchitectureChapter from "./TopSetArchitectureChapter";
 
 type CaseStudyData = {
   index: string;
@@ -119,7 +120,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
       {data.theme === "collab" && <CollabSyncChapter src={data.imageSrc} />}
       {data.theme === "collab" && <CollabPrivacyChapter src={data.imageSrc} />}
 
-      {data.theme === "crm" ? <CrmTenancyChapter /> : data.theme === "collab" ? <CollabArchitectureChapter /> : (
+      {data.theme === "crm" ? <CrmTenancyChapter /> : data.theme === "collab" ? <CollabArchitectureChapter /> : data.theme === "topset" ? <TopSetArchitectureChapter /> : (
       <CaseSection id="architecture" className="case-system" labelledBy="architecture-heading">
         <ChapterHeading id="architecture-heading" label="System architecture" title={data.systemTitle} />
         <ol className="system-flow" aria-label="System components">
