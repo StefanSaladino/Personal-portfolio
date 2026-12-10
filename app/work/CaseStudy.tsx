@@ -27,6 +27,7 @@ import TopSetProgressChapter from "./TopSetProgressChapter";
 import TopSetCompetitionChapter from "./TopSetCompetitionChapter";
 import TopSetRecoveryChapter from "./TopSetRecoveryChapter";
 import TopSetArchitectureChapter from "./TopSetArchitectureChapter";
+import TopSetEngineeringChapter from "./TopSetEngineeringChapter";
 
 type CaseStudyData = {
   index: string;
@@ -133,7 +134,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
 
       {data.theme === "crm" && <CrmIntelligenceChapter />}
 
-      {data.theme === "crm" ? <CrmEngineeringChapter data={data} /> : data.theme === "collab" ? <CollabEngineeringChapter /> : (
+      {data.theme === "crm" ? <CrmEngineeringChapter data={data} /> : data.theme === "collab" ? <CollabEngineeringChapter /> : data.theme === "topset" ? <TopSetEngineeringChapter /> : (
       <CaseSection id="engineering" className="case-story" labelledBy="engineering-heading">
         <ChapterHeading id="engineering-heading" label="Engineering narrative" title="Decisions behind the build." />
         <CaseNarrative label="The challenge" title={data.challengeTitle}>{data.challenge}</CaseNarrative>
