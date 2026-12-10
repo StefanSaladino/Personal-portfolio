@@ -1,0 +1,45 @@
+/* R04.28: a competition rules score sheet, not a fabricated leaderboard. */
+:global(.case-study) .chapter{background:#121214;color:#f5f0eb;padding:clamp(42px,7vw,112px) var(--case-gutter);display:grid;gap:clamp(22px,4.5vw,70px);min-width:0}
+.edition,.exhibitTop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;border-block:1px solid #ffffff30;padding:12px 0;color:#ffad82;font:500 10px/1.55 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.heading{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(18px,4vw,64px);align-items:end}
+.heading h2{font:800 clamp(42px,7vw,112px)/.91 system-ui,sans-serif;letter-spacing:-.07em;overflow-wrap:anywhere}
+.heading h2 em{font-style:normal;color:#ff995f}
+.heading>p,.rules>div>p:last-child{font-size:clamp(16px,1.3vw,21px);line-height:1.6;color:#d5c8c0;max-width:49ch}
+.exhibit{background:#eae4dc;color:#25211f;padding:clamp(16px,3.8vw,56px);display:grid;gap:clamp(18px,3vw,38px);min-width:0}
+.exhibitTop{color:#70452e;border-color:#79594350;border-top:0;padding-top:0}
+.options{display:flex;flex-wrap:wrap;gap:8px}
+.options button{min-height:44px;padding:10px 14px;border:1px solid #79594370;color:#553521;font-size:14px;line-height:1.35;text-align:left}
+.options button[aria-pressed="true"]{background:#292320;color:#fff4e8;border-color:#292320}
+.comparisonTitle{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:end;gap:16px}
+.comparisonTitle h3{font:750 clamp(29px,4.5vw,68px)/.99 system-ui,sans-serif;letter-spacing:-.06em;overflow-wrap:anywhere}
+.comparisonTitle>p,.athlete>p:last-child{color:#5e5048;font-size:clamp(14px,1.2vw,18px);line-height:1.55}
+.scoreboard{display:grid;gap:clamp(16px,2.6vw,36px);min-width:0}
+.athletes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:2px solid #292320}
+.athlete{display:grid;gap:12px;padding:clamp(16px,3vw,42px) 0;min-width:0;align-content:start}
+.athlete:first-child{border-right:1px solid #79594355;padding-right:clamp(10px,2vw,30px)}
+.athlete:last-child{padding-left:clamp(10px,2vw,30px)}
+.label{font:500 10px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#70452e}
+.score{font:800 clamp(45px,9vw,140px)/.86 system-ui,sans-serif;letter-spacing:-.085em;font-variant-numeric:tabular-nums;color:#292320;overflow-wrap:anywhere}
+.score small{font-size:.25em;letter-spacing:0;color:#984522;white-space:nowrap}
+.tableWrap{min-width:0}
+.table{width:100%;border-collapse:collapse;table-layout:fixed;color:#292320;font-size:clamp(12px,1.2vw,17px);font-variant-numeric:tabular-nums}
+.table caption{text-align:left;font:500 10px/1.5 var(--mono);letter-spacing:.065em;text-transform:uppercase;color:#70452e;padding:0 0 12px}
+.table th,.table td{padding:12px 6px;border-bottom:1px solid #79594350;text-align:right;overflow-wrap:anywhere;vertical-align:middle}
+.table th:first-child{text-align:left;width:44%;padding-left:0}
+.table th:last-child,.table td:last-child{padding-right:0}
+.table thead th{color:#70452e;font-size:11px;font-weight:600}
+.table tbody th{font-weight:500}
+.table tfoot{background:#292320;color:#fff4e8;font-weight:700}
+.table tfoot th,.table tfoot td{padding-block:15px}
+.table tfoot th:first-child{padding-left:10px}
+.table tfoot td:last-child{padding-right:10px;color:#ffad82}
+.weekly{display:grid;grid-template-columns:minmax(0,.8fr) repeat(2,minmax(0,1fr));gap:10px 18px;align-items:start}
+.weekly>p:not(.label){font-size:13px;color:#5e5048;line-height:1.5}
+.caption{font-size:12px;color:#5e5048;line-height:1.6;max-width:92ch;border-top:1px solid #79594350;padding-top:12px}
+.rules{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.rules>div{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,.8fr) minmax(0,1fr);align-items:start;gap:clamp(16px,3vw,48px);padding-block:clamp(20px,3vw,44px);border-top:1px solid #ffffff30}
+.rules .label{color:#ffad82}
+.rules h3{font:750 clamp(26px,3vw,48px)/1.04 system-ui,sans-serif;letter-spacing:-.05em}
+.exhibit button:focus-visible{outline:2px solid #873d17;outline-offset:3px}
+@media(max-width:760px){.heading,.comparisonTitle,.rules>div,.weekly{grid-template-columns:minmax(0,1fr)}.options button{flex:1 1 44%}.score{font-size:clamp(43px,11vw,78px)}.athlete>p:last-child{font-size:12px}.table th,.table td{padding:10px 4px}.table thead th{font-size:10px}.table th:first-child{width:40%}}
+@media(max-width:360px){.options button{flex:1 1 100%}.score{font-size:42px}.score small{display:block;margin-top:6px}.table{font-size:11px}.table th:first-child{width:37%}}
