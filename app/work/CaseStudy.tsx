@@ -18,6 +18,7 @@ import CollabHero from "./CollabHero";
 import CollabProductChapter from "./CollabProductChapter";
 import CollabSyncChapter from "./CollabSyncChapter";
 import CollabPrivacyChapter from "./CollabPrivacyChapter";
+import CollabArchitectureChapter from "./CollabArchitectureChapter";
 
 type CaseStudyData = {
   index: string;
@@ -106,7 +107,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
       {data.theme === "collab" && <CollabSyncChapter src={data.imageSrc} />}
       {data.theme === "collab" && <CollabPrivacyChapter src={data.imageSrc} />}
 
-      {data.theme === "crm" ? <CrmTenancyChapter /> : (
+      {data.theme === "crm" ? <CrmTenancyChapter /> : data.theme === "collab" ? <CollabArchitectureChapter /> : (
       <CaseSection id="architecture" className="case-system" labelledBy="architecture-heading">
         <ChapterHeading id="architecture-heading" label="System architecture" title={data.systemTitle} />
         <ol className="system-flow" aria-label="System components">
