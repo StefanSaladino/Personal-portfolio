@@ -21,6 +21,7 @@ import CollabPrivacyChapter from "./CollabPrivacyChapter";
 import CollabArchitectureChapter from "./CollabArchitectureChapter";
 import CollabEngineeringChapter from "./CollabEngineeringChapter";
 import CollabClosing from "./CollabClosing";
+import TopSetHero from "./TopSetHero";
 
 type CaseStudyData = {
   index: string;
@@ -64,7 +65,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
     { id: "engineering", label: "Engineering" },
     { id: "project-notes", label: "Project notes" },
   ];
-  const hero = (
+  const hero = data.theme === "topset" ? <TopSetHero data={data} /> : (
       <CaseSection className={data.theme === "crm" ? `case-hero ${styles.crmHero}` : "case-hero"} labelledBy="case-title">
         <p className="section-index">Case study / {data.index}</p>
         <div className="case-title">
