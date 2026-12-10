@@ -15,6 +15,7 @@ import CrmEngineeringChapter from "./CrmEngineeringChapter";
 import CrmClosing from "./CrmClosing";
 import DerbyExperience from "./DerbyExperience";
 import CollabHero from "./CollabHero";
+import CollabProductChapter from "./CollabProductChapter";
 
 type CaseStudyData = {
   index: string;
@@ -96,7 +97,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
         </dl>
       </CaseSection>
 
-      {data.imageSrc && <CaseMedia src={data.imageSrc} alt={data.imageAlt ?? "Project interface"} caption={data.imageCaption} orientation={data.imageOrientation ?? "landscape"} />}
+      {data.imageSrc && (data.theme === "collab" ? <CollabProductChapter src={data.imageSrc} /> : <CaseMedia src={data.imageSrc} alt={data.imageAlt ?? "Project interface"} caption={data.imageCaption} orientation={data.imageOrientation ?? "landscape"} />)}
 
       {data.theme === "crm" ? <CrmTenancyChapter /> : (
       <CaseSection id="architecture" className="case-system" labelledBy="architecture-heading">
