@@ -5,6 +5,7 @@ import type {CaseStudyData} from "./CaseStudy";
 import {mountCinema} from "../cinema/lifecycle.mjs";
 import {diamondPose,coverFrame,diamondTravel,diamondChapter,diamondHandoff} from "./derby-experience-motion.mjs";
 import styles from "./DerbyExperience.module.css";
+import deviceStyles from "../CrmScene.module.css";
 
 const AERIAL="https://upload.wikimedia.org/wikipedia/commons/6/66/Rogers_Centre%2C_Toronto%2C_Canada_-_Toronto_Blue_Jays_stadium.jpg";
 const AERIAL_SMALL="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Rogers_Centre%2C_Toronto%2C_Canada_-_Toronto_Blue_Jays_stadium.jpg/1280px-Rogers_Centre%2C_Toronto%2C_Canada_-_Toronto_Blue_Jays_stadium.jpg";
@@ -179,7 +180,13 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
    <div className={styles.handoffPaper} aria-hidden="true"/>
    <div className={styles.handoffCopy}><p className={styles.kicker}>Next case study / 03</p><h2 id="next-heading">From competition<br/>to connection.</h2><p>One game ends. A shared experience begins.</p><a href={nextHref} data-analytics-event="case_study_open" data-analytics-label={data.nextLabel}>{data.nextLabel}</a></div>
    <figure className={styles.handoffDevices}>
-    <img className={styles.handoffCapture} src="/projects/collaborative-pwa-private-blurred.png" width={1013} height={2048} alt="Original Collaborative PWA shared-home interface, with private names redacted" loading="lazy" decoding="async"/>
+    <div className={styles.handoffPhone}>
+     <div className={deviceStyles.deviceBody}>
+      <div className={deviceStyles.deviceRail} aria-hidden="true"/>
+      <div className={deviceStyles.deviceScreen}><img src="/projects/collaborative-pwa-private-blurred.png" width={1013} height={2048} alt="Original Collaborative PWA shared-home interface, with private names redacted" loading="lazy" decoding="async"/></div>
+      <div className={deviceStyles.deviceGlass} aria-hidden="true"/>
+     </div>
+    </div>
     <figcaption>Collaborative PWA / Original shared-home capture · Private names redacted</figcaption>
    </figure>
   </section>

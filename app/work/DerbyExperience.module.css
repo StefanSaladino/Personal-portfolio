@@ -225,9 +225,9 @@
 @media(max-width:760px),(max-aspect-ratio:4/5){.handoffField::after{background:linear-gradient(180deg,#f1e6df 0%,#f1e6dff0 42%,#f1e6df80 65%,transparent 100%)}}
 
 
-/* R04.16R2 — authentic capture only. No CSS-constructed hardware or duplicate screen. */
-.handoffDevices{margin:0;display:grid;justify-items:center;gap:16px}
-.handoffCapture{display:block;width:min(100%,285px);height:auto;aspect-ratio:1013/2048;object-fit:contain;image-rendering:auto;box-shadow:0 16px 36px #49293624;transform-origin:center}
-.closing[data-handoff-motion="true"] .handoffCapture{transform:translateY(calc((1 - var(--handoff-right,1))*30px));opacity:calc(.55 + var(--handoff-right,1)*.45)}
-@media(max-width:760px),(max-aspect-ratio:4/5){.handoffCapture{width:min(74%,255px)}}
-@media(prefers-reduced-motion:reduce){.closing .handoffCapture{opacity:1!important;transform:none!important}}
+/* R04.16R3 — one approved homepage-style front-facing product frame. */
+.handoffDevices{margin:0;display:grid;justify-items:center;gap:22px}
+.handoffPhone{position:relative;width:min(100%,285px);aspect-ratio:1013/2048;perspective:1400px;--tilt:5deg;--yaw:0deg;--glint:0;--edge-hot:#b49179;--edge-mid:#695548;--edge-dark:#2e2928;--light-color:#ffd5ad;transform-origin:center}
+.closing[data-handoff-motion="true"] .handoffPhone{transform:translateY(calc((1 - var(--handoff-right,1))*30px));opacity:calc(.55 + var(--handoff-right,1)*.45)}
+@media(max-width:760px),(max-aspect-ratio:4/5){.handoffPhone{width:min(68%,245px);--tilt:4deg}.handoffDevices{gap:22px;padding-block:10px}}
+@media(prefers-reduced-motion:reduce){.closing .handoffPhone{opacity:1!important;transform:none!important;--tilt:0deg}}
