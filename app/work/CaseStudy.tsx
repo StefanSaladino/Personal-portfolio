@@ -1,8 +1,10 @@
-/* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-img-element */
+/* eslint-disable @next/next/no-html-link-for-pages */
 "use client";
 
 import { usePortfolioAnalytics } from "../Analytics";
 import SiteHeader from "../SiteHeader";
+import { CaseSection, ChapterHeading, CaseMedia, CaseNarrative } from "./CaseStudyPrimitives";
+import styles from "./CaseStudy.module.css";
 
 type CaseStudyData = {
   index: string;
@@ -34,125 +36,80 @@ type CaseStudyData = {
 
 export default function CaseStudy({ data }: { data: CaseStudyData }) {
   usePortfolioAnalytics();
-
+  const chapters = [
+    { id: "overview", label: "Overview" },
+    ...(data.imageSrc ? [{ id: "interface", label: "Product" }] : []),
+    { id: "architecture", label: "Architecture" },
+    { id: "engineering", label: "Engineering" },
+    { id: "project-notes", label: "Project notes" },
+  ];
   return (
-    <main className={`case-study case-${data.theme}`}>
+    <main id="case-content" className={`case-study case-${data.theme} ${styles.foundation}`} data-case-foundation="r04-01" data-case-theme={data.theme}>
       <SiteHeader />
-      <a className="case-back" href="/#software">
-         All software projects
-      </a>
+      <a className="skip-link" href="#overview">Skip to case study</a>
+      <div className="case-masthead">
+        <a className="case-back" href="/#software">All software projects</a>
+        <span className="case-edition">Software / {data.index}</span>
+      </div>
 
-      <section className="case-hero">
-        <p className="section-index">Case study</p>
+      <CaseSection className="case-hero" labelledBy="case-title">
+        <p className="section-index">Case study / {data.index}</p>
         <div className="case-title">
           <p>{data.kicker}</p>
-          <h1>
+          <h1 id="case-title">
             <span className="case-title-line case-title-base">{data.title}</span>{" "}
             <span className="case-title-line case-title-accent">{data.accent}</span>
           </h1>
         </div>
         <p className="case-thesis">{data.thesis}</p>
-      </section>
+      </CaseSection>
 
-      <section className="case-brief">
+      <nav className="case-chapters" aria-label="Case study chapters">
+        <ol>{chapters.map(chapter => <li key={chapter.id}><a href={`#${chapter.id}`}>{chapter.label}</a></li>)}</ol>
+      </nav>
+
+      <CaseSection id="overview" className="case-brief" labelledBy="overview-heading">
+        <ChapterHeading id="overview-heading" label="Project overview" title="The product." />
         <p className="case-intro">{data.intro}</p>
-        <div className="case-meta">
-          <div>
-            <small>ROLE</small>
-            <strong>{data.role}</strong>
-          </div>
-          <div>
-            <small>SCOPE</small>
-            <strong>{data.scope}</strong>
-          </div>
-          <div>
-            <small>STACK</small>
-            <ul>
-              {data.stack.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+        <dl className="case-meta">
+          <div><dt>Role</dt><dd>{data.role}</dd></div>
+          <div><dt>Scope</dt><dd>{data.scope}</dd></div>
+          <div><dt>Stack</dt><dd><ul>{data.stack.map(item => <li key={item}>{item}</li>)}</ul></dd></div>
+        </dl>
+      </CaseSection>
 
-      {data.imageSrc && (
-        <section className={`case-media case-media-${data.imageOrientation ?? "landscape"}`}>
-          <figure>
-            <div className="case-media-frame">
-              <img src={data.imageSrc} alt={data.imageAlt ?? "Project interface"} loading="lazy" />
-            </div>
-            <figcaption>
-              <span>Product interface</span>
-              <strong>{data.imageCaption}</strong>
-            </figcaption>
-          </figure>
-        </section>
-      )}
+      {data.imageSrc && <CaseMedia src={data.imageSrc} alt={data.imageAlt ?? "Project interface"} caption={data.imageCaption} orientation={data.imageOrientation ?? "landscape"} />}
 
-      <section className="case-system">
-        <p className="section-index">System architecture</p>
-        <h2>{data.systemTitle}</h2>
-        <div className="system-flow">
-          {data.nodes.map((node) => (
-            <div className="system-node" key={node}>
-              <span className="node-light" aria-hidden="true" />
-              <strong>{node}</strong>
+      <CaseSection id="architecture" className="case-system" labelledBy="architecture-heading">
+        <ChapterHeading id="architecture-heading" label="System architecture" title={data.systemTitle} />
+        <ol className="system-flow" aria-label="System components">
+          {data.nodes.map(node => <li className="system-node" key={node}><span className="node-light" aria-hidden="true" /><strong>{node}</strong></li>)}
+        </ol>
+      </CaseSection>
 
-            </div>
-          ))}
-        </div>
-      </section>
+      <CaseSection id="engineering" className="case-story" labelledBy="engineering-heading">
+        <ChapterHeading id="engineering-heading" label="Engineering narrative" title="Decisions behind the build." />
+        <CaseNarrative label="The challenge" title={data.challengeTitle}>{data.challenge}</CaseNarrative>
+        <CaseNarrative label="What I did" title={data.approachTitle}>{data.approach}</CaseNarrative>
+        <CaseNarrative label="Where it stands" title={data.outcomeTitle}>{data.outcome}</CaseNarrative>
+      </CaseSection>
 
-      <section className="case-story">
-        <article>
-          <div>
-            <p>THE CHALLENGE</p>
-            <h2>{data.challengeTitle}</h2>
-          </div>
-          <p>{data.challenge}</p>
-        </article>
-        <article>
-          <div>
-            <p>WHAT I DID</p>
-            <h2>{data.approachTitle}</h2>
-          </div>
-          <p>{data.approach}</p>
-        </article>
-        <article>
-          <div>
-            <p>WHERE IT STANDS</p>
-            <h2>{data.outcomeTitle}</h2>
-          </div>
-          <p>{data.outcome}</p>
-        </article>
-      </section>
-
-      <section className="case-takeaway" aria-label="Project notes">
-        <p className="section-index">What matters in this build</p>
+      <CaseSection id="project-notes" className="case-takeaway" labelledBy="notes-heading">
+        <h2 className="section-index" id="notes-heading">What matters in this build</h2>
         <p>{data.principles.map((principle, index) => (
           <span key={principle.label}><strong>{principle.value}</strong> {principle.label}{index < data.principles.length - 1 ? " · " : "."}</span>
         ))}</p>
-      </section>
+      </CaseSection>
 
-      <section className="case-next">
-        <p>{data.nextHref.startsWith("/work/") ? "Next case study" : "Case study index"}</p>
-        <a
-          href={data.nextHref}
-          data-analytics-event="case_study_open"
-          data-analytics-label={data.nextLabel}
-        >
-          {data.nextLabel}
-          
-        </a>
-      </section>
+      <CaseSection className="case-next" labelledBy="next-heading">
+        <h2 className="section-index" id="next-heading">{data.nextHref.startsWith("/work/") ? "Next case study" : "Case study index"}</h2>
+        <a href={data.nextHref} data-analytics-event="case_study_open" data-analytics-label={data.nextLabel}>{data.nextLabel}</a>
+      </CaseSection>
 
       <footer>
         <span>© 2026 Stefan Saladino</span>
         <span>Full-stack developer · Ontario</span>
-        <a href="/#contact">
-          Get in touch 
-        </a>
+        <a href="/#contact">Get in touch</a>
       </footer>
     </main>
   );
