@@ -1,25 +1,26 @@
-// Reversible, bounded camera movement. No physical simulation or media seeking.
-const clamp=v=>Number.isFinite(v)?Math.max(0,Math.min(1,v)):0;
-const ease=(p,a,b)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t);};
-export function derbyExperienceFrame(progress,compact=false){
- const p=clamp(progress),arrive=ease(p,0,.22),cross=ease(p,.27,.49),inspect=ease(p,.48,.80),depart=ease(p,.87,1);
- return {
-  fieldScale:1+(.20*arrive+.11*cross),
-  fieldY:-3*arrive-5*cross,
-  fieldOpacity:1-cross,
-  titleOpacity:1-ease(p,.10,.30),
-  titleY:-32*arrive,
-  macroOpacity:cross,
-  macroScale:1.14-.14*inspect+.12*depart,
-  macroX:(compact?-4:-8)*(1-inspect),
-  macroY:compact?4*(1-inspect):-2*(1-inspect),
-  detailOpacity:ease(p,.45,.61),
-  detailY:24*(1-ease(p,.45,.67)),
-  exitShade:depart*.42,
- };
+// Between the lines: photographic camera targets, not a 3D reconstruction.
+// Coordinates are normalized framing targets in the real upper-deck photo.
+const stops=[
+ {x:.48,y:.63,z:1.05,screen:.50,aerial:1},
+ {x:.69,y:.55,z:1.65,screen:.27,aerial:0},
+ {x:.54,y:.47,z:1.48,screen:.73,aerial:0},
+ {x:.33,y:.50,z:1.62,screen:.27,aerial:0},
+ {x:.47,y:.63,z:1.24,screen:.72,aerial:0}
+];
+const clamp=(n,min=0,max=1)=>Number.isFinite(n)?Math.max(min,Math.min(max,n)):min;
+export function diamondPose(position,compact=false){
+ const p=clamp(position,0,4),i=Math.min(3,Math.floor(p)),u=p-i,t=u*u*(3-2*u);
+ const a=stops[i],b=stops[i+1],mix=k=>a[k]+(b[k]-a[k])*t;
+ return {x:mix("x"),y:mix("y"),zoom:mix("z"),screenX:compact?.5:mix("screen"),screenY:compact?.34:.52,aerial:mix("aerial"),active:Math.round(p)};
 }
-// A separate camera move for the interface/architecture entrance.
-export function derbyDepthFrame(progress){
- const p=clamp(progress),t=ease(p,0,.63);
- return {scale:.90+.10*t,tilt:-12*(1-t),y:34*(1-t),opacity:.78+.22*t};
+export function coverFrame(width,height,pose){
+ const w=Math.max(1,width),h=Math.max(1,height);
+ const ratio=Math.max(w/2048,h/1536)*pose.zoom,iw=2048*ratio,ih=1536*ratio;
+ return {width:iw,height:ih,left:clamp(w*pose.screenX-iw*pose.x,w-iw,0),top:clamp(h*pose.screenY-ih*pose.y,h-ih,0)};
+}
+export function diamondProgress(tops,inset=72){
+ if(tops.length!==5||tops.some(t=>!Number.isFinite(t)))return 0;
+ const focus=inset;
+ for(let i=0;i<4;i++){if(tops[i+1]>focus)return i+clamp((focus-tops[i])/Math.max(1,tops[i+1]-tops[i]));}
+ return 4;
 }
