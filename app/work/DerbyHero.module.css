@@ -1,54 +1,80 @@
-/* Phase 3 reset — photographic engineering exhibition, not a second trailer. */
-:global(.case-study) .laboratory:global(.case-hero){display:block;padding:0;min-height:0;background:#101a20;color:#f4f0e6}
-.exhibit{padding:clamp(22px,4vw,64px) var(--case-gutter) clamp(42px,6vw,100px);max-width:1920px;margin-inline:auto}
-.mast{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;border-block:1px solid #e5e5da35;padding-block:12px;font:400 10px/1.6 var(--mono);letter-spacing:.08em;color:#c5cfc9}
-.heroGrid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:start;gap:clamp(20px,4vw,72px);padding-top:clamp(30px,5vw,80px)}
-.intro{display:grid;align-content:start;gap:clamp(16px,2vw,28px);min-width:0;padding-top:clamp(10px,4vw,64px)}
-.title{min-width:0}
-.laboratory .title p{color:#b8c7c2;font-size:clamp(13px,1.3vw,18px);margin-bottom:14px}
-:global(.case-study) .laboratory:global(.case-hero) .title h1{font-size:clamp(46px,5.5vw,112px);line-height:.88;letter-spacing:-.07em;text-transform:uppercase;color:#f4f0e6;margin:0;max-width:100%;overflow-wrap:anywhere;text-wrap:initial}
-.laboratory .title :global(.case-title-accent){color:#d5b484}
-.thesis{font-size:clamp(26px,3.2vw,54px);line-height:1.03;letter-spacing:-.045em;color:#f4f0e6;max-width:19ch}
-.introText{max-width:40ch;font-size:clamp(16px,1.5vw,22px);line-height:1.55;color:#bdc8c3}
-.tech{display:flex;flex-wrap:wrap;gap:8px 18px;font:400 10px/1.6 var(--mono);letter-spacing:.055em;color:#d5b484}
-.instrument{min-width:0}
-.specimen{margin:0;min-width:0}
-.photo{position:relative;isolation:isolate;aspect-ratio:1.2/1;overflow:hidden;background:radial-gradient(ellipse at center,#343936,#111715 68%);border-block:1px solid #d3ddcf33}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .65s cubic-bezier(.22,.61,.36,1);transform-origin:center}
-.photo img[hidden]{display:none}
-.specimen[data-selected-specimen="angle"] img{transform:scale(1.12);transform-origin:43% 36%}
-.specimen[data-selected-specimen="spin"] img{transform:scale(1.28);transform-origin:69% 49%}
-.specimen[data-selected-specimen="gravity"] img{transform:scale(1.09);transform-origin:50% 78%}
-.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a0e10bd,transparent 21%,transparent 83%,#0a0e1060);pointer-events:none}
-.photoIndex,.photoLabel,.symbol{position:absolute;z-index:1;color:#f4f0e6}
-.photoIndex{top:16px;left:16px;font:400 11px/1.5 var(--mono);letter-spacing:.08em}
-.photoLabel{bottom:16px;left:16px;font:500 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.07em}
-.symbol{bottom:12px;right:18px;font:400 clamp(38px,6vw,92px)/1 var(--mono);color:#e0bd89;text-shadow:0 1px 12px #111}
-.specimen figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;color:#b8c7c2;font:400 10px/1.6 var(--mono);padding-top:6px}
-.specimen a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:#d5b484}
-.selector{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #d5ded035}
-.selector button{display:grid;align-content:center;gap:6px;text-align:left;min-width:0;min-height:66px;padding:10px 12px;border:0;border-bottom:2px solid transparent;background:transparent;color:#b7c3bf;cursor:pointer}
-.selector button span{font:400 10px/1.5 var(--mono)}
-.selector button strong{font-size:clamp(12px,1.3vw,19px);font-weight:500;overflow-wrap:anywhere}
-.selector button[aria-pressed="true"]{color:#f4f0e6;border-bottom-color:#d5b484;background:#ffffff07}
-.selector button[aria-pressed="true"] span{color:#d5b484}
-.selector button:hover{background:#ffffff09}
-.selector button:focus-visible,.specimen a:focus-visible{outline:2px solid #e4c998;outline-offset:3px}
-.readout{display:grid;align-content:start;gap:14px;padding-block:clamp(20px,3vw,42px);min-height:230px}
-.kicker,.disclosure{font:400 10px/1.6 var(--mono);color:#c9b18c;text-transform:uppercase;letter-spacing:.06em}
-.readout h2{font-size:clamp(28px,3.2vw,52px);line-height:1.04;letter-spacing:-.05em;margin:0;max-width:22ch;color:#f4f0e6}
-.readout>p:not(.kicker):not(.disclosure){font-size:clamp(16px,1.55vw,23px);line-height:1.55;color:#c3cec9;max-width:43ch}
+/* Phase 3 / at the plate. The opening itself is a live timing exhibit. */
+:global(.case-study) .hero:global(.case-hero){display:block;padding:0;min-height:0;background:#0b1418}
+.stage{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:max(620px,calc(100svh - 132px));padding:clamp(22px,3.4vw,52px) var(--case-gutter);gap:20px;background:#131d1a}
+.field,.shade{position:absolute;inset:0;pointer-events:none;z-index:-2}
+.field{overflow:hidden;background:#192d25;transform:scale(1.02);transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.field img{display:block;width:100%;height:100%;object-fit:cover;object-position:57% 56%}
+.field img[hidden]{display:none}
+.shade{z-index:-1;background:linear-gradient(0deg,#070d12f2 0%,#070d12c9 16%,#070d124a 44%,#070d1233 60%,#070d12a6 100%),linear-gradient(90deg,#070d1280,transparent 78%);transition:opacity .55s}
+.stage[data-mode="pitch"] .field,.stage[data-mode="result"] .field{transform:scale(1.12)}
+.stage[data-mode="pitch"] .shade{opacity:.52}
+.stage[data-mode="result"] .shade{opacity:1;background:#071017bf}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#e3e4d9}
+.titleBlock{align-self:center;min-width:0;max-width:100%;transition:transform .55s ease,opacity .45s ease;pointer-events:none}
+.eyebrow{font:500 11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#e7c18d;margin-bottom:20px}
+:global(.case-study) .hero:global(.case-hero) .title h1{font-size:clamp(58px,10.7vw,184px);line-height:.84;letter-spacing:-.075em;text-transform:uppercase;text-wrap:initial;margin:0;color:#faf4e8;overflow-wrap:anywhere;text-shadow:0 3px 22px #070d1290}
+.hero .title :global(.case-title-accent){color:#e6c18a}
+.tagline{font-size:clamp(22px,3.6vw,56px);font-weight:500;letter-spacing:-.045em;line-height:1.1;color:#faf4e8;margin-top:clamp(20px,4vw,48px)}
+.stage:not([data-mode="intro"]) .titleBlock{opacity:0;transform:translateY(-32px)}
+.scoreboard{position:absolute;right:var(--case-gutter);top:clamp(80px,11svh,126px);display:flex;gap:20px;opacity:0;transition:opacity .25s;pointer-events:none}
+.stage:not([data-mode="intro"]) .scoreboard{opacity:1}
+.scoreboard span{display:grid;gap:3px;text-align:right}
+.scoreboard small{font:500 10px/1.5 var(--mono);letter-spacing:.08em;color:#d3dacc}
+.scoreboard strong{font:600 36px/1 var(--mono);color:#fff6dc;font-variant-numeric:tabular-nums}
+.zone,.ball{position:absolute;left:50%;top:53%;width:84px;height:84px;transform:translate(-50%,-50%);pointer-events:none;opacity:0}
+.zone{border:2px solid #f0e0b9;border-radius:50%;box-shadow:0 0 0 8px #131c2440;transition:opacity .2s}
+.zone span{position:absolute;top:100%;left:50%;transform:translate(-50%,10px);white-space:nowrap;font:500 9px/1.5 var(--mono);color:#faf1d7;text-shadow:0 1px 5px #000}
+.stage[data-mode="pitch"] .zone{opacity:1}
+.ball{width:94px;height:94px;z-index:2}
+.ball img,.marker{width:100%;height:100%;object-fit:contain;display:block}
+.marker{border-radius:50%;background:#f3edd9}
+.stage:not([data-mode="pitch"]) .ball{visibility:hidden}
+.result{position:absolute;left:var(--case-gutter);right:var(--case-gutter);top:48%;transform:translateY(-50%);max-width:820px;pointer-events:none;display:grid;gap:10px;color:#fff6e5}
+.resultLabel{font:500 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#e7c18d}
+.result h2{font-size:clamp(46px,8.8vw,136px);line-height:.89;letter-spacing:-.07em;margin:0}
+.delta{font:500 clamp(40px,6vw,86px)/1 var(--mono);font-variant-numeric:tabular-nums}
+.delta small{font-size:clamp(15px,1.7vw,23px);font-weight:400}
+.meter{position:relative;height:6px;max-width:620px;background:#ffffff40;margin-top:14px}
+.meterWindow{position:absolute;inset:0 42%;background:#e7c18d}
+.meter i{position:absolute;top:-6px;transform:translateX(-50%);height:18px;width:3px;background:#fff6e5}
+.meterLabels{display:flex;justify-content:space-between;max-width:620px;font:400 10px/1.5 var(--mono);letter-spacing:.07em;color:#e8e2d4}
+.stage[data-result="contact"] .result h2{color:#f7d69b}
+.bottom{align-self:end;display:flex;justify-content:space-between;align-items:end;gap:20px 36px;flex-wrap:wrap;z-index:3}
+.instructions{display:grid;gap:6px;max-width:46ch}
+.instructions p{font-size:clamp(20px,2.3vw,32px);line-height:1.1;letter-spacing:-.035em;color:#fff6e5}
+.instructions span{font-size:clamp(13px,1.3vw,17px);line-height:1.45;color:#dedfd5}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.swing{min-height:60px;min-width:180px;padding:14px 24px;background:#f0d09a;color:#101713;border:0;cursor:pointer;font:700 15px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.05em;touch-action:manipulation}
+.stage[data-mode="pitch"] .swing{min-width:180px;background:#f4e8cb}
+.swing:hover{background:#fff0cf}
+.swing:active{transform:scale(.97)}
+.swing:focus-visible,.skip:focus-visible,.credit a:focus-visible{outline:2px solid #fff6e5;outline-offset:4px}
+.skip{display:inline-flex;align-items:center;min-height:44px;color:#f2eee2;font-size:14px;text-decoration:underline;text-underline-offset:5px}
+.debrief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);padding:clamp(40px,6vw,100px) var(--case-gutter);background:#111d21}
+.debrief h2{font-size:clamp(35px,5.2vw,82px);line-height:.98;letter-spacing:-.06em;margin:16px 0 0;max-width:16ch}
+.debrief>div:nth-child(2){display:grid;gap:20px;align-content:center;color:#c7d2cb;font-size:var(--case-body);line-height:1.6}
+.credit{font:400 10px/1.7 var(--mono);color:#b5c5bc}
+.credit a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px),(max-aspect-ratio:4/5){
- .exhibit{padding:18px var(--edge) 30px}
- .mast{font-size:9px;gap:5px 12px}
- .mast p:last-child{width:100%}
- .heroGrid{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:30px}
- :global(.case-study) .laboratory:global(.case-hero) .title h1{font-size:clamp(46px,12vw,90px)}
- .intro{gap:14px;padding-top:0}
- .photo{aspect-ratio:1/1;margin-inline:calc(-1 * var(--edge))}
- .selector{grid-template-columns:repeat(2,minmax(0,1fr))}
- .selector button{min-height:56px}
- .selector button strong{font-size:15px}
- .readout h2{font-size:clamp(30px,8vw,46px)}
+ .stage{min-height:max(610px,calc(100svh - 122px));padding:20px var(--edge) 20px;gap:16px}
+ .field img{object-position:57% 58%}
+ .shade{background:linear-gradient(0deg,#070d12f5 0%,#070d12b8 24%,transparent 64%,#070d12aa 100%)}
+ .top{font-size:9px;gap:6px 14px}
+ .titleBlock{align-self:end;padding-bottom:clamp(24px,8svh,80px)}
+ .eyebrow{font-size:10px;margin-bottom:12px}
+ :global(.case-study) .hero:global(.case-hero) .title h1{font-size:clamp(48px,13.5vw,96px);line-height:.88}
+ .tagline{font-size:clamp(23px,6vw,38px);margin-top:20px}
+ .scoreboard{top:64px;right:var(--edge);gap:14px}
+ .scoreboard strong{font-size:30px}
+ .zone,.ball{top:46%}
+ .result{top:43%;left:var(--edge);right:var(--edge)}
+ .result h2{font-size:clamp(44px,11.7vw,84px)}
+ .bottom{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+ .actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+ .swing,.stage[data-mode="pitch"] .swing{min-width:0;min-height:56px;padding-inline:12px;font-size:12px}
+ .skip{font-size:12px}
+ .instructions p{font-size:22px}
+ .debrief{grid-template-columns:minmax(0,1fr);padding:38px var(--edge)}
 }
-@media(prefers-reduced-motion:reduce){.photo img{transition:none;transform:none!important}}
+@media(max-height:550px) and (min-width:761px){.stage{min-height:490px}}
+@media(prefers-reduced-motion:reduce){.field,.shade,.titleBlock,.scoreboard,.zone{transition:none!important}.stage .field,.stage[data-mode="pitch"] .field,.stage[data-mode="result"] .field{transform:none}.stage .titleBlock{transform:none!important}.swing:active{transform:none}}

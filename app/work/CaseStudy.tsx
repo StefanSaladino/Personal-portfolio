@@ -48,7 +48,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
   usePortfolioAnalytics();
   const nextHref = data.nextHref.startsWith("/work/") ? data.nextHref.replace(/\/+$/, "") + "/" : data.nextHref;
   const chapters = [
-    ...(data.theme === "hrd" ? [{ id: "opening-pitch", label: "Anatomy of a baseball" }] : []),
+    ...(data.theme === "hrd" ? [{ id: "opening-pitch", label: "At the plate" }] : []),
     ...(data.theme === "hrd" && data.imageSrc ? [{ id: "interface", label: "Inside the game" }] : []),
     { id: "overview", label: "Overview" },
     ...(data.theme !== "hrd" && data.imageSrc ? [{ id: "interface", label: "Product" }] : []),
