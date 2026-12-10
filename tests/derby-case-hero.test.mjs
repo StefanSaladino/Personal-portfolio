@@ -18,6 +18,7 @@ test("Derby uses a bespoke cinematic route and original product capture",async()
  assert.match(s,/data\.theme === "hrd" \? <DerbyExperience data=\{data\} nextHref=\{nextHref\} \/>/);
  assert.match(s,/<CrmHeroSequence>\{hero\}<\/CrmHeroSequence>/);
  assert.doesNotMatch(s,/<DerbyFlightChapter|<DerbyHero|<DerbyProductReveal/);
+ assert.doesNotMatch(s,/data\.theme !== "hrd"/); // Already narrowed by the dedicated Derby branch.
  assert.match(c,/data-derby-redesign="the-game-within"/);
  assert.match(c,/mountCinema/);assert.match(c,/prefers-reduced-motion: no-preference/);
  assert.match(css,/position:sticky;top:72px/);assert.match(css,/perspective:1800px/);

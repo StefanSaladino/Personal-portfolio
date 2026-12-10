@@ -95,7 +95,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
         </dl>
       </CaseSection>
 
-      {data.theme !== "hrd" && data.imageSrc && <CaseMedia src={data.imageSrc} alt={data.imageAlt ?? "Project interface"} caption={data.imageCaption} orientation={data.imageOrientation ?? "landscape"} />}
+      {data.imageSrc && <CaseMedia src={data.imageSrc} alt={data.imageAlt ?? "Project interface"} caption={data.imageCaption} orientation={data.imageOrientation ?? "landscape"} />}
 
       {data.theme === "crm" ? <CrmTenancyChapter /> : (
       <CaseSection id="architecture" className="case-system" labelledBy="architecture-heading">
