@@ -18,6 +18,7 @@ export default function DerbyHero({data}:{data:Pick<CaseStudyData,"index"|"kicke
  const stage=useRef<HTMLDivElement>(null);
  const [motion,setMotion]=useState(false);
  const [phase,setPhase]=useState<Phase>("stadium");
+ const [visible,setVisible]=useState(false);
  // Reduced-motion, very short viewports and no-JS retain ordinary document flow.
  useEffect(()=>{
   const policy=window.matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 540px)");
@@ -30,7 +31,8 @@ export default function DerbyHero({data}:{data:Pick<CaseStudyData,"index"|"kicke
   if(!motion||!t||!s)return;
   return mountCinema([{track:t,stage:s,inset:()=>72,create(){
    let last:Phase|undefined;
-   return {render({progress}){const next=derbyOpeningPhase(progress);if(next!==last){last=next;setPhase(next);}},dispose(){}};
+   setVisible(true);
+   return {render({progress}){const next=derbyOpeningPhase(progress);if(next!==last){last=next;setPhase(next);}},dispose(){setVisible(false);}};
   },onError(){setMotion(false);setPhase("stadium");}}]);
  },[motion]);
 
@@ -52,7 +54,7 @@ export default function DerbyHero({data}:{data:Pick<CaseStudyData,"index"|"kicke
      <div className={styles.footline}><span>01 / Under the floodlights</span><a href={CREDIT} target="_blank" rel="noreferrer">Ballpark photo: Keiteay · CC0</a></div>
     </CaseSection>
     <div className={styles.filmLayer}>
-     <DerbyOpeningFilm active={motion&&phase==="film"} enhanced={motion} stadium={STADIUM}/>
+     <DerbyOpeningFilm active={motion&&visible&&phase==="film"} enhanced={motion} stadium={STADIUM}/>
     </div>
     <div className={styles.gameLayer} aria-hidden="true">
      <div className={styles.gameLabel}><span>03 / Inside the game</span><span>Actual practice interface</span></div>

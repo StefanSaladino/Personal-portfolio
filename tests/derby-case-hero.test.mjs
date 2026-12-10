@@ -11,6 +11,9 @@ test("one reversible sequence: stadium, film, genuine game capture",async()=>{
  assert.match(h,/data-derby-sequence="r04-11r2"/);
  assert.match(h,/Ballpark photo: Keiteay · CC0/);
  assert.match(h,/mountCinema/);
+ assert.match(h,/dispose\(\)\{setVisible\(false\);\}/);
+ assert.match(h,/active=\{motion&&visible&&phase==="film"\}/);
+ assert.match(f,/IntersectionObserver/);
  assert.match(h,/prefers-reduced-motion: no-preference/);
  assert.match(c,/position:sticky;top:72px/);
  assert.match(c,/data-derby-phase="film"/);
