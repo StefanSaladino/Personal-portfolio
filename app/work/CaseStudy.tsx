@@ -20,6 +20,7 @@ import CollabSyncChapter from "./CollabSyncChapter";
 import CollabPrivacyChapter from "./CollabPrivacyChapter";
 import CollabArchitectureChapter from "./CollabArchitectureChapter";
 import CollabEngineeringChapter from "./CollabEngineeringChapter";
+import CollabClosing from "./CollabClosing";
 
 type CaseStudyData = {
   index: string;
@@ -130,6 +131,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
       </CaseSection>
       )}
 
+      {data.theme === "collab" ? <CollabClosing href={nextHref} label={data.nextLabel} /> : <>
       <CaseSection id="project-notes" className={data.theme === "crm" ? `case-takeaway ${styles.crmNotes}` : "case-takeaway"} labelledBy="notes-heading">
         <h2 className="section-index" id="notes-heading">What matters in this build</h2>
         <p>{data.principles.map((principle, index) => (
@@ -143,6 +145,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
         <a href={nextHref} data-analytics-event="case_study_open" data-analytics-label={data.nextLabel}>{data.nextLabel}</a>
       </CaseSection>
       )}
+      </>}
 
       </>}
 
