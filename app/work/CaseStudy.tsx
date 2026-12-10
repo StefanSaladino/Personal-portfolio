@@ -17,6 +17,7 @@ import DerbyExperience from "./DerbyExperience";
 import CollabHero from "./CollabHero";
 import CollabProductChapter from "./CollabProductChapter";
 import CollabSyncChapter from "./CollabSyncChapter";
+import CollabPrivacyChapter from "./CollabPrivacyChapter";
 
 type CaseStudyData = {
   index: string;
@@ -53,6 +54,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
     { id: "overview", label: "Overview" },
     ...(data.imageSrc ? [{ id: "interface", label: "Product" }] : []),
     ...(data.theme === "collab" ? [{ id: "synchronization", label: "Synchronization" }] : []),
+    ...(data.theme === "collab" ? [{ id: "privacy", label: "Privacy" }] : []),
     { id: "architecture", label: "Architecture" },
     ...(data.theme === "crm" ? [{ id: "authorization", label: "Authorization" }] : []),
     ...(data.theme === "crm" ? [{ id: "website-intelligence", label: "Website intelligence" }] : []),
@@ -102,6 +104,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
       {data.imageSrc && (data.theme === "collab" ? <CollabProductChapter src={data.imageSrc} /> : <CaseMedia src={data.imageSrc} alt={data.imageAlt ?? "Project interface"} caption={data.imageCaption} orientation={data.imageOrientation ?? "landscape"} />)}
 
       {data.theme === "collab" && <CollabSyncChapter src={data.imageSrc} />}
+      {data.theme === "collab" && <CollabPrivacyChapter src={data.imageSrc} />}
 
       {data.theme === "crm" ? <CrmTenancyChapter /> : (
       <CaseSection id="architecture" className="case-system" labelledBy="architecture-heading">
