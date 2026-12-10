@@ -34,19 +34,12 @@
 .platformLabel span { font-size: clamp(21px,2.6vw,38px); font-weight: 520; }
 .platformLabel small { font: 400 12px/1.6 var(--mono); color: #c7b9a8; }
 .cutaway { max-width: 1080px; margin: clamp(16px,3vw,36px) auto 0; }
-.model { display:block; width:100%; height:auto; overflow:visible; }
-.boundary { fill:#151619; fill-opacity:.4; stroke:#77716b; stroke-width:1.3; stroke-dasharray:4 6; transition:stroke .3s,fill-opacity .3s; }
-.plateFace { stroke:#777980; stroke-width:.8; transition:stroke .3s; }
-.plateEdge { stroke:#5f6165; stroke-width:.8; transition:stroke .3s; }
-.plateSeam { stroke:#93959b; stroke-width:1; transition:stroke .3s; }
-.activeLight { stroke:var(--trace); stroke-width:2; opacity:0; transition:opacity .3s; }
-.tenant[data-selected="true"] .boundary { stroke:var(--trace); fill-opacity:.8; }
-.tenant[data-selected="true"] .plateFace,.tenant[data-selected="true"] .plateEdge { stroke:#a4835d; }
-.tenant[data-selected="true"] .plateSeam { stroke:var(--trace); }
-.tenant[data-selected="true"] .activeLight { opacity:1; }
-.routes path { stroke:var(--quiet); transition:stroke .3s; }
-.exhibit[data-organization="a"] .routes [data-scope-route="a"],
-.exhibit[data-organization="b"] .routes [data-scope-route="b"] { stroke:var(--trace); }
+.photoStage { position:relative; overflow:hidden; background:#0b0c0e; }
+.photoStage img { display:block; width:100%; height:auto; }
+.photoBase { opacity:.64; transition:opacity .3s; }
+.photoFocus { position:absolute; inset:0; transition:clip-path .3s; }
+.photoStage[data-scope-photo="a"] .photoFocus { clip-path:polygon(0 0,100% 0,100% 36%,50% 36%,50% 100%,0 100%); }
+.photoStage[data-scope-photo="b"] .photoFocus { clip-path:polygon(0 0,100% 0,100% 100%,50% 100%,50% 36%,0 36%); }
 .tenantLabels {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(10px,3vw,34px);
   max-width: 1080px; margin: 0 auto clamp(32px,5vw,62px);

@@ -11,7 +11,7 @@ test("CRM website intelligence uses three accessible, local-only illustrative wo
  assert.match(c,/aria-pressed=\{selected===stage.id\}/);
  assert.match(c,/onClick=\{\(\)=>setSelected\(stage.id\)\}/);
  assert.match(c,/role="status"/);
- assert.match(c,/data-audit-target=\{stage\}/);
+ assert.match(c,/data-audit-target=\{stage\}/);assert.match(c,/inspection\.webp/);assert.doesNotMatch(c,/<svg/);
  assert.match(c,/data-record-stage=\{stage\}/);
  assert.match(c,/not a product screenshot or an actual website audit/);
  assert.match(c,/not verified CRM status names/);

@@ -11,7 +11,7 @@ test("CRM engineering chapter preserves the public narrative and separates confi
  assert.match(c,/id="engineering-heading"/);
  for(const tool of ["React","TypeScript","Fastify","Prisma","PostgreSQL"]){assert.ok(c.includes(tool));assert.ok(d.includes(tool));}
  for(const field of ["challengeTitle","challenge","approachTitle","approach","outcomeTitle","outcome","stack"])assert.ok(c.includes("data."+field));
- assert.match(c,/not a deployment topology/);
+ assert.match(c,/not a deployment topology/);assert.match(c,/materials\.webp/);assert.doesNotMatch(c,/<svg/);
  assert.match(c,/not a claim of complete test coverage/);
  assert.match(c,/test results are not disclosed/);
  assert.match(css,/grid-template-columns:minmax\(0,1fr\)/);

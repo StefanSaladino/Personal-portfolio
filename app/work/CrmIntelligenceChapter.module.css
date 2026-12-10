@@ -7,17 +7,10 @@
 .specimen{min-width:0;position:relative;padding:clamp(14px,2.4vw,34px);background:radial-gradient(ellipse at 50% 44%,#242526 0%,#14171a 60%,#0c0e10 100%)}
 .specimenHeader,.recordTop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;color:#bfb8ae;font:400 10px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.07em}
 .specimenHeader span:first-child,.recordTop span:first-child{color:var(--case-accent)}
-.browser{position:relative;overflow:hidden;margin-top:20px;border:1px solid #53545a;background:#15171a}
-.browserBar{display:flex;align-items:center;gap:5px;min-height:32px;padding:0 12px;background:#24272b;border-bottom:1px solid #44474a}
-.browserBar i{width:6px;height:6px;border-radius:50%;background:#797b80}
-.browserBar span{font:400 10px/1.4 var(--mono);color:#b5b2ad;margin-left:9px}
-.pageDrawing{display:block;width:100%;height:auto}
-.target{transform-origin:50% 72%;transition:opacity .28s,transform .32s}
-.target[data-audit-target="track"]{opacity:.72;transform:scale(.97)}
-.target[data-audit-target="resolve"]{opacity:.28}
-.scanLine{position:absolute;left:0;right:0;top:58%;height:1px;background:linear-gradient(90deg,transparent,#e4ba84,transparent);opacity:0;transition:opacity .25s,transform .4s}
-.exhibit[data-active-stage="inspect"] .scanLine{opacity:.78}
-.exhibit[data-active-stage="track"] .scanLine{transform:translateY(40px)}
+.inspectionPhoto{position:relative;overflow:hidden;margin-top:20px;background:#15171a;aspect-ratio:886/442}
+.inspectionImage{display:block;width:100%;height:auto;transition:transform .35s,opacity .35s}
+.inspectionPhoto[data-audit-target="track"] .inspectionImage{transform:scale(1.025)}
+.inspectionPhoto[data-audit-target="resolve"] .inspectionImage{opacity:.83}
 .signal{height:clamp(36px,5vw,68px);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .signal i{height:5px;width:5px;flex:none;border-radius:50%;background:#8a7c6b;transition:background .25s}
 .signal span{flex:1;width:1px;background:#756650;transition:background .25s}
@@ -26,7 +19,7 @@
 .record{padding:clamp(14px,2vw,26px);border:1px solid #706452;background:linear-gradient(120deg,#232528,#15171a);transition:border-color .25s}
 .record[data-record-stage="track"],.record[data-record-stage="resolve"]{border-color:#d4b18a}
 .recordBody{display:flex;gap:16px;align-items:center;padding-block:20px}
-.recordIcon{flex:none;stroke:#e4ba84;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.recordNumber{font:400 clamp(24px,4vw,42px)/1 var(--mono);color:#e4ba84;flex:none;min-width:44px}
 .recordBody>div{display:grid;gap:5px;min-width:0}
 .recordBody small{font:400 11px/1.5 var(--mono);color:#bdb6ad}
 .recordBody strong{font-size:clamp(18px,2vw,29px);font-weight:500;letter-spacing:-.035em;line-height:1.18}

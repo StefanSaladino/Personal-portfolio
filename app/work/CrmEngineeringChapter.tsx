@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import type { CaseStudyData } from "./CaseStudy";
 import { CaseSection } from "./CaseStudyPrimitives";
 import styles from "./CrmEngineeringChapter.module.css";
@@ -29,29 +30,11 @@ export default function CrmEngineeringChapter({data}:{data:Pick<CaseStudyData,"c
             <ul className={styles.stack} aria-label="Technology stack">{data.stack.map(tool=><li key={tool}>{tool}</li>)}</ul>
           </div>
           <figure className={styles.sectionDrawing}>
-            <svg viewBox="0 0 620 184" className={styles.drawing} aria-hidden="true" focusable="false">
-              <defs>
-                <linearGradient id="engineering-plate" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#d8d4ca"/><stop offset="1" stopColor="#b2ada1"/></linearGradient>
-                <pattern id="engineering-hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 L6 0" stroke="#afa99d" strokeWidth=".6"/></pattern>
-              </defs>
-              <g stroke="#9a9386" strokeWidth=".7" fill="none">
-                <path d="M23 17 H597 M23 166 H597 M23 12 V22 M597 12 V22 M23 161 V171 M597 161 V171"/>
-                <path d="M110 36 V150 M310 36 V150 M510 36 V150" strokeDasharray="3 5"/>
-                <path d="M110 93 H510" strokeDasharray="4 5"/>
-              </g>
-              {[0,1,2].map(i=><g key={i} transform={`translate(${38+i*200} 51)`}>
-                <path d="M0 30 L69 3 L145 30 L76 58Z" fill="url(#engineering-plate)" stroke="#706a60" strokeWidth="1"/>
-                <path d="M0 30 L76 58 L145 30 V49 L76 78 L0 49Z" fill="url(#engineering-hatch)" stroke="#706a60" strokeWidth="1"/>
-                <path d="M0 30 L76 58 L145 30" stroke="#956e40" strokeWidth="1.6" fill="none"/>
-                <circle cx="76" cy="68" r="3" fill="#956e40"/>
-                <text x="72" y="101" textAnchor="middle" fill="#68523b" fontSize="11" fontFamily="monospace">0{i+1}</text>
-              </g>)}
-              <path d="M183 94 H238 M383 94 H438" stroke="#956e40" strokeWidth="1.5" fill="none"/>
-            </svg>
+            <img className={styles.drawing} src="/software-media/crm/materials.webp" width={886} height={442} alt="" loading="lazy" decoding="async"/>
             <ol className={styles.layerList}>
               {layers.map(layer=><li key={layer.number}><span className={styles.number}>{layer.number}</span><div><h4>{layer.label}</h4><p className={styles.tools}>{layer.tools}</p><p>{layer.description}</p></div></li>)}
             </ol>
-            <figcaption>Conceptual section drawing of software responsibilities, not a deployment topology or a reconstruction of private source code.</figcaption>
+            <figcaption>Conceptual material study of software responsibilities, not a deployment topology or a reconstruction of private source code.</figcaption>
           </figure>
         </div>
 

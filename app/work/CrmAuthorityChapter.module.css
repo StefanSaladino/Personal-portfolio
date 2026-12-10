@@ -7,15 +7,14 @@
 .artwork { min-width:0; margin:0; background:radial-gradient(ellipse at 48% 56%,#25262a 0%,#16171a 38%,#111214 76%); }
 .artworkLabel { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; font:400 11px/1.5 var(--mono); text-transform:uppercase; letter-spacing:.07em; color:#bdb6ad; }
 .artworkLabel span:first-child { color:var(--case-accent); }
-.sculpture { display:block; width:100%; height:auto; max-height:620px; }
-.plateFace { stroke:#7e8187; stroke-width:1; transition:stroke .25s; }
-.plateEdge { stroke:#60636a; stroke-width:1; transition:stroke .25s; }
-.seam { stroke:#929399; stroke-width:1.1; }
-.highlight,.activeHalo { opacity:0; transition:opacity .3s; }
-.indicator { fill:#67696d; transition:fill .25s; }
-.level[data-active="true"] .plateFace { stroke:#c7a173; }
-.level[data-active="true"] .highlight,.level[data-active="true"] .activeHalo { opacity:1; }
-.level[data-active="true"] .indicator { fill:#ffd095; }
+.sculpture { display:block; position:relative; width:100%; margin-block:22px; overflow:hidden; }
+.sculpture img { display:block; width:100%; height:auto; }
+.photoBase { opacity:.60; }
+.photoFocus { position:absolute; inset:0; transition:clip-path .28s; }
+.sculpture[data-photo-role="platform"] .photoFocus { clip-path:inset(13% 0 65% 0); }
+.sculpture[data-photo-role="owner"] .photoFocus { clip-path:inset(38% 0 45% 0); }
+.sculpture[data-photo-role="admin"] .photoFocus { clip-path:inset(53% 0 30% 0); }
+.sculpture[data-photo-role="member"] .photoFocus { clip-path:inset(68% 0 14% 0); }
 .artwork figcaption { font-size:12px; line-height:1.6; color:#bcb8b1; max-width:65ch; }
 .inspector { min-width:0; }
 .controlLabel { font:400 12px/1.6 var(--mono); letter-spacing:.075em; text-transform:uppercase; color:var(--case-accent); margin-bottom:14px; }
@@ -46,7 +45,7 @@
 @media (max-width:760px), (max-aspect-ratio:4/5) {
   .heading h2 { font-size:clamp(39px,10vw,78px); }
   .exhibit,.boundaries { grid-template-columns:minmax(0,1fr); }
-  .sculpture { max-height:460px; }
+  .sculpture { margin-block:18px; }
   .artworkLabel { font-size:10px; }
   .roleButton { padding-block:16px; }
   .detail { min-height:0; }

@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { useState } from "react";
@@ -14,39 +15,10 @@ type RoleId = typeof ROLES[number]["id"];
 
 function AuthoritySculpture({ selected }: { selected: RoleId }) {
   return (
-    <svg className={styles.sculpture} viewBox="0 0 680 620" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="authority-face" x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#35383e"/><stop offset=".46" stopColor="#17191d"/><stop offset="1" stopColor="#292a2d"/>
-        </linearGradient>
-        <linearGradient id="authority-edge" x1="0" y1="0" x2="0" y2="1">
-          <stop stopColor="#303238"/><stop offset="1" stopColor="#0d0e11"/>
-        </linearGradient>
-        <linearGradient id="authority-gold" x1="0" y1="0" x2="1" y2="0">
-          <stop stopColor="#8c6f4c"/><stop offset=".65" stopColor="#e4bc89"/><stop offset="1" stopColor="#ffdb9e"/>
-        </linearGradient>
-        <radialGradient id="authority-floor"><stop stopColor="#755635" stopOpacity=".23"/><stop offset="1" stopColor="#755635" stopOpacity="0"/></radialGradient>
-      </defs>
-      <ellipse cx="340" cy="547" rx="300" ry="65" fill="url(#authority-floor)"/>
-      <path d="M340 37 V545" stroke="#535155" strokeDasharray="3 10" fill="none"/>
-      <path d="M70 215 H45 V530 H70" fill="none" stroke="#88817a" strokeWidth="1.2" strokeDasharray="4 6"/>
-      <path d="M610 215 H635 V530 H610" fill="none" stroke="#88817a" strokeWidth="1.2" strokeDasharray="4 6"/>
-      {[...ROLES].reverse().map(role=>{
-        const i=ROLES.findIndex(item=>item.id===role.id);
-        const y=[52,227,344,461][i];
-        const active=selected===role.id;
-        return (
-          <g key={role.id} transform={`translate(82 ${y})`} className={styles.level} data-active={active} data-role-level={role.id}>
-            <path className={styles.activeHalo} d="M-12 37 L190 -14 L527 53 L325 105Z" fill="#bb8b50" fillOpacity=".1" stroke="#e4bc89" strokeDasharray="3 7"/>
-            <path className={styles.plateFace} d="M0 40 L190 0 L516 56 L326 97Z" fill="url(#authority-face)"/>
-            <path className={styles.plateEdge} d="M0 40 L326 97 L516 56 V78 L326 119 L0 62Z" fill="url(#authority-edge)"/>
-            <path className={styles.seam} d="M0 40 L326 97 L516 56" fill="none"/>
-            <path className={styles.highlight} d="M0 40 L326 97 L516 56 V78 L326 119 L0 62Z" fill="none" stroke="url(#authority-gold)" strokeWidth="2.1"/>
-            <circle cx="326" cy="106" r="3.5" className={styles.indicator}/>
-          </g>
-        );
-      })}
-    </svg>
+    <div className={styles.sculpture} data-photo-role={selected} aria-hidden="true">
+      <img className={styles.photoBase} src="/software-media/crm/authority.webp" width={886} height={442} alt="" loading="lazy" decoding="async"/>
+      <img className={styles.photoFocus} src="/software-media/crm/authority.webp" width={886} height={442} alt="" loading="lazy" decoding="async"/>
+    </div>
   );
 }
 

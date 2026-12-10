@@ -7,7 +7,7 @@ test("four public-safe role levels form an independent CRM authorization chapter
  assert.match(s,/data\.theme === "crm" && <CrmAuthorityChapter \/>/);
  assert.match(s,/id: "authorization", label: "Authorization"/);
  assert.match(s,/data\.theme === "crm" \? <CrmTenancyChapter \/>/);
- assert.match(c,/id="authorization"/);
+ assert.match(c,/id="authorization"/);assert.match(c,/authority\.webp/);assert.match(c,/data-photo-role=\{selected\}/);assert.doesNotMatch(c,/<svg/);
  for(const role of ["Platform owner","Organization owner","Administrator","Member"]) {
   assert.ok(c.includes('name: "'+role+'"'));
   assert.ok(data.toLowerCase().includes(role.toLowerCase()));

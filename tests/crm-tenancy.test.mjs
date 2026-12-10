@@ -8,8 +8,8 @@ test("CRM-only multi-tenant architecture remains conceptual and accessible",asyn
  assert.match(s,/data\.nodes\.map/);
  assert.match(c,/id="architecture"/);
  assert.match(c,/id="architecture-heading"/);
- assert.match(c,/TenantStack id="a"/);assert.match(c,/TenantStack id="b"/);
- assert.match(c,/data-scope-route="a"/);assert.match(c,/data-scope-route="b"/);
+ assert.match(c,/tenancy\.webp/);assert.match(c,/data-scope-photo=\{selected\}/);
+ assert.match(css,/data-scope-photo="a"/);assert.match(css,/data-scope-photo="b"/);assert.doesNotMatch(c,/<svg/);
  assert.match(c,/aria-pressed=\{selected===org.id\}/);
  assert.match(c,/onClick=\{\(\)=>setSelected\(org.id\)\}/);
  assert.match(c,/role="status"/);
