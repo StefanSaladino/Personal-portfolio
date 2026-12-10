@@ -5,6 +5,7 @@ import { usePortfolioAnalytics } from "../Analytics";
 import SiteHeader from "../SiteHeader";
 import { CaseSection, ChapterHeading, CaseMedia, CaseNarrative } from "./CaseStudyPrimitives";
 import styles from "./CaseStudy.module.css";
+import "../case-navigation.css";
 
 type CaseStudyData = {
   index: string;
@@ -36,6 +37,7 @@ type CaseStudyData = {
 
 export default function CaseStudy({ data }: { data: CaseStudyData }) {
   usePortfolioAnalytics();
+  const nextHref = data.nextHref.startsWith("/work/") ? data.nextHref.replace(/\/+$/, "") + "/" : data.nextHref;
   const chapters = [
     { id: "overview", label: "Overview" },
     ...(data.imageSrc ? [{ id: "interface", label: "Product" }] : []),
@@ -103,7 +105,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
 
       <CaseSection className="case-next" labelledBy="next-heading">
         <h2 className="section-index" id="next-heading">{data.nextHref.startsWith("/work/") ? "Next case study" : "Case study index"}</h2>
-        <a href={data.nextHref} data-analytics-event="case_study_open" data-analytics-label={data.nextLabel}>{data.nextLabel}</a>
+        <a href={nextHref} data-analytics-event="case_study_open" data-analytics-label={data.nextLabel}>{data.nextLabel}</a>
       </CaseSection>
 
       <footer>

@@ -1,0 +1,23 @@
+/* R04.02 — a film dissolve between actual static documents.
+   Both documents must opt in. Imported only by the homepage and case studies.
+   No JS navigation interception, additional media layers, or artificial waits. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-group(root) {
+    animation-duration: 220ms;
+    animation-timing-function: ease-in-out;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+    animation-timing-function: ease-in-out;
+    /* Keep the browser's complementary snapshot crossfade. */
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}

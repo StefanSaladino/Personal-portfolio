@@ -6,6 +6,7 @@ import Showcase from "./Showcase";
 import SoftwareHandoff from "./SoftwareHandoff";
 import CrmScene from "./CrmScene";
 import { Mark } from "./Icons";
+import "./case-navigation.css";
 
 const EMAIL_CODEPOINTS = [
   115, 116, 101, 102, 97, 110, 46, 115, 97, 108, 97, 100, 105, 110, 111, 64, 103, 109, 97, 105, 108, 46,
