@@ -25,6 +25,7 @@ import TopSetHero from "./TopSetHero";
 import TopSetWorkoutChapter from "./TopSetWorkoutChapter";
 import TopSetProgressChapter from "./TopSetProgressChapter";
 import TopSetCompetitionChapter from "./TopSetCompetitionChapter";
+import TopSetRecoveryChapter from "./TopSetRecoveryChapter";
 
 type CaseStudyData = {
   index: string;
@@ -62,7 +63,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
     ...(data.imageSrc ? [{ id: "interface", label: "Product" }] : []),
     ...(data.theme === "collab" ? [{ id: "synchronization", label: "Synchronization" }] : []),
     ...(data.theme === "collab" ? [{ id: "privacy", label: "Privacy" }] : []),
-    ...(data.theme === "topset" ? [{ id: "progression", label: "Progression" }, { id: "competition", label: "Competition" }] : []),
+    ...(data.theme === "topset" ? [{ id: "progression", label: "Progression" }, { id: "competition", label: "Competition" }, { id: "recovery", label: "Recovery" }] : []),
     { id: "architecture", label: "Architecture" },
     ...(data.theme === "crm" ? [{ id: "authorization", label: "Authorization" }] : []),
     ...(data.theme === "crm" ? [{ id: "website-intelligence", label: "Website intelligence" }] : []),
@@ -113,6 +114,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
 
       {data.theme === "topset" && <TopSetProgressChapter />}
       {data.theme === "topset" && <TopSetCompetitionChapter />}
+      {data.theme === "topset" && <TopSetRecoveryChapter />}
 
       {data.theme === "collab" && <CollabSyncChapter src={data.imageSrc} />}
       {data.theme === "collab" && <CollabPrivacyChapter src={data.imageSrc} />}
