@@ -8,6 +8,7 @@ import styles from "./CaseStudy.module.css";
 import "../case-navigation.css";
 import CrmHeroArtwork from "./CrmHeroArtwork";
 import CrmHeroSequence from "./CrmHeroSequence";
+import CrmTenancyChapter from "./CrmTenancyChapter";
 
 type CaseStudyData = {
   index: string;
@@ -88,12 +89,14 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
 
       {data.imageSrc && <CaseMedia src={data.imageSrc} alt={data.imageAlt ?? "Project interface"} caption={data.imageCaption} orientation={data.imageOrientation ?? "landscape"} />}
 
+      {data.theme === "crm" ? <CrmTenancyChapter /> : (
       <CaseSection id="architecture" className="case-system" labelledBy="architecture-heading">
         <ChapterHeading id="architecture-heading" label="System architecture" title={data.systemTitle} />
         <ol className="system-flow" aria-label="System components">
           {data.nodes.map(node => <li className="system-node" key={node}><span className="node-light" aria-hidden="true" /><strong>{node}</strong></li>)}
         </ol>
       </CaseSection>
+      )}
 
       <CaseSection id="engineering" className="case-story" labelledBy="engineering-heading">
         <ChapterHeading id="engineering-heading" label="Engineering narrative" title="Decisions behind the build." />
