@@ -12,6 +12,7 @@ import CrmTenancyChapter from "./CrmTenancyChapter";
 import CrmAuthorityChapter from "./CrmAuthorityChapter";
 import CrmIntelligenceChapter from "./CrmIntelligenceChapter";
 import CrmEngineeringChapter from "./CrmEngineeringChapter";
+import CrmClosing from "./CrmClosing";
 
 type CaseStudyData = {
   index: string;
@@ -116,17 +117,19 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
       </CaseSection>
       )}
 
-      <CaseSection id="project-notes" className="case-takeaway" labelledBy="notes-heading">
+      <CaseSection id="project-notes" className={data.theme === "crm" ? `case-takeaway ${styles.crmNotes}` : "case-takeaway"} labelledBy="notes-heading">
         <h2 className="section-index" id="notes-heading">What matters in this build</h2>
         <p>{data.principles.map((principle, index) => (
           <span key={principle.label}><strong>{principle.value}</strong> {principle.label}{index < data.principles.length - 1 ? " · " : "."}</span>
         ))}</p>
       </CaseSection>
 
+      {data.theme === "crm" ? <CrmClosing href={nextHref} label={data.nextLabel} /> : (
       <CaseSection className="case-next" labelledBy="next-heading">
         <h2 className="section-index" id="next-heading">{data.nextHref.startsWith("/work/") ? "Next case study" : "Case study index"}</h2>
         <a href={nextHref} data-analytics-event="case_study_open" data-analytics-label={data.nextLabel}>{data.nextLabel}</a>
       </CaseSection>
+      )}
 
       <footer>
         <span>© 2026 Stefan Saladino</span>

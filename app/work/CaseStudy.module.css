@@ -258,3 +258,12 @@
        (prefers-reduced-motion:no-preference) and (min-height:551px) and (max-aspect-ratio:4/5) {
   .crmSequence[data-crm-motion="true"]::after { height:clamp(220px,55svh,470px); }
 }
+
+/* R04.09: compact editorial coda without changing the project principles. */
+.foundation:global(.case-study) .crmNotes:global(.case-takeaway) { background:#eae7df; color:#27241f; border-top:1px solid #b9b3a7; padding-block:clamp(28px,4vw,56px); }
+.foundation .crmNotes:global(.case-takeaway) > p:last-child { max-width:70ch; font-size:clamp(18px,2vw,30px); line-height:1.6; margin-top:16px; }
+.foundation[data-case-theme="crm"] :global(.case-chapters) a { min-height:48px; }
+@media(max-width:760px),(max-aspect-ratio:4/5) {
+  .foundation[data-case-theme="crm"] :global(.case-chapters) a { min-height:44px; }
+  .foundation .crmNotes:global(.case-takeaway) > p:last-child { font-size:clamp(18px,4.7vw,24px); }
+}

@@ -1,0 +1,49 @@
+/* R04.09 — final scene, static by default; finite view-timeline fades. */
+.closing { background:#090b10; color:#f4f2ed; }
+.frame { min-height:clamp(460px,72svh,820px); position:relative; isolation:isolate; display:grid; align-items:center; overflow:hidden; background:#090e14; padding:clamp(24px,4vw,64px); border-block:1px solid #ffffff24; view-timeline-name:--crm-close; view-timeline-axis:block; }
+.scene { position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+.graphite,.stadium { position:absolute; inset:0; }
+.graphite { opacity:0; background:#09090a; }
+.graphite img { position:absolute; right:-5%; top:50%; transform:translateY(-50%); width:72%; height:auto; max-width:none; mask-image:radial-gradient(ellipse at center,#000 42%,transparent 75%); }
+.stadium { background:radial-gradient(ellipse at 78% 45%,#2d3942 0%,#131e29 38%,#090e14 78%); }
+.field { position:absolute; inset:auto 0 0; width:100%; height:55%; opacity:.68; }
+.lamps { position:absolute; display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(4px,.7vw,10px); top:15%; }
+.lamps[data-side="left"] { left:44%; opacity:.48; }
+.lamps[data-side="right"] { right:8%; opacity:.92; }
+.lamps i { width:clamp(7px,1.4vw,19px); aspect-ratio:1; display:block; border-radius:50%; background:#fff4d9; box-shadow:0 0 8px 2px #ebd9bba0,0 0 28px 8px #c8b18544; }
+.ball { position:absolute; left:74%; top:51%; width:min(77%,1080px); height:auto; max-width:none; transform:translate(-50%,-50%); mask-image:radial-gradient(ellipse 41% 57% at 50% 46%,#000 67%,#000d 80%,transparent 100%); }
+.ball[hidden] { display:none; }
+.scene::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#090e14 0%,#090e14ed 25%,#090e148c 47%,transparent 70%),linear-gradient(0deg,#090e14d9,transparent 25%); }
+.copy { position:relative; min-width:0; max-width:49%; display:grid; justify-items:start; gap:clamp(14px,2vw,26px); padding-block:34px 60px; }
+.copy h2 { font-size:clamp(46px,7vw,118px); letter-spacing:-.065em; line-height:.96; margin:0; }
+.copy>p:not(:first-child) { font-size:clamp(17px,1.6vw,25px); line-height:1.5; color:#d1d5d4; max-width:33ch; }
+.projectLink { display:grid; gap:6px; padding:14px 0; border-block:1px solid #a9c3b07a; min-height:60px; max-width:100%; text-decoration:none; color:#e5eee5; transition:color .2s,border-color .2s; }
+.projectLink span { font-size:clamp(20px,2.3vw,35px); letter-spacing:-.035em; font-weight:500; overflow-wrap:anywhere; }
+.projectLink small { font:400 11px/1.6 var(--mono); text-transform:uppercase; letter-spacing:.08em; color:#a9c3b0; }
+.projectLink:hover { color:#a9c3b0; border-color:#a9c3b0; }
+.projectLink:focus-visible { outline:2px solid #a9c3b0; outline-offset:5px; }
+.credits { position:absolute; bottom:clamp(16px,2vw,30px); left:clamp(24px,4vw,64px); right:clamp(24px,4vw,64px); display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; color:#bfc7c8; font:400 10px/1.5 var(--mono); text-transform:uppercase; letter-spacing:.05em; }
+@supports (animation-timeline: --crm-close) {
+  @media (prefers-reduced-motion:no-preference) and (min-width:761px) and (min-aspect-ratio:4/5) and (min-height:551px) {
+    .graphite { animation:graphiteExit linear both; animation-timeline:--crm-close; animation-range:entry 0% entry 75%; }
+    .stadium { animation:stadiumArrival linear both; animation-timeline:--crm-close; animation-range:entry 0% entry 75%; }
+  }
+}
+@keyframes graphiteExit { 0%,12%{opacity:1} 100%{opacity:0} }
+@keyframes stadiumArrival { 0%,12%{opacity:0} 100%{opacity:1} }
+@media(max-width:760px),(max-aspect-ratio:4/5) {
+  .frame { min-height:0; padding:22px 18px; align-items:end; }
+  .scene { position:relative; z-index:0; margin:-22px -18px 0; height:clamp(230px,65vw,440px); }
+  .scene::after { background:linear-gradient(0deg,#090e14,transparent 30%); }
+  .graphite { display:none; }
+  .ball { left:50%; top:54%; width:100%; }
+  .lamps[data-side="left"] { left:8%; }
+  .copy { max-width:none; padding:0; gap:16px; }
+  .copy h2 { font-size:clamp(39px,10.5vw,76px); }
+  .credits { position:relative; inset:auto; margin-top:32px; font-size:9px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .graphite { display:none; animation:none; }
+  .stadium { opacity:1; animation:none; }
+  .projectLink { transition:none; }
+}
