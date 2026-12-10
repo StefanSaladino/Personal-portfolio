@@ -19,6 +19,7 @@ import CollabProductChapter from "./CollabProductChapter";
 import CollabSyncChapter from "./CollabSyncChapter";
 import CollabPrivacyChapter from "./CollabPrivacyChapter";
 import CollabArchitectureChapter from "./CollabArchitectureChapter";
+import CollabEngineeringChapter from "./CollabEngineeringChapter";
 
 type CaseStudyData = {
   index: string;
@@ -120,7 +121,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
 
       {data.theme === "crm" && <CrmIntelligenceChapter />}
 
-      {data.theme === "crm" ? <CrmEngineeringChapter data={data} /> : (
+      {data.theme === "crm" ? <CrmEngineeringChapter data={data} /> : data.theme === "collab" ? <CollabEngineeringChapter /> : (
       <CaseSection id="engineering" className="case-story" labelledBy="engineering-heading">
         <ChapterHeading id="engineering-heading" label="Engineering narrative" title="Decisions behind the build." />
         <CaseNarrative label="The challenge" title={data.challengeTitle}>{data.challenge}</CaseNarrative>
