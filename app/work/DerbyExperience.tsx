@@ -3,7 +3,7 @@
 import {useEffect,useRef,useState,type CSSProperties} from "react";
 import type {CaseStudyData} from "./CaseStudy";
 import {mountCinema} from "../cinema/lifecycle.mjs";
-import {diamondPose,coverFrame,diamondProgress} from "./derby-experience-motion.mjs";
+import {diamondPose,coverFrame,diamondProgress,diamondChapter} from "./derby-experience-motion.mjs";
 import styles from "./DerbyExperience.module.css";
 
 const AERIAL="https://upload.wikimedia.org/wikipedia/commons/6/66/Rogers_Centre%2C_Toronto%2C_Canada_-_Toronto_Blue_Jays_stadium.jpg";
@@ -38,6 +38,7 @@ function Stamp({children}:{children:string}){return <span className={styles.stam
 export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;nextHref:string}){
  const course=useRef<HTMLDivElement>(null),stage=useRef<HTMLDivElement>(null),route=useRef<HTMLDivElement>(null);
  const [active,setActive]=useState(0),[view,setView]=useState(0),[layer,setLayer]=useState(1);
+ const [aerialFailed,setAerialFailed]=useState(false),[fieldFailed,setFieldFailed]=useState(false);
  const src=data.imageSrc||CAPTURE;
  const current=views[view],selected=layers[layer];
  useEffect(()=>{
@@ -45,35 +46,47 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
   const anchors=bases.map(b=>r.querySelector<HTMLElement>("#"+b.id));
   if(anchors.some(a=>!a))return;
   const policy=window.matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 560px)");
-  let stop:(()=>void)|undefined;
-  const keys=["--photo-width","--photo-height","--photo-left","--photo-top","--aerial","--arrival-scale"];
+  let stop:(()=>void)|undefined,failed=false;
+  const nav=r.querySelector<HTMLElement>("nav");
+  const focusLine=()=>72+(nav?.getBoundingClientRect().height??62)+2;
+  const chapter=()=>diamondChapter(anchors.map(a=>a!.getBoundingClientRect().top),focusLine());
+  const updateChapter=()=>setActive(chapter());
+  let navFrame:number|null=null;
+  const scheduleChapter=()=>{if(navFrame===null)navFrame=window.requestAnimationFrame(()=>{navFrame=null;updateChapter();});};
+  window.addEventListener("scroll",scheduleChapter,{passive:true});
+  window.addEventListener("resize",scheduleChapter,{passive:true});
+  const routeObserver=typeof ResizeObserver==="function"?new ResizeObserver(scheduleChapter):null;
+  routeObserver?.observe(r);updateChapter();
+  const keys=["--photo-width","--photo-height","--photo-left","--photo-top","--photo-scale","--aerial","--arrival-scale"];
   const clear=()=>keys.forEach(key=>s.style.removeProperty(key));
   const disable=()=>{stop?.();stop=undefined;t.removeAttribute("data-motion");clear();};
   const sync=()=>{
-   if(!policy.matches){disable();return;}
+   if(failed||!policy.matches){disable();return;}
    if(stop)return;
    t.setAttribute("data-motion","true");
    stop=mountCinema([{track:t,stage:s,inset:()=>72,create(){
-    let prior="",last=-1;
+    let prior="",dimensions="";
     return {render({size,layout}){
-     const p=diamondProgress(anchors.map(a=>a!.getBoundingClientRect().top),126);
+     const p=diamondProgress(anchors.map(a=>a!.getBoundingClientRect().top),focusLine());
      const pose=diamondPose(p,layout==="compact"),f=coverFrame(size.cssWidth,size.cssHeight,pose);
-     const values=[f.width.toFixed(2)+"px",f.height.toFixed(2)+"px",f.left.toFixed(2)+"px",f.top.toFixed(2)+"px",pose.aerial.toFixed(4),(1+.12*Math.min(p,1)).toFixed(4)];
-     const key=values.join("|");if(key!==prior){prior=key;keys.forEach((name,i)=>s.style.setProperty(name,values[i]));}
-     if(last!==pose.active){last=pose.active;setActive(last);}
+     // Keep image layout dimensions stable throughout scrolling. Only transforms/opacity change.
+     const baseWidth=(f.width/pose.zoom).toFixed(3)+"px",baseHeight=(f.height/pose.zoom).toFixed(3)+"px";
+     const dim=baseWidth+"|"+baseHeight;if(dim!==dimensions){dimensions=dim;s.style.setProperty(keys[0],baseWidth);s.style.setProperty(keys[1],baseHeight);}
+     const values=[f.left.toFixed(2)+"px",f.top.toFixed(2)+"px",pose.zoom.toFixed(4),pose.aerial.toFixed(4),(1+.12*Math.min(p,1)).toFixed(4)];
+     const key=values.join("|");if(key!==prior){prior=key;keys.slice(2).forEach((name,i)=>s.style.setProperty(name,values[i]));}
     },dispose:clear};
-   },onError(){t.removeAttribute("data-motion");clear();}}]);
+   },onError(){failed=true;t.removeAttribute("data-motion");clear();}}]);
   };
   policy.addEventListener("change",sync);sync();
-  return()=>{policy.removeEventListener("change",sync);disable();};
+  return()=>{policy.removeEventListener("change",sync);window.removeEventListener("scroll",scheduleChapter);window.removeEventListener("resize",scheduleChapter);if(navFrame!==null)window.cancelAnimationFrame(navFrame);routeObserver?.disconnect();disable();};
  },[]);
  return <div className={styles.experience} data-derby-redesign="between-the-lines">
   <a className="skip-link" href="#interface">Skip to the experience</a>
   <div className={styles.mast}><a href="/#software">All software projects</a><span>02 / Portfolio / Creative engineering</span></div>
   <div ref={course} className={styles.course}>
-   <div ref={stage} className={styles.stage} aria-hidden="true">
-    <img className={styles.fieldPhoto} src={FIELD} width={3840} height={2161} alt="" decoding="async" loading="eager" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.hidden=true;}}/>
-    <img className={styles.aerialPhoto} src={AERIAL_SMALL} srcSet={AERIAL_SMALL+" 1280w, "+AERIAL+" 2992w"} sizes="100vw" width={2992} height={2000} alt="" fetchPriority="high" decoding="async" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.hidden=true;}}/>
+   <div ref={stage} className={styles.stage} data-aerial-failed={aerialFailed} data-field-failed={fieldFailed} aria-hidden="true">
+    <img className={styles.fieldPhoto} src={FIELD} width={3840} height={2161} alt="" decoding="async" loading="eager" fetchPriority="low" referrerPolicy="no-referrer" onError={()=>setFieldFailed(true)} hidden={fieldFailed}/>
+    <img className={styles.aerialPhoto} src={AERIAL_SMALL} srcSet={AERIAL_SMALL+" 1280w, "+AERIAL+" 2992w"} sizes="100vw" width={2992} height={2000} alt="" fetchPriority="high" decoding="async" referrerPolicy="no-referrer" onError={()=>setAerialFailed(true)} hidden={aerialFailed}/>
     <div className={styles.photoShade}/>
    </div>
    <div ref={route} className={styles.route}>
@@ -96,13 +109,13 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
       <header className={styles.leafHead}><p className={styles.kicker}>First base / Player experience</p><span>HRD / 01</span></header>
       <h2 id="interface-heading">From the field<br/>to the interface.</h2>
       <p className={styles.lead}>The game begins before the first pitch. Every session starts with a hitter, a set of rules and a ballpark.</p>
+      <div className={styles.indexTabs} role="group" aria-label="Inspect original interface details">{views.map((v,i)=><button key={v.name} type="button" aria-pressed={view===i} onClick={()=>setView(i)}>{v.name}</button>)}</div>
       <figure className={styles.capture}>
        {view===0?<><div className={styles.originalWide}><img src={src} width={1900} height={951} alt={data.imageAlt||"Original practice interface"} loading="lazy" decoding="async"/></div><div className={styles.originalCompact}><Crop src={src} box={current.box} alt="Original practice setup close-up"/></div></>:<Crop key={current.name} src={src} box={current.box} alt={"Original interface / "+current.name}/>}
-       <figcaption><span>Actual product / {current.name}</span><a href={src} target="_blank" rel="noreferrer">Original capture</a></figcaption>
+       <figcaption><span>Practice interface / {current.name}</span><a href={src} target="_blank" rel="noreferrer">Original capture</a></figcaption>
       </figure>
-      <div className={styles.indexTabs} role="group" aria-label="Inspect original interface details">{views.map((v,i)=><button key={v.name} type="button" aria-pressed={view===i} onClick={()=>setView(i)}>{v.name}</button>)}</div>
       <p className={styles.note} aria-live="polite">{current.detail}</p>
-      <footer className={styles.leafFoot}><span>React / Phaser / TypeScript</span><span>Field notes 01</span></footer>
+      <div className={styles.leafFoot}><span>React / Phaser / TypeScript</span><span>Field notes 01</span></div>
      </article>
     </section>
     <section id="architecture" className={`${styles.leg} ${styles.second}`} aria-labelledby="architecture-heading">
@@ -118,7 +131,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
        <div className={styles.annotation} aria-live="polite"><p className={styles.kicker}>{selected.tag}</p><h3>{selected.title}</h3><p>{selected.detail}</p></div>
       </div>
       <p className={styles.disclaimer}>Conceptual responsibilities based on the documented project architecture; not a runtime trace.</p>
-      <footer className={styles.leafFoot}><span>Web / API / Shared / Game core</span><span>Field notes 02</span></footer>
+      <div className={styles.leafFoot}><span>Web / API / Shared / Game core</span><span>Field notes 02</span></footer>
      </article>
     </section>
     <section id="engineering" className={`${styles.leg} ${styles.third}`} aria-labelledby="engineering-heading">
@@ -133,7 +146,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
        <article><p className={styles.kicker}>The challenge</p><h3>{data.challengeTitle}</h3><p>{data.challenge}</p></article>
        <article><p className={styles.kicker}>The approach</p><h3>{data.approachTitle}</h3><p>{data.approach}</p></article>
       </div>
-      <footer className={styles.leafFoot}><span>No simulated distance or gameplay data</span><span>Field notes 03</span></footer>
+      <div className={styles.leafFoot}><span>Stadiums / Game rules</span><span>Field notes 03</span></footer>
      </article>
     </section>
     <section id="project-notes" className={`${styles.leg} ${styles.returnLeg}`} aria-labelledby="notes-heading">
@@ -143,7 +156,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
       <h2 id="notes-heading">The last swing<br/>isn't the end.</h2>
       <p className={styles.lead}>Player accounts, tournaments and saved progression connect one session to the next.</p>
       <div id="overview" className={styles.projectNotes}><p>{data.intro}</p><p>{data.outcome}</p><dl><div><dt>Role</dt><dd>{data.role}</dd></div><div><dt>Scope</dt><dd>{data.scope}</dd></div><div><dt>Stack</dt><dd>{data.stack.join(" / ")}</dd></div></dl></div>
-      <footer className={styles.leafFoot}><span>Stefan Saladino / Case study 02</span><span>Field notes 04</span></footer>
+      <div className={styles.leafFoot}><span>Stefan Saladino / Case study 02</span><span>Field notes 04</span></footer>
      </article>
     </section>
    </div>

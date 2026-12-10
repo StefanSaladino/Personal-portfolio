@@ -11,7 +11,7 @@ const clamp=(n,min=0,max=1)=>Number.isFinite(n)?Math.max(min,Math.min(max,n)):mi
 export function diamondPose(position,compact=false){
  const p=clamp(position,0,4),i=Math.min(3,Math.floor(p)),u=p-i,t=u*u*(3-2*u);
  const a=stops[i],b=stops[i+1],mix=k=>a[k]+(b[k]-a[k])*t;
- return {x:mix("x"),y:mix("y"),zoom:mix("z"),screenX:compact?.5:mix("screen"),screenY:compact?.34:.52,aerial:mix("aerial"),active:Math.round(p)};
+ return {x:mix("x"),y:mix("y"),zoom:mix("z"),screenX:compact?.5:mix("screen"),screenY:compact?.34:.52,aerial:mix("aerial"),active:Math.floor(p+1e-9)};
 }
 export function coverFrame(width,height,pose){
  const w=Math.max(1,width),h=Math.max(1,height);
@@ -23,4 +23,11 @@ export function diamondProgress(tops,inset=72){
  const focus=inset;
  for(let i=0;i<4;i++){if(tops[i+1]>focus)return i+clamp((focus-tops[i])/Math.max(1,tops[i+1]-tops[i]));}
  return 4;
+}
+
+// Navigation changes at the real chapter boundary, independent of camera animation.
+export function diamondChapter(tops,inset=72){
+ if(tops.length!==5||tops.some(t=>!Number.isFinite(t)))return 0;
+ let index=0;for(let i=1;i<tops.length;i++)if(tops[i]<=inset)index=i;
+ return index;
 }

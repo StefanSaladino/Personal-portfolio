@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {diamondPose,coverFrame,diamondProgress} from "../app/work/derby-experience-motion.mjs";
+import {diamondPose,coverFrame,diamondProgress,diamondChapter} from "../app/work/derby-experience-motion.mjs";
 const read=p=>readFile(new URL("../"+p,import.meta.url),"utf8");
 test("diamond camera is reversible and never exposes empty photo edges",()=>{
  for(const [w,h] of [[390,740],[768,950],[1440,810],[1920,900]])for(let i=0;i<=1000;i++){
@@ -10,6 +10,10 @@ test("diamond camera is reversible and never exposes empty photo edges",()=>{
   assert.ok(f.left<=0&&f.top<=0&&f.left+f.width>=w-1e-7&&f.top+f.height>=h-1e-7);
   assert.ok(pose.aerial>=0&&pose.aerial<=1);
  }
+ assert.equal(diamondPose(.99).active,0);assert.equal(diamondPose(1).active,1);
+ assert.equal(diamondChapter([-300,130,530,930,1330],126),0);
+ assert.equal(diamondChapter([-300,126,530,930,1330],126),1);
+ assert.equal(diamondChapter([-1600,-1200,-800,-400,72],126),4);
  assert.equal(diamondPose(0).active,0);assert.equal(diamondPose(4).active,4);
  assert.equal(diamondProgress([72,172,272,372,472]),0);
  assert.equal(diamondProgress([-328,-228,-128,-28,72]),4);
@@ -19,11 +23,11 @@ test("bespoke daylight scorebook uses real imagery and native base navigation",a
  assert.match(s,/data\.theme === "hrd" \? <DerbyExperience data=\{data\} nextHref=\{nextHref\} \/>/);
  assert.doesNotMatch(s,/data\.theme !== "hrd"/);
  assert.match(c,/data-derby-redesign="between-the-lines"/);assert.match(c,/Rogers_Centre.*Toronto_Blue_Jays_stadium\.jpg/);assert.match(c,/Interior_of_Rogers_Centre_.*Roof_Open.*2024\.jpg/);assert.doesNotMatch(c,/Dodger_Stadium|Target_Field_Aerial|Dodger Stadium|Target Field/);assert.match(c,/Tim Gouw, CC0/);assert.match(c,/JFVoll/);
- assert.match(c,/mountCinema/);assert.match(c,/aria-current=\{active===i\?"location":undefined\}/);
+ assert.match(c,/mountCinema/);assert.match(c,/diamondChapter\(anchors\.map/);assert.match(c,/keys\.slice\(2\)/);assert.match(c,/setFieldFailed\(true\)/);assert.match(c,/setAerialFailed\(true\)/);assert.ok(c.indexOf("Inspect original interface details")<c.indexOf("<figure className={styles.capture}>"));assert.doesNotMatch(c,/<footer className=\{styles\.leafFoot\}/);assert.match(c,/aria-current=\{active===i\?"location":undefined\}/);
  assert.match(c,/aria-pressed=\{view===i\}/);assert.match(c,/aria-pressed=\{layer===i\}/);
  assert.match(css,/position:sticky;top:72px/);assert.match(css,/prefers-reduced-motion:reduce/);
  for(const id of ["opening-pitch","interface","architecture","overview","engineering","project-notes"])assert.ok(c.includes('id="'+id+'"'));
- assert.doesNotMatch(c,/flightModel|swingResult|<canvas|<svg|requestAnimationFrame|scrollTo\(|preventDefault\(|[←→↑↓↗↘↖↙]/u);
+ assert.doesNotMatch(c,/flightModel|swingResult|<canvas|<svg|scrollTo\(|preventDefault\(|[←→↑↓↗↘↖↙]/u);
 });
 test("only Derby exports the new design",async()=>{
  for(const slug of ["boomer-automation-crm","home-run-derby","collaborative-pwa","top-set"]){
