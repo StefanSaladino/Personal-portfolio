@@ -4,7 +4,7 @@ import {useEffect,useRef,useState} from "react";
 import type {CaseStudyData} from "./CaseStudy";
 import {CaseSection} from "./CaseStudyPrimitives";
 import {mountCinema} from "../cinema/lifecycle.mjs";
-import {derbyOpeningPhase} from "./derby-opening-phase.mjs";
+import {derbyOpeningPhase,derbyCamera} from "./derby-opening-phase.mjs";
 import DerbyOpeningFilm from "./DerbyOpeningFilm";
 import {DerbyCapture} from "./DerbyProductReveal";
 import styles from "./DerbyHero.module.css";
@@ -30,15 +30,21 @@ export default function DerbyHero({data}:{data:Pick<CaseStudyData,"index"|"kicke
   const t=track.current,s=stage.current;
   if(!motion||!t||!s)return;
   return mountCinema([{track:t,stage:s,inset:()=>72,create(){
-   let last:Phase|undefined;
+   let last:Phase|undefined,paint="";
    setVisible(true);
-   return {render({progress}){const next=derbyOpeningPhase(progress);if(next!==last){last=next;setPhase(next);}},dispose(){setVisible(false);}};
+   return {render({progress}){
+    const next=derbyOpeningPhase(progress),camera=derbyCamera(progress);
+    const values=[camera.stadiumScale.toFixed(3),camera.titleOpacity.toFixed(3),camera.titleShift.toFixed(1)+"px",camera.gameScale.toFixed(3),camera.gameShift.toFixed(1)+"px"];
+    const signature=values.join("|");
+    if(signature!==paint){paint=signature;["--stadium-scale","--title-opacity","--title-shift","--game-scale","--game-shift"].forEach((key,i)=>s.style.setProperty(key,values[i]));}
+    if(next!==last){last=next;setPhase(next);}
+   },dispose(){setVisible(false);["--stadium-scale","--title-opacity","--title-shift","--game-scale","--game-shift"].forEach(key=>s.style.removeProperty(key));}};
   },onError(){setMotion(false);setPhase("stadium");}}]);
  },[motion]);
 
  return (
   <div ref={track} className={styles.track} id="opening-pitch" data-derby-motion={motion} data-derby-phase={phase}>
-   <div ref={stage} className={styles.stage} data-derby-case-hero="r04-10" data-derby-sequence="r04-11r2">
+   <div ref={stage} className={styles.stage} data-derby-case-hero="r04-10" data-derby-sequence="r04-11r2" data-derby-refinement="r04-12r1">
     <CaseSection className={`case-hero ${styles.arrival}`} labelledBy="case-title">
      <div className={styles.world} aria-hidden="true">
       <img className={styles.stadium} src={STADIUM} width={3080} height={2310} alt="" fetchPriority="high" decoding="async" referrerPolicy="no-referrer" onError={event=>{event.currentTarget.hidden=true;}}/>
@@ -57,12 +63,13 @@ export default function DerbyHero({data}:{data:Pick<CaseStudyData,"index"|"kicke
      <DerbyOpeningFilm active={motion&&visible&&phase==="film"} enhanced={motion} stadium={STADIUM}/>
     </div>
     <div className={styles.gameLayer} aria-hidden="true">
-     <div className={styles.gameLabel}><span>03 / Inside the game</span><span>Actual practice interface</span></div>
+     <div className={styles.gameEnvironment} style={{backgroundImage:`url(${data.imageSrc||"/projects/home-run-derby-dashboard.png"})`}}/>
+     <div className={styles.gameLabel}><span>03 / Inside the game</span><span>Actual game capture</span></div>
      <div className={styles.gameImage}>
       <DerbyCapture src={data.imageSrc} alt="" mode="wide"/>
       <DerbyCapture src={data.imageSrc} alt="" mode="mobile"/>
      </div>
-     <p className={styles.gameCaption}>From real sport to a playable browser experience.</p>
+     <p className={styles.gameCaption}>The practice experience.</p>
     </div>
    </div>
   </div>

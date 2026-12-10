@@ -10,6 +10,7 @@ export default function DerbyOpeningFilm({active,enhanced,stadium}:{active:boole
  const [playing,setPlaying]=useState(false);
  const [started,setStarted]=useState(false);
  const [ended,setEnded]=useState(false);
+ const [wide,setWide]=useState(false);
  const manualPause=useRef(false);
 
  useEffect(()=>{
@@ -38,11 +39,11 @@ export default function DerbyOpeningFilm({active,enhanced,stadium}:{active:boole
   if(!clip.paused&&!clip.ended){manualPause.current=true;clip.pause();return;}
   manualPause.current=false;clip.muted=true;void clip.play().catch(()=>setPlaying(false));
  };
- return <figure ref={frame} className={styles.film} data-derby-opening="r04-11" data-film-started={started&&!failed}>
+ return <figure ref={frame} className={styles.film} data-derby-opening="r04-11" data-film-started={started&&!failed} data-film-wide={wide}>
   <div className={styles.fallback} style={{backgroundImage:"url("+stadium+")"}} aria-hidden="true"/>
   {!failed&&<video ref={player} src={FILM} muted playsInline preload="none" disablePictureInPicture tabIndex={-1} aria-label="Illustrative real baseball footage, not gameplay" onPlaying={()=>{setStarted(true);setPlaying(true);setEnded(false);}} onPause={()=>setPlaying(false)} onEnded={()=>{setPlaying(false);setEnded(true);}} onError={()=>{setPlaying(false);setFailed(true);}}/>}
   <div className={styles.shade} aria-hidden="true"/>
   <div className={styles.topline}><span>02 / The opening pitch</span><span>Real footage · Not gameplay</span></div>
-  <div className={styles.bottom}><figcaption>Timing. Contact. Flight.</figcaption>{!failed?<button type="button" className={styles.control} onClick={toggle}>{playing?"Pause film":ended?"Replay film":"Play film"}</button>:<span className={styles.unavailable}>Film unavailable</span>}</div>
+  <div className={styles.bottom}><figcaption>Timing.<br/>Contact.<br/>Flight.</figcaption>{!failed?<div className={styles.controls}><button type="button" className={styles.control} onClick={toggle}>{playing?"Pause film":ended?"Replay film":"Play film"}</button><button type="button" className={`${styles.control} ${styles.framing}`} aria-pressed={wide} onClick={()=>setWide(value=>!value)}>{wide?"Close crop":"Full frame"}</button></div>:<span className={styles.unavailable}>Film unavailable</span>}</div>
  </figure>;
 }

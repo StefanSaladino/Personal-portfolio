@@ -6,9 +6,9 @@ import styles from "./DerbyProductReveal.module.css";
 const CAPTURE="/projects/home-run-derby-dashboard.png";
 // Source coordinates in the original 1900 × 951 image, inspected before this pass.
 const regions=[
- {id:"player",number:"01",label:"Player selection",title:"Choose the hitter.",description:"The captured practice screen identifies the selected batter, handedness and practice mode.",detail:"Selected batter: Shohei Ohtani · #17 · Left · Unlimited.",box:[430,142,755,250]},
- {id:"practice",number:"02",label:"Practice configuration",title:"Make every swing count.",description:"Unlimited swings, with live timing, contact, exit velocity, launch angle and distance feedback. Ending the session saves completed practice totals to the hitter's local record.",detail:"No clock, out limit or attempt limit in this captured practice mode.",box:[430,406,748,177]},
- {id:"stadium",number:"03",label:"Stadium selection",title:"Change the field.",description:"Oracle Park is selected in the original capture. The interface surfaces its field dimensions and the calm baseline condition.",detail:"Oracle Park · 339 / 399 / 391 / 415 / 309 ft · Calm baseline.",box:[430,603,748,141]}
+ {id:"player",number:"01",label:"Player selection",title:"Choose the hitter.",description:"Shohei Ohtani, #17. Left-handed, unlimited practice.",detail:"The selected batter determines the player context for the session.",box:[430,142,755,250]},
+ {id:"practice",number:"02",label:"Practice configuration",title:"Make every swing count.",description:"Unlimited swings, with live timing, contact, exit velocity, launch angle and distance feedback.",detail:"End the session to save completed practice totals to the hitter’s local record.",box:[430,406,748,177]},
+ {id:"stadium",number:"03",label:"Stadium selection",title:"Change the field.",description:"Oracle Park is selected, with its field dimensions and calm baseline condition displayed.",detail:"339 / 399 / 391 / 415 / 309 ft.",box:[430,603,748,141]}
 ] as const;
 function Crop({src=CAPTURE,box,alt}:{src?:string;box:readonly [number,number,number,number];alt:string}){
  const [x,y,w,h]=box;
@@ -23,15 +23,16 @@ export default function DerbyProductReveal({data}:{data:Pick<CaseStudyData,"imag
  const src=data.imageSrc||CAPTURE;
  return <CaseSection id="interface" className={styles.chapter} labelledBy="interface-heading">
   <div data-derby-product="r04-12">
-   <header className={styles.heading}><p className="section-index">03 / Inside the game</p><h2 id="interface-heading">The practice<br/>experience.</h2><p>Actual product capture, from the selected player and rules to the stadium in which the game takes place.</p></header>
+   <header className={styles.heading}><p className="section-index">Inside the game / Practice</p><h2 id="interface-heading">Before the first pitch.</h2></header>
    <figure className={styles.original}>
     <DerbyCapture src={src} alt={data.imageAlt||"Actual Home Run Derby practice interface"} mode="wide"/>
-    <figcaption><span>{data.imageCaption||"Original practice capture"}</span><a href={src} target="_blank" rel="noreferrer">View original capture (1900 × 951)</a></figcaption>
+    <figcaption><span>{data.imageCaption||"Original practice capture"}</span><a href={src} target="_blank" rel="noreferrer">Original capture (1900 × 951)</a></figcaption>
    </figure>
    <div className={styles.details}>
     {regions.map(region=><article className={styles.detail} key={region.id} data-interface-detail={region.id}>
-     <div className={styles.detailText}><p className="section-index">{region.number} / {region.label}</p><h3>{region.title}</h3><p>{region.description}</p><p className={styles.fact}>{region.detail}</p></div>
-     <figure><Crop src={src} box={region.box} alt={"Original interface crop: "+region.label}/><figcaption>Original capture / {region.label}</figcaption></figure>
+     <p className={`section-index ${styles.detailIndex}`}>{region.number} / {region.label}</p>
+     <figure><Crop src={src} box={region.box} alt={"Original interface crop: "+region.label}/></figure>
+     <div className={styles.detailText}><h3>{region.title}</h3><p>{region.description}</p><p className={styles.fact}>{region.detail}</p></div>
     </article>)}
    </div>
   </div>

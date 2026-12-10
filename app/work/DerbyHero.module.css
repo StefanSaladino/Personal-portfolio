@@ -30,8 +30,16 @@
 .track[data-derby-motion="true"][data-derby-phase="stadium"] .arrival,
 .track[data-derby-motion="true"][data-derby-phase="film"] .filmLayer,
 .track[data-derby-motion="true"][data-derby-phase="game"] .gameLayer{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
-.track[data-derby-motion="true"] .copy{transition:transform .42s ease,opacity .42s ease}
-.track[data-derby-motion="true"]:not([data-derby-phase="stadium"]) .copy{transform:translateY(-24px) scale(.94);opacity:0}
+.track[data-derby-motion="true"] .stadium{transform:scale(var(--stadium-scale,1))}
+.track[data-derby-motion="true"] .copy{transform:translateY(var(--title-shift,0px));opacity:var(--title-opacity,1)}
+.track[data-derby-motion="true"] .gameImage{transform:translateY(var(--game-shift,0px)) scale(var(--game-scale,1));transform-origin:center}
+.gameEnvironment{position:absolute;inset:0;background-size:cover;background-position:82% center;opacity:.30;pointer-events:none;z-index:-1}
+.gameLayer{isolation:isolate}
+.gameLayer::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080e15 0%,#080e1555 25%,transparent 55%,#080e15bb 100%);z-index:-1;pointer-events:none}
+.gameImage{position:relative}
+.gameImage > div{filter:none}
+.track[data-derby-motion="true"] .gameLayer{padding-inline:clamp(12px,2vw,30px);gap:clamp(8px,1.3svh,18px)}
+.gameLabel,.gameCaption{padding-inline:clamp(8px,2vw,24px)}
 @media(max-width:760px),(max-aspect-ratio:4/5){
  :global(.case-study) .arrival:global(.case-hero){min-height:max(510px,calc(100svh - 120px));padding:20px var(--edge) 12px;gap:16px}
  .stadium{object-position:61% 54%}
@@ -41,8 +49,13 @@
  .arrival .title p{margin-bottom:10px}
  .arrival .copy :global(.case-thesis){font-size:clamp(16px,4.4vw,22px)}
  .topline,.footline,.gameLabel{font-size:10px}
- .track[data-derby-motion="true"]{min-height:calc(var(--derby-stage) + 120svh)}
+ .track[data-derby-motion="true"]{min-height:calc(var(--derby-stage) + 105svh)}
  .track[data-derby-motion="true"] .arrival{padding-block:18px 12px}
- .gameImage > div{max-width:100%}
+ .gameImage > div{max-width:min(100%,calc((100svh - 180px)*1.005))}
+ .track[data-derby-motion="true"] .gameLayer{padding:16px 8px 20px;gap:12px}
+ .gameEnvironment{background-position:88% center;opacity:.65}
+ .gameLabel,.gameCaption{padding-inline:var(--edge)}
+ .gameCaption{font-size:clamp(24px,7vw,42px);letter-spacing:-.045em;line-height:1.05}
+ .gameImage{align-items:center}
 }
 @media(prefers-reduced-motion:reduce){.track *{transition:none!important}}
