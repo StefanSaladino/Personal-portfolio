@@ -28,6 +28,7 @@ import TopSetCompetitionChapter from "./TopSetCompetitionChapter";
 import TopSetRecoveryChapter from "./TopSetRecoveryChapter";
 import TopSetArchitectureChapter from "./TopSetArchitectureChapter";
 import TopSetEngineeringChapter from "./TopSetEngineeringChapter";
+import TopSetClosing from "./TopSetClosing";
 
 type CaseStudyData = {
   index: string;
@@ -143,7 +144,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
       </CaseSection>
       )}
 
-      {data.theme === "collab" ? <CollabClosing href={nextHref} label={data.nextLabel} /> : <>
+      {data.theme === "collab" ? <CollabClosing href={nextHref} label={data.nextLabel} /> : data.theme === "topset" ? <TopSetClosing href={nextHref} label={data.nextLabel} /> : <>
       <CaseSection id="project-notes" className={data.theme === "crm" ? `case-takeaway ${styles.crmNotes}` : "case-takeaway"} labelledBy="notes-heading">
         <h2 className="section-index" id="notes-heading">What matters in this build</h2>
         <p>{data.principles.map((principle, index) => (
