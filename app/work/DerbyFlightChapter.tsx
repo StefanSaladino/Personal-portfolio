@@ -23,13 +23,14 @@ export default function DerbyFlightChapter(){
  const raf=useRef<number|null>(null),motion=useRef(false);
  const stateRef=useRef<ReplayState>("ready");
  const path=trace.map((p,i)=>(i?"L":"M")+px(p.x).toFixed(2)+" "+py(p.y).toFixed(2)).join(" ");
+ const lengths=useMemo(()=>{const values=[0];for(let i=1;i<trace.length;i++){values.push(values[i-1]+Math.hypot(px(trace[i].x)-px(trace[i-1].x),py(trace[i].y)-py(trace[i-1].y)));}return values;},[trace]);
  function move(t:number){
   const p=flightPoint(model,t);
   marker.current?.setAttribute("cx",String(px(p.x)));
   marker.current?.setAttribute("cy",String(py(p.y)));
   // A normalized stroke length reveals the traveled portion without creating new nodes.
   const l=line.current;
-  if(l)l.style.strokeDashoffset=String(1-Math.max(0,Math.min(1,t/model.duration)));
+  if(l){const sample=Math.max(0,Math.min(1,t/model.duration))*(lengths.length-1),i=Math.floor(sample),a=lengths[i],b=lengths[Math.min(i+1,lengths.length-1)];l.style.strokeDashoffset=String(1-(a+(b-a)*(sample-i))/Math.max(.001,lengths[lengths.length-1]));}
  }
  function stop(next:ReplayState){
   if(raf.current!==null){cancelAnimationFrame(raf.current);raf.current=null;}
@@ -102,7 +103,7 @@ export default function DerbyFlightChapter(){
      <div><small>FREE-FLIGHT RANGE</small><strong>{Math.round(model.range)}<em> ft</em></strong></div>
     </div>
     <div className={styles.controls}>
-     <div className={styles.presets} role="group" aria-label="Select a hit profile">{presets.map(p=><button type="button" key={p.label} aria-pressed={speed===p.speed&&angle===p.angle} onClick={()=>{stop("ready");setSpeed(p.speed);setAngle(p.angle);}}>{p.label}</button>)}</div>
+     <div className={styles.presets} role="group" aria-label="Select a hit profile">{presets.map(p=><button type="button" key={p.label} aria-pressed={speed===p.speed&&angle===p.angle} onClick={()=>{stop("ready");move(0);setSpeed(p.speed);setAngle(p.angle);}}>{p.label}</button>)}</div>
      <div className={styles.sliders}>
       <label>Exit velocity <span>{speed} mph</span><input type="range" min={SPEED_MIN} max={SPEED_MAX} step={1} value={speed} onChange={e=>{stop("ready");setSpeed(Number(e.target.value));}}/></label>
       <label>Launch angle <span>{angle}°</span><input type="range" min={ANGLE_MIN} max={ANGLE_MAX} step={1} value={angle} onChange={e=>{stop("ready");setAngle(Number(e.target.value));}}/></label>
