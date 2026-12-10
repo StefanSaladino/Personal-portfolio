@@ -236,3 +236,9 @@
  .closing .handoffCopy{transform:none!important;opacity:1!important}
  .closing .deviceRear,.closing .deviceFront{opacity:1!important}
 }
+
+/* Keep editorial text readable even during the field-to-paper dissolve. */
+.handoffCopy{display:grid;gap:clamp(14px,2vw,24px)}
+.closing[data-handoff-motion="true"] .handoffField{opacity:calc(var(--handoff-field,0)*.82)}
+.handoffField::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f1e6df 0%,#f1e6dff2 30%,#f1e6df8f 49%,transparent 76%);pointer-events:none}
+@media(max-width:760px),(max-aspect-ratio:4/5){.handoffField::after{background:linear-gradient(180deg,#f1e6df 0%,#f1e6dff0 42%,#f1e6df80 65%,transparent 100%)}}

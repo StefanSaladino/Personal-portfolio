@@ -76,7 +76,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
      const dim=baseWidth+"|"+baseHeight;if(dim!==dimensions){dimensions=dim;s.style.setProperty(keys[0],baseWidth);s.style.setProperty(keys[1],baseHeight);}
      const values=[f.left.toFixed(2)+"px",f.top.toFixed(2)+"px",pose.zoom.toFixed(4),pose.aerial.toFixed(4),(1+.12*Math.min(p,1)).toFixed(4)];
      const key=values.join("|");if(key!==prior){prior=key;keys.slice(2).forEach((name,i)=>s.style.setProperty(name,values[i]));}
-    },dispose:clear};
+    },dispose(){/* Freeze the last photographic frame when the next scene takes over. */}};
    },onError(){failed=true;t.removeAttribute("data-motion");clear();}},{
     track:end,stage:end,inset:()=>72,create(){
      let prior="";
@@ -86,7 +86,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
       const frame=diamondHandoff(p),values=[frame.field,frame.paper,frame.left,frame.right,frame.copy].map(v=>v.toFixed(4));
       const key=values.join("|");if(key!==prior){prior=key;handoffKeys.forEach((name,i)=>end.style.setProperty(name,values[i]));}
       end.setAttribute("data-handoff-motion","true");
-     },dispose:clearHandoff};
+     },dispose(){/* Preserve the visible handoff pose until the scene is entered again. */}};
     },onError:clearHandoff
    }]);
   };
