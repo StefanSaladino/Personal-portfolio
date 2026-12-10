@@ -11,6 +11,7 @@ import CrmHeroSequence from "./CrmHeroSequence";
 import CrmTenancyChapter from "./CrmTenancyChapter";
 import CrmAuthorityChapter from "./CrmAuthorityChapter";
 import CrmIntelligenceChapter from "./CrmIntelligenceChapter";
+import CrmEngineeringChapter from "./CrmEngineeringChapter";
 
 type CaseStudyData = {
   index: string;
@@ -106,12 +107,14 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
 
       {data.theme === "crm" && <CrmIntelligenceChapter />}
 
+      {data.theme === "crm" ? <CrmEngineeringChapter data={data} /> : (
       <CaseSection id="engineering" className="case-story" labelledBy="engineering-heading">
         <ChapterHeading id="engineering-heading" label="Engineering narrative" title="Decisions behind the build." />
         <CaseNarrative label="The challenge" title={data.challengeTitle}>{data.challenge}</CaseNarrative>
         <CaseNarrative label="What I did" title={data.approachTitle}>{data.approach}</CaseNarrative>
         <CaseNarrative label="Where it stands" title={data.outcomeTitle}>{data.outcome}</CaseNarrative>
       </CaseSection>
+      )}
 
       <CaseSection id="project-notes" className="case-takeaway" labelledBy="notes-heading">
         <h2 className="section-index" id="notes-heading">What matters in this build</h2>
