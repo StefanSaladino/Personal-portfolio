@@ -1,29 +1,51 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
+import {derbyOpeningPhase} from "../app/work/derby-opening-phase.mjs";
 const read=p=>readFile(new URL("../"+p,import.meta.url),"utf8");
-test("Derby hero uses attributed real photography and preserves previous case studies",async()=>{
- const [s,c,css]=await Promise.all(["app/work/CaseStudy.tsx","app/work/DerbyHero.tsx","app/work/DerbyHero.module.css"].map(read));
+test("one reversible sequence: stadium, film, genuine game capture",async()=>{
+ const [s,h,c,f,p,css]=await Promise.all(["app/work/CaseStudy.tsx","app/work/DerbyHero.tsx","app/work/DerbyHero.module.css","app/work/DerbyOpeningFilm.tsx","app/work/DerbyProductReveal.tsx","app/work/DerbyProductReveal.module.css"].map(read));
  assert.match(s,/data\.theme === "hrd" \? <DerbyHero data=\{data\} \/>/);
  assert.match(s,/<CrmHeroSequence>\{hero\}<\/CrmHeroSequence>/);
- assert.match(c,/VyStar_Ballpark_night\.jpg/);
- assert.match(c,/Ballpark photo: Keiteay · CC0/);
- assert.doesNotMatch(c,/BASEBALL|styles\.ball|<svg/);
- assert.match(c,/width=\{3080\} height=\{2310\}/);
- assert.match(c,/fetchPriority="high"/);
- assert.equal([...c.matchAll(/currentTarget.hidden=true/g)].length,1);
- for(const field of ["index","kicker","title","accent","thesis"])assert.ok(c.includes("data."+field));
- assert.match(c,/id="case-title"/);assert.match(css,/animation-timeline:--derby-arrival/);assert.match(css,/prefers-reduced-motion:reduce/);
- assert.match(css,/min-height:max\(550px,calc\(100svh - 120px\)\)/);
- assert.doesNotMatch(c+css,/requestAnimationFrame|useEffect|<video|<canvas|scrollTo\(|preventDefault\(|[←→↑↓↗↘↖↙]/u);
+ assert.ok(s.indexOf("<DerbyProductReveal data={data} />")<s.indexOf('<nav className="case-chapters"'));
+ assert.match(h,/data-derby-sequence="r04-11r2"/);
+ assert.match(h,/Ballpark photo: Keiteay · CC0/);
+ assert.match(h,/mountCinema/);
+ assert.match(h,/prefers-reduced-motion: no-preference/);
+ assert.match(c,/position:sticky;top:72px/);
+ assert.match(c,/data-derby-phase="film"/);
+ assert.match(c,/data-derby-phase="game"/);
+ assert.match(f,/muted playsInline preload="none"/);
+ assert.match(f,/clip\.pause\(\)/);
+ assert.match(f,/document\.hidden/);
+ assert.match(f,/Pause film/);
+ assert.match(f,/Replay film/);
+ assert.doesNotMatch(h+f,/currentTime\s*=|requestAnimationFrame|scrollTo\(|preventDefault\(|<canvas|<svg|[←→↑↓↗↘↖↙]/u);
+ assert.match(p,/1900 × 951/);
+ assert.match(p,/box:\[430,142,755,250\]/);
+ assert.match(p,/box:\[430,406,748,177\]/);
+ assert.match(p,/box:\[430,603,748,141\]/);
+ assert.match(css,/max-width:none/);
+ assert.match(css,/\.wide\{display:none\}/);
+ assert.match(p,/data-derby-product="r04-12"/);
+ assert.equal(derbyOpeningPhase(0),"stadium");
+ assert.equal(derbyOpeningPhase(.199),"stadium");
+ assert.equal(derbyOpeningPhase(.2),"film");
+ assert.equal(derbyOpeningPhase(.739),"film");
+ assert.equal(derbyOpeningPhase(.74),"game");
+ assert.equal(derbyOpeningPhase(1),"game");
+ assert.equal(derbyOpeningPhase(.3),"film");
+ assert.equal(derbyOpeningPhase(NaN),"stadium");
 });
-test("only Derby static export receives the new stadium hero",async()=>{
+test("Derby export contains the sequence and all three original interface details",async()=>{
  for(const slug of ["boomer-automation-crm","home-run-derby","collaborative-pwa","top-set"]){
   const html=await read("out/work/"+slug+"/index.html");
   if(slug==="home-run-derby"){
-   assert.match(html,/<div[^>]*data-derby-case-hero="r04-10"/);
-   assert.match(html,/id="case-title"/);assert.match(html,/Ballpark photo: Keiteay/);
-   assert.match(html,/id="interface"/);
-  }else assert.doesNotMatch(html,/<div[^>]*data-derby-case-hero="r04-10"/);
+   assert.match(html,/data-derby-sequence="r04-11r2"/);
+   assert.match(html,/data-derby-opening="r04-11"/);
+   assert.match(html,/data-derby-product="r04-12"/);
+   assert.match(html,/id="opening-pitch"/);assert.match(html,/id="interface"/);
+   for(const id of ["player","practice","stadium"])assert.ok(html.includes('data-interface-detail="'+id+'"'));
+  }else assert.doesNotMatch(html,/data-derby-sequence="r04-11r2"|data-derby-product="r04-12"/);
  }
 });

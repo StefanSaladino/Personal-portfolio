@@ -1,0 +1,35 @@
+/* Real capture at native resolution; exact, responsive source crops. */
+.chapter{background:#101c23;color:var(--case-fg);border-bottom:1px solid var(--case-rule)}
+.heading{display:grid;gap:clamp(14px,2.4vw,28px);margin-bottom:clamp(24px,4vw,62px)}
+.heading h2{font-size:clamp(44px,7.4vw,122px);line-height:.94;letter-spacing:-.065em;margin:0}
+.heading>p:last-child{max-width:45ch;font-size:clamp(18px,1.7vw,26px);line-height:1.5;color:var(--case-muted)}
+.wide{width:100%;max-width:1900px;min-width:0}
+.wide img{display:block;width:100%;height:auto}
+.mobile{display:none}
+.crop{position:relative;width:100%;overflow:hidden;background:#0b1520}
+.crop img{position:absolute;display:block;max-width:none;height:auto}
+.original{margin:0;min-width:0}
+.original figcaption,.detail figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 20px;padding-top:14px;color:#bccac3;font:400 11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.original a{display:inline-flex;align-items:center;min-height:44px;color:#e5eadf;text-decoration:underline;text-underline-offset:4px}
+.original a:focus-visible{outline:2px solid #eee5d2;outline-offset:3px}
+.details{display:grid;margin-top:clamp(34px,6vw,96px)}
+.detail{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,5vw,80px);align-items:center;border-top:1px solid var(--case-rule);padding-block:clamp(28px,5vw,72px)}
+.detail:nth-child(2){grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+.detail:nth-child(2) figure{grid-row:1;grid-column:1}
+.detail:nth-child(2) .detailText{grid-column:2}
+.detailText{display:grid;gap:14px;min-width:0}
+.detail h3{font-size:clamp(32px,4.1vw,64px);line-height:1.05;letter-spacing:-.045em}
+.detailText>p:not(:first-child){font-size:var(--case-body);line-height:1.6;color:var(--case-muted)}
+.detailText>p.fact{color:#c5d6bc;font-size:clamp(14px,1.1vw,18px)}
+.detail figure{margin:0;min-width:0}
+.detail .crop{border:1px solid #ffffff1f}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .heading h2{font-size:clamp(42px,11vw,82px)}
+ .wide{display:none}
+ .mobile{display:block;width:100%;max-width:460px}
+ .original figcaption{padding-top:0;border-bottom:1px solid var(--case-rule);padding-bottom:12px}
+ .details{margin-top:16px}
+ .detail,.detail:nth-child(2){grid-template-columns:minmax(0,1fr);gap:20px}
+ .detail:nth-child(2) figure,.detail:nth-child(2) .detailText{grid-row:auto;grid-column:auto}
+ .detail .crop{border:0}
+}
