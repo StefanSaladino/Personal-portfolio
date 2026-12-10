@@ -1,0 +1,57 @@
+/* R04.06 — authorization as a vertical architectural study, not a dashboard. */
+.chapter { background:#111214; color:var(--case-fg); border-bottom:1px solid var(--case-rule); }
+.heading { display:grid; gap:clamp(18px,3vw,34px); margin-bottom:clamp(30px,5vw,80px); }
+.heading h2 { font-size:clamp(42px,7.1vw,120px); line-height:.98; letter-spacing:-.06em; margin:0; }
+.lede { color:var(--case-muted); font-size:clamp(18px,1.65vw,27px); line-height:1.55; max-width:55ch; }
+.exhibit { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(24px,5vw,90px); align-items:center; border-block:1px solid var(--case-rule); padding-block:clamp(24px,4vw,52px); }
+.artwork { min-width:0; margin:0; background:radial-gradient(ellipse at 48% 56%,#25262a 0%,#16171a 38%,#111214 76%); }
+.artworkLabel { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; font:400 11px/1.5 var(--mono); text-transform:uppercase; letter-spacing:.07em; color:#bdb6ad; }
+.artworkLabel span:first-child { color:var(--case-accent); }
+.sculpture { display:block; width:100%; height:auto; max-height:620px; }
+.plateFace { stroke:#7e8187; stroke-width:1; transition:stroke .25s; }
+.plateEdge { stroke:#60636a; stroke-width:1; transition:stroke .25s; }
+.seam { stroke:#929399; stroke-width:1.1; }
+.highlight,.activeHalo { opacity:0; transition:opacity .3s; }
+.indicator { fill:#67696d; transition:fill .25s; }
+.level[data-active="true"] .plateFace { stroke:#c7a173; }
+.level[data-active="true"] .highlight,.level[data-active="true"] .activeHalo { opacity:1; }
+.level[data-active="true"] .indicator { fill:#ffd095; }
+.artwork figcaption { font-size:12px; line-height:1.6; color:#bcb8b1; max-width:65ch; }
+.inspector { min-width:0; }
+.controlLabel { font:400 12px/1.6 var(--mono); letter-spacing:.075em; text-transform:uppercase; color:var(--case-accent); margin-bottom:14px; }
+.roleList { border-top:1px solid var(--case-rule); }
+.roleButton { appearance:none; border:0; border-bottom:1px solid var(--case-rule); background:transparent; color:var(--case-fg); width:100%; text-align:left; display:grid; grid-template-columns:26px minmax(0,1fr) 12px; gap:clamp(12px,1.6vw,24px); align-items:center; padding:clamp(17px,2vw,25px) 8px; min-height:68px; cursor:pointer; transition:background .22s,color .22s; }
+.roleButton:hover { background:#ffffff08; }
+.roleButton[aria-pressed="true"] { background:#d4b18a0d; color:#f3d2ac; }
+.roleButton:focus-visible { outline:2px solid #d4b18a; outline-offset:3px; }
+.ordinal { color:#a7a29c; font:400 11px/1.5 var(--mono); }
+.roleText { display:grid; gap:6px; min-width:0; }
+.roleText strong { font-size:clamp(19px,2vw,31px); font-weight:500; letter-spacing:-.035em; line-height:1.15; }
+.roleText small { color:#c6c1ba; font-size:clamp(12px,1vw,15px); line-height:1.4; }
+.dot { width:8px; height:8px; border-radius:50%; border:1px solid #8c8b8e; justify-self:center; }
+.roleButton[aria-pressed="true"] .dot { background:#e4bc89; border-color:#e4bc89; }
+.detail { padding-top:clamp(24px,3vw,42px); min-height:210px; }
+.detail h3 { font-size:clamp(27px,3vw,46px); letter-spacing:-.045em; line-height:1.12; margin-bottom:14px; }
+.detail > p:last-child { color:var(--case-muted); font-size:var(--case-body); line-height:1.65; }
+.boundaries { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:16px clamp(28px,6vw,100px); margin-top:var(--case-space); }
+.boundaries > :first-child { grid-column:1/-1; }
+.boundaries h3 { font-size:clamp(30px,4vw,64px); line-height:1.08; letter-spacing:-.045em; }
+.boundaries > p:last-child { color:var(--case-muted); line-height:1.7; font-size:var(--case-body); max-width:60ch; }
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .sculpture { animation:authorityArrival linear both; animation-timeline:view(); animation-range:entry 0% entry 90%; }
+  }
+}
+@keyframes authorityArrival { from { opacity:.84; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+@media (max-width:760px), (max-aspect-ratio:4/5) {
+  .heading h2 { font-size:clamp(39px,10vw,78px); }
+  .exhibit,.boundaries { grid-template-columns:minmax(0,1fr); }
+  .sculpture { max-height:460px; }
+  .artworkLabel { font-size:10px; }
+  .roleButton { padding-block:16px; }
+  .detail { min-height:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sculpture { animation:none; opacity:1; transform:none; }
+  .chapter * { transition:none!important; }
+}

@@ -9,6 +9,7 @@ import "../case-navigation.css";
 import CrmHeroArtwork from "./CrmHeroArtwork";
 import CrmHeroSequence from "./CrmHeroSequence";
 import CrmTenancyChapter from "./CrmTenancyChapter";
+import CrmAuthorityChapter from "./CrmAuthorityChapter";
 
 type CaseStudyData = {
   index: string;
@@ -45,6 +46,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
     { id: "overview", label: "Overview" },
     ...(data.imageSrc ? [{ id: "interface", label: "Product" }] : []),
     { id: "architecture", label: "Architecture" },
+    ...(data.theme === "crm" ? [{ id: "authorization", label: "Authorization" }] : []),
     { id: "engineering", label: "Engineering" },
     { id: "project-notes", label: "Project notes" },
   ];
@@ -97,6 +99,8 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
         </ol>
       </CaseSection>
       )}
+
+      {data.theme === "crm" && <CrmAuthorityChapter />}
 
       <CaseSection id="engineering" className="case-story" labelledBy="engineering-heading">
         <ChapterHeading id="engineering-heading" label="Engineering narrative" title="Decisions behind the build." />
