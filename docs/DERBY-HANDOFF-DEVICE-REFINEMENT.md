@@ -1,0 +1,2 @@
+# Closing device correction
+Remove the rejected synthetic rear phone, camera lens and decorative S mark. Two front-facing devices use the original privacy-redacted shared-home screenshot and the existing homepage-inspired metal rail, display and glass treatment. Both show the same genuine capture (disclosed in caption), not different fabricated screens. Preserve independent arrival motion, stable near-front-facing rest, responsive and reduced-motion layouts. No homepage or other case-study changes. Browser review pending.
