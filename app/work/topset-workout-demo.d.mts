@@ -1,0 +1,10 @@
+export type Variant = "standard" | "drop" | "pyramid";
+export type Unit = "kg" | "lb";
+export type Stage = {kg:number;reps:number};
+export type DemoSet = {id:number;complete:boolean;stages:Stage[]};
+export type DemoState = {variant:Variant;sets:DemoSet[]};
+export type DemoAction = {type:"copy"} | {type:"toggle";id:number} | {type:"reps";id:number;stage:number;delta:number};
+export const EXAMPLES: Record<Variant,{label:string;stages:number[][];description:string;record:string}>;
+export function makeExample(variant:Variant):DemoState;
+export function setAction(state:DemoState,action:DemoAction):DemoState;
+export function displayWeight(kg:number,unit:Unit):number;
