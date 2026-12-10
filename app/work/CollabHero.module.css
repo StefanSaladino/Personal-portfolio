@@ -18,7 +18,7 @@
 .sceneCopy h2{font:400 clamp(36px,5vw,84px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.05em;color:#392732}
 .sceneCopy h2 em{font-weight:400;color:#85465e}
 .product{display:grid;gap:12px;min-width:0;margin:0;justify-items:center;align-self:center}
-.productStage{width:min(100%,620px,calc((100svh - 152px)/1.14));aspect-ratio:1/1.14;position:relative;min-width:0}
+.productStage{width:min(100%,620px,calc((100svh - 216px)/1.14));aspect-ratio:1/1.14;position:relative;min-width:0}
 .productStage .deviceSpace{position:absolute;inset:0;--collab-left-x:0%;--collab-right-x:0%;--collab-left-yaw:0deg;--collab-right-yaw:0deg;--collab-left-light:1;--collab-right-light:1}
 .deviceSpace .devicePosition{width:41%;filter:none;perspective:none;transform-style:flat}
 .deviceSpace .devicePosition[data-device="warm"]{left:27%;top:50%;--tilt:-3deg}
