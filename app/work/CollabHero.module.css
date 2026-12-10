@@ -20,13 +20,6 @@
 .endnote{border-bottom:0;padding-bottom:0;text-transform:none;letter-spacing:.025em}
 .endnote a{display:inline-flex;align-items:center;min-height:44px;color:#763b54;text-decoration:underline;text-underline-offset:5px}
 .endnote a:focus-visible{outline:2px solid #763b54;outline-offset:4px}
-/* Brief independent arrival, no autoplay media and no continuous animation. */
-@media(prefers-reduced-motion:no-preference){
- .deviceSpace .devicePosition[data-device="warm"]{animation:arriveWarm .9s cubic-bezier(.22,.61,.36,1) both}
- .deviceSpace .devicePosition[data-device="cool"]{animation:arriveCool 1.04s cubic-bezier(.22,.61,.36,1) both}
-}
-@keyframes arriveWarm{from{transform:translate(-50%,-50%) translate(-16px,22px);opacity:.65}to{transform:translate(-50%,-50%);opacity:1}}
-@keyframes arriveCool{from{transform:translate(-50%,-50%) translate(16px,28px);opacity:.65}to{transform:translate(-50%,-50%);opacity:1}}
 @media(max-width:1000px) and (min-width:761px) and (min-aspect-ratio:4/5){.layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
 @media(max-width:760px),(max-aspect-ratio:4/5){
  .composition{padding:20px var(--edge) 22px;gap:18px}
@@ -46,3 +39,32 @@
  .endnote{font-size:10px}
 }
 @media(max-height:550px) and (min-width:761px){.productStage{width:min(100%,400px)}}
+
+/* R04.18 — a single reversible scroll scene. Static content is the default. */
+.track{position:relative;background:#efe5dc}
+.productStage .deviceSpace{--collab-left-yaw:0deg;--collab-right-yaw:0deg}
+.deviceSpace .devicePosition{perspective:none;transform-style:flat}
+.deviceSpace .deviceBody{transform:rotate(var(--tilt));transform-style:flat}
+.deviceSpace .deviceFace{transform:none;backface-visibility:visible}
+.deviceSpace .deviceBack{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .track[data-collab-motion="pinned"]::after{content:"";display:block;height:clamp(280px,65svh,620px);pointer-events:none}
+ :global(.case-study) .track[data-collab-motion="pinned"] .hero:global(.case-hero){position:sticky;top:72px}
+ .track[data-collab-motion] .productStage .deviceSpace{--collab-left-x:var(--case-warm-x,0px);--collab-right-x:var(--case-cool-x,0px);--collab-left-yaw:var(--case-warm-yaw,0deg);--collab-right-yaw:var(--case-cool-yaw,0deg);--collab-left-light:var(--case-shared-light,1);--collab-right-light:var(--case-shared-light,1)}
+ .track[data-collab-motion] .devicePosition[data-device="warm"]{transform:translate(-50%,-50%) translate(var(--device-x),var(--case-warm-y,0px));opacity:var(--case-warm-opacity,1)}
+ .track[data-collab-motion] .devicePosition[data-device="cool"]{transform:translate(-50%,-50%) translate(var(--device-x),var(--case-cool-y,0px));opacity:var(--case-cool-opacity,1)}
+ .track[data-collab-motion] .composition[data-collab-settled="false"] .devicePosition{perspective:1000px;transform-style:preserve-3d}
+ .track[data-collab-motion] .composition[data-collab-settled="false"] .deviceBody{transform:rotateZ(var(--tilt)) rotateY(var(--yaw));transform-style:preserve-3d}
+ .track[data-collab-motion] .composition[data-collab-settled="false"] .deviceBack{display:block}
+ .track[data-collab-motion] .composition[data-collab-settled="false"] .deviceFace{transform:revert-layer}
+ /* Retain the actual shared frame depths when rotating, then use flat layout at rest. */
+ .track[data-collab-motion] .composition[data-collab-settled="false"] .deviceFace:nth-child(2){transform:translateZ(0)}
+ .track[data-collab-motion] .composition[data-collab-settled="false"] .deviceFace:nth-child(3){transform:translateZ(2px)}
+ .track[data-collab-motion] .composition[data-collab-settled="false"] .deviceFace:nth-child(4){transform:translateZ(3px)}
+ .track[data-collab-motion] .composition[data-collab-settled="false"] .deviceFace:nth-child(5){transform:translateZ(-1px)}
+}
+@media(min-width:761px) and (min-aspect-ratio:4/5) and (min-height:551px){
+ .productStage{width:min(100%,730px,max(310px,calc((100svh - 265px)*1.04)))}
+ .composition{padding-block:clamp(20px,3svh,42px);gap:clamp(15px,2svh,30px)}
+}
+@media(prefers-reduced-motion:reduce){.devicePosition{opacity:1!important}.deviceBody{transform:rotate(var(--tilt))!important}}
