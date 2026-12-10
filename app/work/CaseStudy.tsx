@@ -101,7 +101,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
 
       {data.imageSrc && (data.theme === "collab" ? <CollabProductChapter src={data.imageSrc} /> : <CaseMedia src={data.imageSrc} alt={data.imageAlt ?? "Project interface"} caption={data.imageCaption} orientation={data.imageOrientation ?? "landscape"} />)}
 
-      {data.theme === "collab" && <CollabSyncChapter />}
+      {data.theme === "collab" && <CollabSyncChapter src={data.imageSrc} />}
 
       {data.theme === "crm" ? <CrmTenancyChapter /> : (
       <CaseSection id="architecture" className="case-system" labelledBy="architecture-heading">
