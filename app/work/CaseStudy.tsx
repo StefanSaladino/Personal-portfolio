@@ -7,6 +7,7 @@ import { CaseSection, ChapterHeading, CaseMedia, CaseNarrative } from "./CaseStu
 import styles from "./CaseStudy.module.css";
 import "../case-navigation.css";
 import CrmHeroArtwork from "./CrmHeroArtwork";
+import CrmHeroSequence from "./CrmHeroSequence";
 
 type CaseStudyData = {
   index: string;
@@ -46,15 +47,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
     { id: "engineering", label: "Engineering" },
     { id: "project-notes", label: "Project notes" },
   ];
-  return (
-    <main id="case-content" className={`case-study case-${data.theme} ${styles.foundation}`} data-case-foundation="r04-01" data-case-theme={data.theme}>
-      <SiteHeader />
-      <a className="skip-link" href="#overview">Skip to case study</a>
-      <div className="case-masthead">
-        <a className="case-back" href="/#software">All software projects</a>
-        <span className="case-edition">Software / {data.index}</span>
-      </div>
-
+  const hero = (
       <CaseSection className={data.theme === "crm" ? `case-hero ${styles.crmHero}` : "case-hero"} labelledBy="case-title">
         <p className="section-index">Case study / {data.index}</p>
         <div className="case-title">
@@ -67,6 +60,17 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
         <p className="case-thesis">{data.thesis}</p>
         {data.theme === "crm" && <CrmHeroArtwork />}
       </CaseSection>
+  );
+  return (
+    <main id="case-content" className={`case-study case-${data.theme} ${styles.foundation}`} data-case-foundation="r04-01" data-case-theme={data.theme}>
+      <SiteHeader />
+      <a className="skip-link" href="#overview">Skip to case study</a>
+      <div className="case-masthead">
+        <a className="case-back" href="/#software">All software projects</a>
+        <span className="case-edition">Software / {data.index}</span>
+      </div>
+
+      {data.theme === "crm" ? <CrmHeroSequence>{hero}</CrmHeroSequence> : hero}
 
       <nav className="case-chapters" aria-label="Case study chapters">
         <ol>{chapters.map(chapter => <li key={chapter.id}><a href={`#${chapter.id}`}>{chapter.label}</a></li>)}</ol>
