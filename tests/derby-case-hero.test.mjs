@@ -18,7 +18,7 @@ test("bespoke daylight scorebook uses real imagery and native base navigation",a
  const [s,c,css]=await Promise.all(["app/work/CaseStudy.tsx","app/work/DerbyExperience.tsx","app/work/DerbyExperience.module.css"].map(read));
  assert.match(s,/data\.theme === "hrd" \? <DerbyExperience data=\{data\} nextHref=\{nextHref\} \/>/);
  assert.doesNotMatch(s,/data\.theme !== "hrd"/);
- assert.match(c,/data-derby-redesign="between-the-lines"/);assert.match(c,/Target_Field_Aerial\.jpg/);assert.match(c,/Dodger_Stadium_field_from_upper_deck_2015-10-04\.jpg/);
+ assert.match(c,/data-derby-redesign="between-the-lines"/);assert.match(c,/Rogers_Centre.*Toronto_Blue_Jays_stadium\.jpg/);assert.match(c,/Interior_of_Rogers_Centre_.*Roof_Open.*2024\.jpg/);assert.doesNotMatch(c,/Dodger_Stadium|Target_Field_Aerial|Dodger Stadium|Target Field/);assert.match(c,/Tim Gouw, CC0/);assert.match(c,/JFVoll/);
  assert.match(c,/mountCinema/);assert.match(c,/aria-current=\{active===i\?"location":undefined\}/);
  assert.match(c,/aria-pressed=\{view===i\}/);assert.match(c,/aria-pressed=\{layer===i\}/);
  assert.match(css,/position:sticky;top:72px/);assert.match(css,/prefers-reduced-motion:reduce/);

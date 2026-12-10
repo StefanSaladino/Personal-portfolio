@@ -1,11 +1,11 @@
 // Between the lines: photographic camera targets, not a 3D reconstruction.
-// Coordinates are normalized framing targets in the real upper-deck photo.
+// Coordinates are normalized framing targets in the Rogers Centre roof-open interior photograph.
 const stops=[
- {x:.48,y:.63,z:1.05,screen:.50,aerial:1},
- {x:.69,y:.55,z:1.65,screen:.27,aerial:0},
- {x:.54,y:.47,z:1.48,screen:.73,aerial:0},
- {x:.33,y:.50,z:1.62,screen:.27,aerial:0},
- {x:.47,y:.63,z:1.24,screen:.72,aerial:0}
+ {x:.53,y:.86,z:1.05,screen:.50,aerial:1},
+ {x:.75,y:.83,z:1.65,screen:.27,aerial:0},
+ {x:.53,y:.77,z:1.48,screen:.73,aerial:0},
+ {x:.29,y:.82,z:1.62,screen:.27,aerial:0},
+ {x:.53,y:.91,z:1.24,screen:.72,aerial:0}
 ];
 const clamp=(n,min=0,max=1)=>Number.isFinite(n)?Math.max(min,Math.min(max,n)):min;
 export function diamondPose(position,compact=false){
@@ -15,7 +15,7 @@ export function diamondPose(position,compact=false){
 }
 export function coverFrame(width,height,pose){
  const w=Math.max(1,width),h=Math.max(1,height);
- const ratio=Math.max(w/2048,h/1536)*pose.zoom,iw=2048*ratio,ih=1536*ratio;
+ const ratio=Math.max(w/3840,h/2161)*pose.zoom,iw=3840*ratio,ih=2161*ratio;
  return {width:iw,height:ih,left:clamp(w*pose.screenX-iw*pose.x,w-iw,0),top:clamp(h*pose.screenY-ih*pose.y,h-ih,0)};
 }
 export function diamondProgress(tops,inset=72){

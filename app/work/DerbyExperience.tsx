@@ -6,9 +6,9 @@ import {mountCinema} from "../cinema/lifecycle.mjs";
 import {diamondPose,coverFrame,diamondProgress} from "./derby-experience-motion.mjs";
 import styles from "./DerbyExperience.module.css";
 
-const AERIAL="https://upload.wikimedia.org/wikipedia/commons/1/13/Target_Field_Aerial.jpg";
-const AERIAL_SMALL="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Target_Field_Aerial.jpg/1280px-Target_Field_Aerial.jpg";
-const FIELD="https://upload.wikimedia.org/wikipedia/commons/d/d2/Dodger_Stadium_field_from_upper_deck_2015-10-04.jpg";
+const AERIAL="https://upload.wikimedia.org/wikipedia/commons/6/66/Rogers_Centre%2C_Toronto%2C_Canada_-_Toronto_Blue_Jays_stadium.jpg";
+const AERIAL_SMALL="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Rogers_Centre%2C_Toronto%2C_Canada_-_Toronto_Blue_Jays_stadium.jpg/1280px-Rogers_Centre%2C_Toronto%2C_Canada_-_Toronto_Blue_Jays_stadium.jpg";
+const FIELD="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Interior_of_Rogers_Centre_%28Roof_Open%29_2024.jpg/3840px-Interior_of_Rogers_Centre_%28Roof_Open%29_2024.jpg";
 const CAPTURE="/projects/home-run-derby-dashboard.png";
 const bases=[
  {id:"opening-pitch",name:"Home",detail:"The arrival"},
@@ -72,8 +72,8 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
   <div className={styles.mast}><a href="/#software">All software projects</a><span>02 / Portfolio / Creative engineering</span></div>
   <div ref={course} className={styles.course}>
    <div ref={stage} className={styles.stage} aria-hidden="true">
-    <img className={styles.fieldPhoto} src={FIELD} width={2048} height={1536} alt="" decoding="async" loading="eager" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.hidden=true;}}/>
-    <img className={styles.aerialPhoto} src={AERIAL_SMALL} srcSet={AERIAL_SMALL+" 1280w, "+AERIAL+" 4000w"} sizes="100vw" width={4000} height={2250} alt="" fetchPriority="high" decoding="async" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.hidden=true;}}/>
+    <img className={styles.fieldPhoto} src={FIELD} width={3840} height={2161} alt="" decoding="async" loading="eager" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.hidden=true;}}/>
+    <img className={styles.aerialPhoto} src={AERIAL_SMALL} srcSet={AERIAL_SMALL+" 1280w, "+AERIAL+" 2992w"} sizes="100vw" width={2992} height={2000} alt="" fetchPriority="high" decoding="async" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.hidden=true;}}/>
     <div className={styles.photoShade}/>
    </div>
    <div ref={route} className={styles.route}>
@@ -88,7 +88,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
       <div className={styles.heroFooter}><span>Between the lines</span><p>A case study in the design and engineering of a browser baseball game.</p></div>
       <a className={styles.begin} href="#interface">Take the field</a>
      </div>
-     <div className={styles.photoCaption}>Aerial reference / Target Field, Minneapolis</div>
+     <div className={styles.photoCaption}>Rogers Centre / Toronto, Ontario</div>
     </section>
     <section id="interface" className={`${styles.leg} ${styles.first}`} aria-labelledby="interface-heading">
      <div className={styles.location}><Stamp>1B</Stamp><span>First base / The experience</span></div>
@@ -148,7 +148,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
     </section>
    </div>
   </div>
-  <div className={styles.credits}><span>Photographic references: two distinct ballparks, not a reconstruction of the game’s stadium.</span><span><a href="https://commons.wikimedia.org/wiki/File:Target_Field_Aerial.jpg" target="_blank" rel="noreferrer">Target Field / Lectrician2</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Dodger_Stadium_field_from_upper_deck_2015-10-04.jpg" target="_blank" rel="noreferrer">Dodger Stadium / Junkyardsparkle, CC0</a>. Cropped and scaled in the browser.</span></div>
+  <div className={styles.credits}><span>Photographic references: Rogers Centre, Toronto. Images illustrate the ballpark atmosphere, not the game’s exact stadium geometry.</span><span><a href="https://commons.wikimedia.org/wiki/File:Rogers_Centre,_Toronto,_Canada_-_Toronto_Blue_Jays_stadium.jpg" target="_blank" rel="noreferrer">Rogers Centre aerial / Tim Gouw, CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Interior_of_Rogers_Centre_(Roof_Open)_2024.jpg" target="_blank" rel="noreferrer">Rogers Centre interior / JFVoll</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>. Cropped and scaled in the browser.</span></div>
   <section className={styles.closing} aria-labelledby="next-heading"><div><p className={styles.kicker}>Next case study / 03</p><h2 id="next-heading">From competition<br/>to connection.</h2><a href={nextHref} data-analytics-event="case_study_open" data-analytics-label={data.nextLabel}>{data.nextLabel}</a></div><div className={styles.phone} aria-hidden="true"><img src="/projects/collaborative-pwa-private-blurred.png" width={1013} height={2048} alt="" loading="lazy" decoding="async"/></div></section>
  </div>;
 }

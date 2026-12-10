@@ -1,0 +1,2 @@
+# Toronto ballpark refinement
+Replace both previous ballpark photos with real Rogers Centre imagery. Aerial: Tim Gouw, CC0, 2992 × 2000 original. Interior: JFVoll, roof open, September 11 2024, CC BY-SA 4.0, 3840 × 2161 rendition of 6000 × 3376 original. Both photos inspected before implementation. Updated photographic camera framing to the actual lower-field coordinates and native aspect ratio. No structural changes to the scorebook design or other routes. Browser cropping and playback verification pending. Sources and license links are in the case study.
