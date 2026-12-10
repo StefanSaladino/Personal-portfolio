@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {diamondPose,coverFrame,diamondProgress,diamondChapter} from "../app/work/derby-experience-motion.mjs";
+import {diamondPose,coverFrame,diamondProgress,diamondChapter,diamondTravel,diamondHandoff} from "../app/work/derby-experience-motion.mjs";
 const read=p=>readFile(new URL("../"+p,import.meta.url),"utf8");
 test("diamond camera is reversible and never exposes empty photo edges",()=>{
  for(const [w,h] of [[390,740],[768,950],[1440,810],[1920,900]])for(let i=0;i<=1000;i++){
@@ -18,12 +18,26 @@ test("diamond camera is reversible and never exposes empty photo edges",()=>{
  assert.equal(diamondProgress([72,172,272,372,472]),0);
  assert.equal(diamondProgress([-328,-228,-128,-28,72]),4);
 });
+test("travel holds during reading and reaches each base without discontinuities",()=>{
+ const tops=[0,1200,2400,3600,4800];
+ let previous=0;
+ for(let scroll=0;scroll<=5000;scroll++){
+  const p=diamondTravel(tops.map(v=>v-scroll),126,700);
+  assert.ok(p>=previous-1e-9&&p>=0&&p<=4);
+  previous=p;
+ }
+ assert.equal(diamondTravel([0,1200,2400,3600,4800],126,700),0);
+ assert.equal(diamondTravel([-1074,126,1326,2526,3726],126,700),1);
+ assert.deepEqual(diamondHandoff(0),{field:1,paper:0,left:0,right:0,copy:0});
+ assert.deepEqual(diamondHandoff(1),{field:0,paper:1,left:1,right:1,copy:1});
+ for(let i=0;i<=1000;i++)assert.ok(Object.values(diamondHandoff(i/1000)).every(v=>Number.isFinite(v)&&v>=0&&v<=1));
+});
 test("bespoke daylight scorebook uses real imagery and native base navigation",async()=>{
  const [s,c,css]=await Promise.all(["app/work/CaseStudy.tsx","app/work/DerbyExperience.tsx","app/work/DerbyExperience.module.css"].map(read));
  assert.match(s,/data\.theme === "hrd" \? <DerbyExperience data=\{data\} nextHref=\{nextHref\} \/>/);
  assert.doesNotMatch(s,/data\.theme !== "hrd"/);
  assert.match(c,/data-derby-redesign="between-the-lines"/);assert.match(c,/Rogers_Centre.*Toronto_Blue_Jays_stadium\.jpg/);assert.match(c,/Interior_of_Rogers_Centre_.*Roof_Open.*2024\.jpg/);assert.doesNotMatch(c,/Dodger_Stadium|Target_Field_Aerial|Dodger Stadium|Target Field/);assert.match(c,/Tim Gouw, CC0/);assert.match(c,/JFVoll/);
- assert.match(c,/mountCinema/);assert.match(c,/diamondChapter\(anchors\.map/);assert.match(c,/keys\.slice\(2\)/);assert.match(c,/setFieldFailed\(true\)/);assert.match(c,/setAerialFailed\(true\)/);assert.ok(c.indexOf("Inspect original interface details")<c.indexOf("<figure className={styles.capture}>"));assert.doesNotMatch(c,/<\/?footer\b/);assert.equal((c.match(/<div className=\{styles\.leafFoot\}>[^\n]*<\/div>/g)||[]).length,4);assert.match(c,/aria-current=\{active===i\?"location":undefined\}/);
+ assert.match(c,/mountCinema/);assert.match(c,/diamondTravel\(anchors\.map/);assert.match(c,/data-derby-handoff="field-to-shared"/);assert.match(c,/collaborative-pwa-private-blurred\.png/);assert.match(c,/diamondChapter\(anchors\.map/);assert.match(c,/keys\.slice\(2\)/);assert.match(c,/setFieldFailed\(true\)/);assert.match(c,/setAerialFailed\(true\)/);assert.ok(c.indexOf("Inspect original interface details")<c.indexOf("<figure className={styles.capture}>"));assert.doesNotMatch(c,/<\/?footer\b/);assert.equal((c.match(/<div className=\{styles\.leafFoot\}>[^\n]*<\/div>/g)||[]).length,4);assert.match(c,/aria-current=\{active===i\?"location":undefined\}/);
  assert.match(c,/aria-pressed=\{view===i\}/);assert.match(c,/aria-pressed=\{layer===i\}/);
  assert.match(css,/position:sticky;top:72px/);assert.match(css,/prefers-reduced-motion:reduce/);
  for(const id of ["opening-pitch","interface","architecture","overview","engineering","project-notes"])assert.ok(c.includes('id="'+id+'"'));

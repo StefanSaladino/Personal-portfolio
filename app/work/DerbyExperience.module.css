@@ -187,3 +187,52 @@
 }
 @media(max-height:559px){.scoreNav a{min-height:48px}.scoreNav{height:auto;min-height:var(--nav-h)}.title h1{font-size:clamp(44px,10vw,98px)!important}}
 @media(prefers-reduced-motion:reduce){.scoreNav a,.sheet,.capture .crop{transition:none;animation:none}}
+
+/* R04.16 — travel, paper depth, and the transition to a shared experience. */
+.scoreNav a[data-visited="true"] i{background:var(--clay);opacity:.55}
+.scoreNav a[data-visited="true"]{color:#615e50}
+.scoreNav a[aria-current="location"] i{opacity:1;box-shadow:0 0 0 3px #a23b2915}
+.pageStack{gap:12px;padding:12px 12% 24px 0;perspective:1100px;isolation:isolate}
+.sheet{min-height:88px;padding:15px 34px 15px 20px;transform:translateX(calc(var(--order)*5%)) translateY(calc(var(--relative)*3px)) rotateY(-18deg) rotateX(8deg) rotateZ(-2deg);box-shadow:0 4px 0 -1px #b8ac92,0 8px 0 -2px #d1c5a9,0 14px 18px #17233124;background:linear-gradient(115deg,#f5f0e2,#e7dfca 75%,#d6c9ae);transform-origin:18% 50%;}
+.sheetIndex{position:absolute;right:13px;top:13px;color:#85765d!important;font-variant-numeric:tabular-nums}
+.sheet[aria-pressed="true"]{transform:translateX(calc(var(--order)*5% + 9px)) translateZ(42px) rotateY(-3deg) rotateX(0) rotateZ(0);box-shadow:0 4px 0 -1px #c4b18e,0 9px 0 -2px #d0bd98,0 20px 26px #17233132,inset 3px 0 var(--clay)}
+.annotation{position:relative;border-left:0;padding-left:20px}
+.annotationRule{position:absolute;left:0;top:10%;bottom:10%;width:1px;background:#a23b2966}
+.annotationRule::before{content:"";position:absolute;left:-3px;top:0;width:7px;height:7px;background:var(--clay);transform:rotate(45deg)}
+:global(.case-study) .closing{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(480px,83svh,790px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;background:#f1e6df}
+.handoffField,.handoffPaper{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.handoffField{background-position:50% 86%;background-size:cover;opacity:0}
+.handoffPaper{background:radial-gradient(ellipse at 72% 40%,#f9eee2 0,#eee1d8 55%,#d8bbb6 100%);opacity:1}
+.handoffCopy{position:relative;z-index:1}
+.handoffCopy>p:not(.kicker){font-size:clamp(16px,1.5vw,22px);line-height:1.5;color:#714b51}
+.handoffDevices{position:relative;margin:0;min-width:0;display:grid;gap:20px;justify-items:center;align-items:center}
+.devicePair{position:relative;width:min(100%,480px);aspect-ratio:1.1;perspective:1250px;display:grid;place-items:center}
+.deviceFront,.deviceRear{position:absolute;width:45%;aspect-ratio:1013/2048;border-radius:clamp(15px,2vw,27px);border:6px solid #30262a;overflow:hidden;box-shadow:14px 24px 40px #49293646;transform-origin:50% 75%}
+.deviceFront{z-index:2;right:16%;background:#292428;transform:translateX(0) rotateY(-7deg) rotateZ(6deg)}
+.deviceFront img{display:block;width:100%;height:100%;object-fit:cover}
+.deviceRear{left:9%;background:linear-gradient(135deg,#ead6c7,#c2a3a5 66%,#8a686f);transform:translateX(0) rotateY(12deg) rotateZ(-13deg)}
+.deviceLens{position:absolute;top:12px;left:12px;width:30px;height:30px;background:#524047;border:4px solid #a48a86;border-radius:50%;box-shadow:inset 0 0 0 4px #2d282e}
+.deviceMark{position:absolute;inset:0;display:grid;place-items:center;font:italic 32px Georgia,serif;color:#72535b;opacity:.65}
+.handoffDevices figcaption{max-width:40ch;text-align:center;font:400 10px/1.6 var(--mono);color:#714b51}
+.closing[data-handoff-motion="true"] .handoffField{opacity:var(--handoff-field,0)}
+.closing[data-handoff-motion="true"] .handoffPaper{opacity:var(--handoff-paper,1)}
+.closing[data-handoff-motion="true"] .handoffCopy{transform:translateY(calc((1 - var(--handoff-copy,1))*24px));opacity:calc(.65 + var(--handoff-copy,1)*.35)}
+.closing[data-handoff-motion="true"] .deviceRear{transform:translateX(calc((1 - var(--handoff-left,1))*-34px)) translateY(calc((1 - var(--handoff-left,1))*60px)) rotateY(calc(12deg + (1 - var(--handoff-left,1))*36deg)) rotateZ(-13deg);opacity:calc(.35 + var(--handoff-left,1)*.65)}
+.closing[data-handoff-motion="true"] .deviceFront{transform:translateX(calc((1 - var(--handoff-right,1))*34px)) translateY(calc((1 - var(--handoff-right,1))*48px)) rotateY(calc(-7deg - (1 - var(--handoff-right,1))*38deg)) rotateZ(6deg);opacity:calc(.35 + var(--handoff-right,1)*.65)}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .pageStack{padding:8px 10% 16px 0;gap:9px}
+ .sheet{min-height:72px;padding:10px 32px 10px 14px;transform:translateX(calc(var(--order)*3%)) rotateY(-9deg) rotateZ(-1deg)}
+ .sheet[aria-pressed="true"]{transform:translateX(calc(var(--order)*3% + 6px)) translateZ(16px)}
+ .annotation{padding-left:14px}
+ :global(.case-study) .closing{grid-template-columns:minmax(0,1fr);gap:30px;min-height:0}
+ .handoffDevices{gap:10px}
+ .devicePair{width:min(100%,340px)}
+ .deviceFront,.deviceRear{width:42%}
+ .deviceFront{right:18%}.deviceRear{left:14%}
+}
+@media(prefers-reduced-motion:reduce){
+ .sheet{transform:none}.sheet[aria-pressed="true"]{transform:none}
+ .closing .handoffField{opacity:0!important}.closing .handoffPaper{opacity:1!important}
+ .closing .handoffCopy{transform:none!important;opacity:1!important}
+ .closing .deviceRear,.closing .deviceFront{opacity:1!important}
+}

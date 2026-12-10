@@ -31,3 +31,17 @@ export function diamondChapter(tops,inset=72){
  let index=0;for(let i=1;i<tops.length;i++)if(tops[i]<=inset)index=i;
  return index;
 }
+
+// Hold the current photograph during reading; travel only as the next base approaches.
+export function diamondTravel(tops,inset=72,viewport=720){
+ if(tops.length!==5||tops.some(t=>!Number.isFinite(t)))return 0;
+ const i=diamondChapter(tops,inset);
+ if(i>=4)return 4;
+ const span=Math.max(1,tops[i+1]-tops[i]);
+ const window=Math.min(span,Math.max(140,(Number.isFinite(viewport)?viewport:720)*.82));
+ return i+clamp(1-(tops[i+1]-inset)/window);
+}
+export function diamondHandoff(progress){
+ const p=clamp(progress),r=(a,b)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t);};
+ return {field:1-r(0,.64),paper:r(.08,.68),left:r(.16,.86),right:r(.29,.96),copy:r(.28,.9)};
+}

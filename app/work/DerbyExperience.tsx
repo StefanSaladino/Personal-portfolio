@@ -3,7 +3,7 @@
 import {useEffect,useRef,useState,type CSSProperties} from "react";
 import type {CaseStudyData} from "./CaseStudy";
 import {mountCinema} from "../cinema/lifecycle.mjs";
-import {diamondPose,coverFrame,diamondProgress,diamondChapter} from "./derby-experience-motion.mjs";
+import {diamondPose,coverFrame,diamondTravel,diamondChapter,diamondHandoff} from "./derby-experience-motion.mjs";
 import styles from "./DerbyExperience.module.css";
 
 const AERIAL="https://upload.wikimedia.org/wikipedia/commons/6/66/Rogers_Centre%2C_Toronto%2C_Canada_-_Toronto_Blue_Jays_stadium.jpg";
@@ -36,13 +36,13 @@ function Crop({src,box,alt}:{src:string;box:readonly number[];alt:string}){
 function Stamp({children}:{children:string}){return <span className={styles.stamp}>{children}</span>;}
 
 export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;nextHref:string}){
- const course=useRef<HTMLDivElement>(null),stage=useRef<HTMLDivElement>(null),route=useRef<HTMLDivElement>(null);
+ const course=useRef<HTMLDivElement>(null),stage=useRef<HTMLDivElement>(null),route=useRef<HTMLDivElement>(null),closing=useRef<HTMLElement>(null);
  const [active,setActive]=useState(0),[view,setView]=useState(0),[layer,setLayer]=useState(1);
  const [aerialFailed,setAerialFailed]=useState(false),[fieldFailed,setFieldFailed]=useState(false);
  const src=data.imageSrc||CAPTURE;
  const current=views[view],selected=layers[layer];
  useEffect(()=>{
-  const t=course.current,s=stage.current,r=route.current;if(!t||!s||!r)return;
+  const t=course.current,s=stage.current,r=route.current,end=closing.current;if(!t||!s||!r||!end)return;
   const anchors=bases.map(b=>r.querySelector<HTMLElement>("#"+b.id));
   if(anchors.some(a=>!a))return;
   const policy=window.matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 560px)");
@@ -59,7 +59,9 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
   routeObserver?.observe(r);updateChapter();
   const keys=["--photo-width","--photo-height","--photo-left","--photo-top","--photo-scale","--aerial","--arrival-scale"];
   const clear=()=>keys.forEach(key=>s.style.removeProperty(key));
-  const disable=()=>{stop?.();stop=undefined;t.removeAttribute("data-motion");clear();};
+  const handoffKeys=["--handoff-field","--handoff-paper","--handoff-left","--handoff-right","--handoff-copy"];
+  const clearHandoff=()=>{handoffKeys.forEach(key=>end.style.removeProperty(key));end.removeAttribute("data-handoff-motion");};
+  const disable=()=>{stop?.();stop=undefined;t.removeAttribute("data-motion");clear();clearHandoff();};
   const sync=()=>{
    if(failed||!policy.matches){disable();return;}
    if(stop)return;
@@ -67,7 +69,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
    stop=mountCinema([{track:t,stage:s,inset:()=>72,create(){
     let prior="",dimensions="";
     return {render({size,layout}){
-     const p=diamondProgress(anchors.map(a=>a!.getBoundingClientRect().top),focusLine());
+     const p=diamondTravel(anchors.map(a=>a!.getBoundingClientRect().top),focusLine(),size.cssHeight);
      const pose=diamondPose(p,layout==="compact"),f=coverFrame(size.cssWidth,size.cssHeight,pose);
      // Keep image layout dimensions stable throughout scrolling. Only transforms/opacity change.
      const baseWidth=(f.width/pose.zoom).toFixed(3)+"px",baseHeight=(f.height/pose.zoom).toFixed(3)+"px";
@@ -75,7 +77,18 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
      const values=[f.left.toFixed(2)+"px",f.top.toFixed(2)+"px",pose.zoom.toFixed(4),pose.aerial.toFixed(4),(1+.12*Math.min(p,1)).toFixed(4)];
      const key=values.join("|");if(key!==prior){prior=key;keys.slice(2).forEach((name,i)=>s.style.setProperty(name,values[i]));}
     },dispose:clear};
-   },onError(){failed=true;t.removeAttribute("data-motion");clear();}}]);
+   },onError(){failed=true;t.removeAttribute("data-motion");clear();}},{
+    track:end,stage:end,inset:()=>72,create(){
+     let prior="";
+     return {render({size}){
+      const rect=end.getBoundingClientRect();
+      const p=(window.innerHeight-rect.top)/Math.max(1,Math.min(window.innerHeight-72,size.cssHeight));
+      const frame=diamondHandoff(p),values=[frame.field,frame.paper,frame.left,frame.right,frame.copy].map(v=>v.toFixed(4));
+      const key=values.join("|");if(key!==prior){prior=key;handoffKeys.forEach((name,i)=>end.style.setProperty(name,values[i]));}
+      end.setAttribute("data-handoff-motion","true");
+     },dispose:clearHandoff};
+    },onError:clearHandoff
+   }]);
   };
   policy.addEventListener("change",sync);sync();
   return()=>{policy.removeEventListener("change",sync);window.removeEventListener("scroll",scheduleChapter);window.removeEventListener("resize",scheduleChapter);if(navFrame!==null)window.cancelAnimationFrame(navFrame);routeObserver?.disconnect();disable();};
@@ -92,7 +105,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
    <div ref={route} className={styles.route}>
     <nav className={styles.scoreNav} aria-label="Case study chapters">
      <span className={styles.navTitle}>THE SCOREBOOK</span>
-     {bases.map((b,i)=><a key={b.id} href={"#"+b.id} aria-current={active===i?"location":undefined} onClick={()=>setActive(i)}><i aria-hidden="true"/><span>{b.name}</span><small>{b.detail}</small></a>)}
+     {bases.map((b,i)=><a key={b.id} href={"#"+b.id} aria-current={active===i?"location":undefined} data-visited={i<active} onClick={()=>setActive(i)}><i aria-hidden="true"/><span>{b.name}</span><small>{b.detail}</small></a>)}
     </nav>
     <section id="opening-pitch" className={`${styles.leg} ${styles.arrival}`} aria-labelledby="case-title">
      <div className={styles.arrivalInner}>
@@ -126,9 +139,9 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
       <p className={styles.lead}>A conventional web application and a real-time game must behave like one product.</p>
       <div className={styles.book}>
        <div className={styles.pageStack} role="group" aria-label="Inspect software responsibilities">
-        {layers.map((l,i)=><button key={l.name} type="button" className={styles.sheet} aria-pressed={layer===i} style={{"--order":i,"--relative":i-layer} as CSSProperties} onClick={()=>setLayer(i)}><span>{l.tag}</span><strong>{l.name}</strong></button>)}
+        {layers.map((l,i)=><button key={l.name} type="button" className={styles.sheet} aria-pressed={layer===i} style={{"--order":i,"--relative":i-layer} as CSSProperties} onClick={()=>setLayer(i)}><span>{l.tag}</span><strong>{l.name}</strong><span className={styles.sheetIndex} aria-hidden="true">{String(i+1).padStart(2,"0")}</span></button>)}
        </div>
-       <div className={styles.annotation} aria-live="polite"><p className={styles.kicker}>{selected.tag}</p><h3>{selected.title}</h3><p>{selected.detail}</p></div>
+       <div className={styles.annotation} aria-live="polite"><div className={styles.annotationRule} aria-hidden="true"/><p className={styles.kicker}>{selected.tag}</p><h3>{selected.title}</h3><p>{selected.detail}</p></div>
       </div>
       <p className={styles.disclaimer}>Conceptual responsibilities based on the documented project architecture; not a runtime trace.</p>
       <div className={styles.leafFoot}><span>Web / API / Shared / Game core</span><span>Field notes 02</span></div>
@@ -161,7 +174,15 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
     </section>
    </div>
   </div>
+  <section ref={closing} className={styles.closing} aria-labelledby="next-heading" data-derby-handoff="field-to-shared">
+   <div className={styles.handoffField} aria-hidden="true" style={{backgroundImage:`url("${FIELD}")`}}/>
+   <div className={styles.handoffPaper} aria-hidden="true"/>
+   <div className={styles.handoffCopy}><p className={styles.kicker}>Next case study / 03</p><h2 id="next-heading">From competition<br/>to connection.</h2><p>One game ends. A shared experience begins.</p><a href={nextHref} data-analytics-event="case_study_open" data-analytics-label={data.nextLabel}>{data.nextLabel}</a></div>
+   <figure className={styles.handoffDevices}>
+    <div className={styles.devicePair} aria-hidden="true"><div className={styles.deviceRear}><span className={styles.deviceLens}/><span className={styles.deviceMark}>S</span></div><div className={styles.deviceFront}><img src="/projects/collaborative-pwa-private-blurred.png" width={1013} height={2048} alt="" loading="lazy" decoding="async"/></div></div>
+    <figcaption>Collaborative PWA / Original shared-home capture · Private names redacted</figcaption>
+   </figure>
+  </section>
   <div className={styles.credits}><span>Photographic references: Rogers Centre, Toronto. Images illustrate the ballpark atmosphere, not the game’s exact stadium geometry.</span><span><a href="https://commons.wikimedia.org/wiki/File:Rogers_Centre,_Toronto,_Canada_-_Toronto_Blue_Jays_stadium.jpg" target="_blank" rel="noreferrer">Rogers Centre aerial / Tim Gouw, CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Interior_of_Rogers_Centre_(Roof_Open)_2024.jpg" target="_blank" rel="noreferrer">Rogers Centre interior / JFVoll</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>. Cropped and scaled in the browser.</span></div>
-  <section className={styles.closing} aria-labelledby="next-heading"><div><p className={styles.kicker}>Next case study / 03</p><h2 id="next-heading">From competition<br/>to connection.</h2><a href={nextHref} data-analytics-event="case_study_open" data-analytics-label={data.nextLabel}>{data.nextLabel}</a></div><div className={styles.phone} aria-hidden="true"><img src="/projects/collaborative-pwa-private-blurred.png" width={1013} height={2048} alt="" loading="lazy" decoding="async"/></div></section>
  </div>;
 }
