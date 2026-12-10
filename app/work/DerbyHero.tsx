@@ -118,7 +118,7 @@ export default function DerbyHero({data}:{data:Pick<CaseStudyData,"index"|"title
     </div>
     <div className={styles.actions}>
      {supported&&<button className={styles.swing} onClick={action} type="button">{label}</button>}
-     <a href="#interface" className={styles.skip}>Explore the game</a>
+     <a href="#ball-flight" className={styles.skip}>Follow the flight</a>
     </div>
    </div>
   </div>

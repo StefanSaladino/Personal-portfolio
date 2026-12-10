@@ -15,6 +15,7 @@ import CrmEngineeringChapter from "./CrmEngineeringChapter";
 import CrmClosing from "./CrmClosing";
 import DerbyHero from "./DerbyHero";
 import DerbyProductReveal from "./DerbyProductReveal";
+import DerbyFlightChapter from "./DerbyFlightChapter";
 
 type CaseStudyData = {
   index: string;
@@ -49,6 +50,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
   const nextHref = data.nextHref.startsWith("/work/") ? data.nextHref.replace(/\/+$/, "") + "/" : data.nextHref;
   const chapters = [
     ...(data.theme === "hrd" ? [{ id: "opening-pitch", label: "At the plate" }] : []),
+    ...(data.theme === "hrd" ? [{ id: "ball-flight", label: "The flight" }] : []),
     ...(data.theme === "hrd" && data.imageSrc ? [{ id: "interface", label: "Inside the game" }] : []),
     { id: "overview", label: "Overview" },
     ...(data.theme !== "hrd" && data.imageSrc ? [{ id: "interface", label: "Product" }] : []),
@@ -82,6 +84,8 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
       </div>
 
       {data.theme === "crm" ? <CrmHeroSequence>{hero}</CrmHeroSequence> : data.theme === "hrd" ? <DerbyHero data={data} /> : hero}
+
+      {data.theme === "hrd" && <DerbyFlightChapter />}
 
       {data.theme === "hrd" && <DerbyProductReveal data={data} />}
 
