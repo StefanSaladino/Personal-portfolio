@@ -22,7 +22,7 @@ test("Derby uses a bespoke cinematic route and original product capture",async()
  assert.match(c,/mountCinema/);assert.match(c,/prefers-reduced-motion: no-preference/);
  assert.match(css,/position:sticky;top:72px/);assert.match(css,/perspective:1800px/);
  assert.match(c,/aria-pressed=\{view===i\}/);assert.match(c,/aria-pressed=\{i===layer\}/);
- assert.match(c,/1900 × 951/);assert.match(c,/Conceptual responsibilities/);
+ assert.match(c,/1900 × 951/);assert.match(c,/views\.slice\(1\)\.map/);assert.match(css,/\.hotspots button/);assert.match(c,/Conceptual responsibilities/);
  for(const id of ["opening-pitch","interface","architecture","overview","engineering","project-notes"])assert.ok(c.includes('id="'+id+'"'));
  assert.doesNotMatch(c,/swingResult|flightModel|requestAnimationFrame|scrollTo\(|preventDefault\(|<canvas|<svg|[←→↑↓↗↘↖↙]/u);
 });

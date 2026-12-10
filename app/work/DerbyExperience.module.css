@@ -131,3 +131,17 @@
  .phone{width:min(50%,200px)}
 }
 @media(prefers-reduced-motion:reduce){.captureWide img,.layer,.phone,.engineeringStory article>div{animation:none;transition:none}.phone{transform:none}}
+
+/* Direct hotspots on actual interface regions, not simulated game controls. */
+.hotspots{position:absolute;inset:0;pointer-events:none}
+.hotspots button{position:absolute;display:flex;align-items:center;gap:8px;transform:translate(-20%,-50%);padding:5px 10px 5px 5px;min-height:44px;background:#0a161ce8;color:#f7efdd;border:1px solid #e7c48e;pointer-events:auto;cursor:pointer;box-shadow:0 3px 18px #0008;white-space:nowrap}
+.hotspots button span{display:grid;place-items:center;background:#e7c48e;color:#101d18;min-width:30px;min-height:30px;font:600 11px/1 var(--mono)}
+.hotspots button strong{font-size:12px;font-weight:500}
+.hotspots button:hover{background:#263a33}
+@media(min-width:761px) and (min-aspect-ratio:4/5){
+ .track[data-motion="true"] .title h1{font-size:min(10.5vw,19svh,178px)!important}
+ .track[data-motion="true"] .line{font-size:min(5vw,7.5svh,78px)}
+ .track[data-motion="true"] .macroCopy h2{font-size:min(8vw,16svh,136px)}
+ .track[data-motion="true"] .arrival,.track[data-motion="true"] .macroCopy{padding-top:clamp(20px,4svh,48px);gap:clamp(12px,2.1svh,24px)}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){.hotspots{display:none}}

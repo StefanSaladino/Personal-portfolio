@@ -28,8 +28,8 @@ function Crop({src,box,alt}:{src:string;box:readonly number[];alt:string}){
   <img src={src} alt={alt} width={1900} height={951} loading="lazy" decoding="async" style={{width:1900/w*100+"%",left:-x/w*100+"%",top:-y/h*100+"%"}}/>
  </div>;
 }
-function Picture({src,kind}:{src:string;kind:"field"|"macro"}){
- return <img src={src} alt="" width={kind==="field"?3080:960} height={kind==="field"?2310:638} decoding="async" loading={kind==="field"?"eager":"lazy"} fetchPriority={kind==="field"?"high":"auto"} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.hidden=true;}}/>;
+function Picture({src,kind,priority=false}:{src:string;kind:"field"|"macro";priority?:boolean}){
+ return <img src={src} alt="" width={kind==="field"?3080:960} height={kind==="field"?2310:638} decoding="async" loading={priority?"eager":"lazy"} fetchPriority={priority?"high":"auto"} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.hidden=true;}}/>;
 }
 function ChapterNav({children}:{children:ReactNode}){return <nav className={styles.chapterNav} aria-label="Case study chapters">{children}</nav>;}
 
@@ -71,7 +71,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
   <div className={styles.mast}><a href="/#software">All software projects</a><span>02 / Creative engineering</span></div>
   <div ref={track} id="opening-pitch" className={styles.track}>
    <div ref={stage} className={styles.stage}>
-    <div className={styles.fieldLayer} aria-hidden="true"><Picture src={FIELD} kind="field"/></div>
+    <div className={styles.fieldLayer} aria-hidden="true"><Picture src={FIELD} kind="field" priority/></div>
     <div className={styles.macroLayer} aria-hidden="true"><Picture src={BALL} kind="macro"/></div>
     <div className={styles.vignette} aria-hidden="true"/>
     <header className={styles.arrival}>
@@ -100,6 +100,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
       <div className={styles.captureWide} style={{"--zoom":1900/selected.box[2],"--left":-selected.box[0]/1900*100+"%","--top":-selected.box[1]/951*100+"%"} as CSSProperties}>
        <img src={src} width={1900} height={951} alt={data.imageAlt||"Home Run Derby practice interface"} loading="lazy" decoding="async"/>
       </div>
+      {view===0&&<div className={styles.hotspots}>{views.slice(1).map((v,i)=><button key={v.id} type="button" aria-label={"Inspect "+v.label.toLowerCase()} style={{left:(v.box[0]+v.box[2])/1900*100+"%",top:(v.box[1]+v.box[3]/2)/951*100+"%"}} onClick={()=>setView(i+1)}><span>{String(i+1).padStart(2,"0")}</span><strong>{v.label}</strong></button>)}</div>}
       <div className={styles.captureCompact}><Crop src={src} box={view===0?[405,123,812,808]:selected.box} alt={"Original capture / "+selected.label}/></div>
      </div>
      <div className={styles.viewNav} role="group" aria-label="Explore the actual practice interface">{views.map((v,i)=><button key={v.id} type="button" aria-pressed={view===i} onClick={()=>setView(i)}>{v.label}</button>)}</div>
