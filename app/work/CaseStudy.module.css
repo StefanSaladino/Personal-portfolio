@@ -267,3 +267,8 @@
   .foundation[data-case-theme="crm"] :global(.case-chapters) a { min-height:44px; }
   .foundation .crmNotes:global(.case-takeaway) > p:last-child { font-size:clamp(18px,4.7vw,24px); }
 }
+
+/* R04.11R — Derby masthead and opening remain below the fixed header. */
+.foundation[data-case-theme="hrd"]{padding-top:clamp(96px,13svh,146px)}
+.foundation[data-case-theme="hrd"] :global(.case-masthead){min-height:48px}
+@media(max-width:760px),(max-aspect-ratio:4/5){.foundation[data-case-theme="hrd"]{padding-top:82px}}

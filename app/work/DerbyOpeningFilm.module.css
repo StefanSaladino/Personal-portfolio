@@ -1,22 +1,32 @@
-/* R04.11: a real film insert in normal document flow. */
-.chapter{background:#0a1018;color:var(--case-fg);border-bottom:1px solid var(--case-rule)}
-.header{display:grid;gap:clamp(16px,2.8vw,32px);margin-bottom:clamp(26px,4vw,60px)}
-.header h2{font-size:clamp(44px,7.5vw,118px);line-height:.96;letter-spacing:-.065em;margin:0;max-width:14ch}
-.header>p:last-child{font-size:clamp(18px,1.7vw,26px);line-height:1.5;max-width:48ch;color:var(--case-muted)}
+/* R04.11R — edge-to-edge native film, part of the opening instead of a video card. */
+:global(.case-study) .chapter{padding:0;background:#080e15;color:var(--case-fg)}
 .film{margin:0;min-width:0}
-.frame{aspect-ratio:16/9;background:#05080b;position:relative;overflow:hidden;border-block:1px solid #ffffff25;max-height:78svh}
-.frame video{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#05080b}
-.frame video:focus-visible{outline:2px solid #e2ded3;outline-offset:-3px}
-.still{position:absolute;inset:0;display:grid;place-items:center;isolation:isolate}
-.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.48;z-index:-1}
-.still img[hidden]{display:none}
-.still p{max-width:30ch;text-align:center;padding:18px;color:#f6f4ee;background:#080e17c7;line-height:1.5}
-.film figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-top:14px;color:#b9c4c5;font:400 11px/1.6 var(--mono);letter-spacing:.055em;text-transform:uppercase}
-.outro{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);align-items:start;gap:20px 48px;border-top:1px solid var(--case-rule);margin-top:clamp(30px,5vw,74px);padding-top:clamp(20px,3vw,44px)}
-.outro p{font-size:clamp(23px,3.2vw,50px);line-height:1.2;letter-spacing:-.04em;max-width:28ch}
+.frame{position:relative;isolation:isolate;overflow:hidden;min-height:440px;aspect-ratio:16/8.8;max-height:calc(100svh - 72px);background:#111e26}
+.still,.frame video,.shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.still{display:block;object-fit:cover;object-position:50% 58%;z-index:-2}
+.still[hidden]{display:none}
+.frame video{display:block;object-fit:cover;object-position:50% 50%;z-index:-1;opacity:0;transition:opacity .45s}
+.frame[data-film-started="true"] video{opacity:1}
+.shade{z-index:0;background:linear-gradient(90deg,#080e159c,transparent 70%),linear-gradient(0deg,#080e15f2 0%,#080e15a6 15%,transparent 57%,#080e1570 100%)}
+.topline{position:absolute;top:clamp(20px,3vw,48px);left:var(--case-gutter);right:var(--case-gutter);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 22px;font:400 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#f0f2ed}
+.copy{position:absolute;left:var(--case-gutter);bottom:clamp(56px,7vw,110px);right:var(--case-gutter);display:grid;gap:14px;pointer-events:none}
+.copy h2{font-size:clamp(50px,8.3vw,142px);line-height:.9;letter-spacing:-.065em;color:#f5f3e9;text-shadow:0 2px 16px #080e1580;margin:0}
+.copy p{font-size:clamp(18px,2vw,30px);color:#e3e7df}
+.control,.unavailable{position:absolute;right:var(--case-gutter);bottom:clamp(18px,3vw,44px);font:500 12px/1.5 var(--mono);color:#f5f3e9}
+.control{min-height:44px;padding:10px 16px;border:1px solid #ffffff60;background:#080e157d;cursor:pointer;letter-spacing:.04em;text-transform:uppercase}
+.control:hover{background:#080e15e0;border-color:#e6e1d7}
+.control:focus-visible{outline:2px solid #efe7d6;outline-offset:4px}
+.film figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:14px var(--case-gutter);font:400 10px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#b9c4c5}
+.outro{display:grid;align-items:start;gap:18px;padding:clamp(40px,6vw,100px) var(--case-gutter);border-bottom:1px solid var(--case-rule)}
+.outro h3{max-width:21ch;font-size:clamp(32px,5vw,82px);line-height:1.02;letter-spacing:-.05em;margin:0}
 @media(max-width:760px),(max-aspect-ratio:4/5){
- .header h2{font-size:clamp(40px,11vw,80px)}
- .frame{max-height:none}
- .outro{grid-template-columns:minmax(0,1fr)}
- .film figcaption{font-size:10px}
+ .frame{min-height:0;aspect-ratio:4/3;max-height:none}
+ .frame video{object-position:50% 50%}
+ .topline{font-size:9px;top:16px}
+ .copy{bottom:66px;gap:6px}
+ .copy h2{font-size:clamp(34px,8.4vw,72px)}
+ .copy p{font-size:16px}
+ .control,.unavailable{bottom:12px}
+ .outro{padding-block:36px 48px}
 }
+@media(prefers-reduced-motion:reduce){.frame video{transition:none}}

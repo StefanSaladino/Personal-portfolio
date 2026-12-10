@@ -2,70 +2,78 @@
 /* eslint-disable @next/next/no-img-element */
 import {useEffect,useRef,useState} from "react";
 import {CaseSection} from "./CaseStudyPrimitives";
+import {STADIUM} from "./DerbyHero";
 import styles from "./DerbyOpeningFilm.module.css";
 
 const FILM="/software-media/derby/swing.mp4";
-const POSTER="https://cdn.stocksnap.io/img-thumbs/960w/baseball-ball_TXQJEEV01S.jpg";
 
 export default function DerbyOpeningFilm(){
   const frame=useRef<HTMLDivElement>(null);
   const player=useRef<HTMLVideoElement>(null);
+  const manualPause=useRef(false);
   const [failed,setFailed]=useState(false);
+  const [playing,setPlaying]=useState(false);
+  const [started,setStarted]=useState(false);
+  const [ended,setEnded]=useState(false);
 
   useEffect(()=>{
-    const element=frame.current, clip=player.current;
+    const element=frame.current,clip=player.current;
     if(!element||!clip||failed||typeof IntersectionObserver!=="function")return;
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-    let inView=false, attempted=false, disposed=false;
+    let inView=false,attempted=false,disposed=false;
     const pause=()=>clip.pause();
     const sync=()=>{
       if(disposed)return;
       if(!inView||document.hidden){pause();return;}
-      if(reduced.matches||attempted)return;
+      if(reduced.matches||manualPause.current||clip.ended||attempted)return;
       attempted=true;
       clip.muted=true;
-      // Play at the native media clock. Never tie currentTime to scrolling.
-      void clip.play().catch(()=>{/* Native controls remain available. */});
+      void clip.play().catch(()=>{/* A visible Play film button handles rejection. */});
     };
     const observer=new IntersectionObserver(entries=>{
       const entry=entries[0];if(!entry)return;
-      inView=entry.isIntersecting&&entry.intersectionRatio>=.55;
-      sync();
-    },{threshold:[0,.55]});
-    const preference=()=>{if(reduced.matches)pause();else sync();};
-    const pagehide=()=>pause();
+      const next=entry.isIntersecting&&entry.intersectionRatio>=.48;
+      if(next!==inView){inView=next;attempted=false;sync();}
+    },{threshold:[0,.48]});
+    const preference=()=>{if(reduced.matches)pause();else{attempted=false;sync();}};
+    const visibility=()=>{attempted=false;sync();};
     observer.observe(element);
-    document.addEventListener("visibilitychange",sync);
+    document.addEventListener("visibilitychange",visibility);
     reduced.addEventListener("change",preference);
-    window.addEventListener("pagehide",pagehide);
+    window.addEventListener("pagehide",pause);
     return ()=>{
       disposed=true;observer.disconnect();pause();
-      document.removeEventListener("visibilitychange",sync);
+      document.removeEventListener("visibilitychange",visibility);
       reduced.removeEventListener("change",preference);
-      window.removeEventListener("pagehide",pagehide);
+      window.removeEventListener("pagehide",pause);
     };
   },[failed]);
 
+  const toggle=()=>{
+    const clip=player.current;if(!clip)return;
+    if(!clip.paused&&!clip.ended){manualPause.current=true;clip.pause();return;}
+    manualPause.current=false;
+    clip.muted=true;
+    void clip.play().catch(()=>{setPlaying(false);});
+  };
+
   return (
     <CaseSection id="opening-pitch" className={styles.chapter} labelledBy="opening-pitch-heading">
-      <header className={styles.header}>
-        <p className="section-index">Opening pitch / Film study</p>
-        <h2 id="opening-pitch-heading">A fraction of a second.</h2>
-        <p>Timing, contact and flight. The real sport sets the rhythm for the game that follows.</p>
-      </header>
-      <figure className={styles.film} data-derby-opening="r04-11">
-        <div ref={frame} className={styles.frame}>
-          {failed ? <div className={styles.still}>
-            <img src={POSTER} width={960} height={638} alt="Baseball photograph" loading="lazy" decoding="async" onError={event=>{event.currentTarget.hidden=true;}}/>
-            <p>Film unavailable. Continue to the product below.</p>
-          </div> : <video ref={player} src={FILM} poster={POSTER} muted playsInline preload="none" controls disablePictureInPicture aria-label="Real baseball footage; illustrative, not gameplay" onError={()=>setFailed(true)}/>}
+      <figure className={styles.film} data-derby-opening="r04-11" data-derby-refinement="r04-11r">
+        <div ref={frame} className={styles.frame} data-film-started={started&&!failed}>
+          <img className={styles.still} src={STADIUM} width={3080} height={2310} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={event=>{event.currentTarget.hidden=true;}}/>
+          {!failed&&<video ref={player} src={FILM} muted playsInline preload="none" disablePictureInPicture tabIndex={-1} aria-label="Illustrative real baseball footage" onPlaying={()=>{setPlaying(true);setStarted(true);setEnded(false);}} onPause={()=>setPlaying(false)} onEnded={()=>{setPlaying(false);setEnded(true);}} onError={()=>{setPlaying(false);setFailed(true);}}/>}
+          <div className={styles.shade} aria-hidden="true"/>
+          <div className={styles.topline}><span>02 / Opening pitch</span><span>Real baseball footage</span></div>
+          <div className={styles.copy}>
+            <h2 id="opening-pitch-heading">A fraction<br/>of a second.</h2>
+            <p>Timing. Contact. Flight.</p>
+          </div>
+          {!failed?<button type="button" className={styles.control} onClick={toggle}>{playing?"Pause film":ended?"Replay film":"Play film"}</button>:<p className={styles.unavailable}>Film unavailable</p>}
         </div>
-        <figcaption><span>Real baseball footage · Not gameplay</span><span>Native playback · Sound muted by default</span></figcaption>
+        <figcaption><span>Real footage · Not gameplay</span><span>Muted playback</span></figcaption>
       </figure>
-      <div className={styles.outro}>
-        <span className="section-index">From sport to software</span>
-        <p>The next challenge is making that rhythm feel right in a browser.</p>
-      </div>
+      <div className={styles.outro}><p className="section-index">From the field to the game</p><h3>Recreating that instant in a browser.</h3></div>
     </CaseSection>
   );
 }

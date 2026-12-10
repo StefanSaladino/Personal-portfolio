@@ -82,11 +82,11 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
 
       {data.theme === "crm" ? <CrmHeroSequence>{hero}</CrmHeroSequence> : data.theme === "hrd" ? <DerbyHero data={data} /> : hero}
 
+      {data.theme === "hrd" && <DerbyOpeningFilm />}
+
       <nav className="case-chapters" aria-label="Case study chapters">
         <ol>{chapters.map(chapter => <li key={chapter.id}><a href={`#${chapter.id}`}>{chapter.label}</a></li>)}</ol>
       </nav>
-
-      {data.theme === "hrd" && <DerbyOpeningFilm />}
 
       <CaseSection id="overview" className="case-brief" labelledBy="overview-heading">
         <ChapterHeading id="overview-heading" label="Project overview" title="The product." />
