@@ -13,9 +13,7 @@ import CrmAuthorityChapter from "./CrmAuthorityChapter";
 import CrmIntelligenceChapter from "./CrmIntelligenceChapter";
 import CrmEngineeringChapter from "./CrmEngineeringChapter";
 import CrmClosing from "./CrmClosing";
-import DerbyHero from "./DerbyHero";
-import DerbyProductReveal from "./DerbyProductReveal";
-import DerbyFlightChapter from "./DerbyFlightChapter";
+import DerbyExperience from "./DerbyExperience";
 
 type CaseStudyData = {
   index: string;
@@ -49,11 +47,8 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
   usePortfolioAnalytics();
   const nextHref = data.nextHref.startsWith("/work/") ? data.nextHref.replace(/\/+$/, "") + "/" : data.nextHref;
   const chapters = [
-    ...(data.theme === "hrd" ? [{ id: "opening-pitch", label: "At the plate" }] : []),
-    ...(data.theme === "hrd" ? [{ id: "ball-flight", label: "The flight" }] : []),
-    ...(data.theme === "hrd" && data.imageSrc ? [{ id: "interface", label: "Inside the game" }] : []),
     { id: "overview", label: "Overview" },
-    ...(data.theme !== "hrd" && data.imageSrc ? [{ id: "interface", label: "Product" }] : []),
+    ...(data.imageSrc ? [{ id: "interface", label: "Product" }] : []),
     { id: "architecture", label: "Architecture" },
     ...(data.theme === "crm" ? [{ id: "authorization", label: "Authorization" }] : []),
     ...(data.theme === "crm" ? [{ id: "website-intelligence", label: "Website intelligence" }] : []),
@@ -77,17 +72,14 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
   return (
     <main id="case-content" className={`case-study case-${data.theme} ${styles.foundation}`} data-case-foundation="r04-01" data-case-theme={data.theme}>
       <SiteHeader />
+      {data.theme === "hrd" ? <DerbyExperience data={data} nextHref={nextHref} /> : <>
       <a className="skip-link" href="#overview">Skip to case study</a>
       <div className="case-masthead">
         <a className="case-back" href="/#software">All software projects</a>
         <span className="case-edition">Software / {data.index}</span>
       </div>
 
-      {data.theme === "crm" ? <CrmHeroSequence>{hero}</CrmHeroSequence> : data.theme === "hrd" ? <DerbyHero data={data} /> : hero}
-
-      {data.theme === "hrd" && <DerbyFlightChapter />}
-
-      {data.theme === "hrd" && <DerbyProductReveal data={data} />}
+      {data.theme === "crm" ? <CrmHeroSequence>{hero}</CrmHeroSequence> : hero}
 
       <nav className="case-chapters" aria-label="Case study chapters">
         <ol>{chapters.map(chapter => <li key={chapter.id}><a href={`#${chapter.id}`}>{chapter.label}</a></li>)}</ol>
@@ -140,6 +132,8 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
         <a href={nextHref} data-analytics-event="case_study_open" data-analytics-label={data.nextLabel}>{data.nextLabel}</a>
       </CaseSection>
       )}
+
+      </>}
 
       <footer>
         <span>© 2026 Stefan Saladino</span>

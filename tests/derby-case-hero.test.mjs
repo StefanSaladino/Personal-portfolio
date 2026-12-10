@@ -1,42 +1,35 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {pitchPlan,swingResult,meterPosition,CONTACT_WINDOW_MS} from "../app/work/derby-pitch.mjs";
+import {derbyExperienceFrame,derbyDepthFrame} from "../app/work/derby-experience-motion.mjs";
 const read=p=>readFile(new URL("../"+p,import.meta.url),"utf8");
-test("pitch challenge is deterministic and reports actual input offsets",()=>{
- for(let i=0;i<1000;i++){
-  const p=pitchPlan(i);
-  assert.ok(p.release>0&&p.contact>p.release&&p.total>p.contact);
-  assert.equal(swingResult(p.contact,p.contact).kind,"contact");
-  assert.equal(swingResult(p.contact-CONTACT_WINDOW_MS,p.contact).kind,"contact");
-  assert.equal(swingResult(p.contact+CONTACT_WINDOW_MS+1,p.contact).kind,"late");
-  assert.equal(swingResult(p.contact-CONTACT_WINDOW_MS-1,p.contact).kind,"early");
-  assert.equal(meterPosition(0),50);
+test("reversible cinematic camera remains finite and bounded",()=>{
+ for(const compact of [false,true])for(let i=0;i<=1000;i++){
+  const p=i/1000,f=derbyExperienceFrame(p,compact),d=derbyDepthFrame(p);
+  assert.deepEqual(f,derbyExperienceFrame(p,compact));assert.ok([...Object.values(f),...Object.values(d)].every(Number.isFinite));
+  for(const k of ["fieldOpacity","titleOpacity","macroOpacity","detailOpacity","exitShade"])assert.ok(f[k]>=0&&f[k]<=1);
+  assert.ok(f.fieldScale>=1&&f.fieldScale<=1.32);assert.ok(d.scale>=.9&&d.scale<=1.001);
  }
- assert.equal(meterPosition(-900),0);assert.equal(meterPosition(900),100);
+ assert.equal(derbyExperienceFrame(0).fieldOpacity,1);assert.equal(derbyExperienceFrame(1).macroOpacity,1);
+ assert.equal(derbyExperienceFrame(1).titleOpacity,0);
 });
-test("real photographs and interactive exhibit are scoped to Derby",async()=>{
- const [s,h,c,p]=await Promise.all(["app/work/CaseStudy.tsx","app/work/DerbyHero.tsx","app/work/DerbyHero.module.css","app/work/DerbyProductReveal.tsx"].map(read));
- assert.match(s,/data\.theme === "hrd" \? <DerbyHero data=\{data\} \/>/);
+test("Derby uses a bespoke cinematic route and original product capture",async()=>{
+ const [s,c,css]=await Promise.all(["app/work/CaseStudy.tsx","app/work/DerbyExperience.tsx","app/work/DerbyExperience.module.css"].map(read));
+ assert.match(s,/data\.theme === "hrd" \? <DerbyExperience data=\{data\} nextHref=\{nextHref\} \/>/);
  assert.match(s,/<CrmHeroSequence>\{hero\}<\/CrmHeroSequence>/);
- assert.match(h,/data-derby-plate="at-bat-01"/);
- assert.match(h,/node\.animate\(frames/);assert.match(h,/animation\.current\?\.currentTime/);
- assert.match(h,/swingResult\(t,plan\.current\.contact\)/);
- assert.match(h,/Step into the box/);assert.match(h,/Pitch taken/);assert.match(h,/role="status"/);
- assert.match(h,/IntersectionObserver/);assert.match(h,/document\.hidden/);
- assert.match(h,/prefers-reduced-motion: reduce/);assert.match(c,/prefers-reduced-motion:reduce/);
- assert.match(h,/CC BY-SA 2.0/);assert.match(h,/Thomson200, CC0/);
- assert.match(h,/not a rule taken from the game engine/);
- assert.doesNotMatch(h+c,/DerbyOpeningFilm|mountCinema|<video|<canvas|<svg|position:sticky|requestAnimationFrame|scrollTo\(|preventDefault\(/);
- assert.match(p,/1900 × 951/);
+ assert.doesNotMatch(s,/<DerbyFlightChapter|<DerbyHero|<DerbyProductReveal/);
+ assert.match(c,/data-derby-redesign="the-game-within"/);
+ assert.match(c,/mountCinema/);assert.match(c,/prefers-reduced-motion: no-preference/);
+ assert.match(css,/position:sticky;top:72px/);assert.match(css,/perspective:1800px/);
+ assert.match(c,/aria-pressed=\{view===i\}/);assert.match(c,/aria-pressed=\{i===layer\}/);
+ assert.match(c,/1900 × 951/);assert.match(c,/Conceptual responsibilities/);
+ for(const id of ["opening-pitch","interface","architecture","overview","engineering","project-notes"])assert.ok(c.includes('id="'+id+'"'));
+ assert.doesNotMatch(c,/swingResult|flightModel|requestAnimationFrame|scrollTo\(|preventDefault\(|<canvas|<svg|[←→↑↓↗↘↖↙]/u);
 });
-test("only Derby export has at-bat exhibit, authentic interface remains",async()=>{
+test("only Derby receives the redesigned route, not the prior mini games",async()=>{
  for(const slug of ["boomer-automation-crm","home-run-derby","collaborative-pwa","top-set"]){
-  const html=await read("out/work/"+slug+"/index.html");
-  if(slug==="home-run-derby"){
-   assert.match(html,/data-derby-plate="at-bat-01"/);
-   assert.match(html,/id="opening-pitch"/);assert.match(html,/id="interface"/);
-   assert.doesNotMatch(html,/data-derby-laboratory="anatomy-01"|data-derby-sequence="r04-11r2"/);
-  }else assert.doesNotMatch(html,/data-derby-plate="at-bat-01"/);
+ const html=await read("out/work/"+slug+"/index.html");
+ if(slug==="home-run-derby"){assert.match(html,/data-derby-redesign="the-game-within"/);assert.match(html,/href="\/work\/collaborative-pwa\/"/);assert.doesNotMatch(html,/data-derby-flight="contact-02"|data-derby-plate="at-bat-01"/);}
+ else assert.doesNotMatch(html,/data-derby-redesign="the-game-within"/);
  }
 });
