@@ -131,7 +131,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
        <div className={styles.annotation} aria-live="polite"><p className={styles.kicker}>{selected.tag}</p><h3>{selected.title}</h3><p>{selected.detail}</p></div>
       </div>
       <p className={styles.disclaimer}>Conceptual responsibilities based on the documented project architecture; not a runtime trace.</p>
-      <div className={styles.leafFoot}><span>Web / API / Shared / Game core</span><span>Field notes 02</span></footer>
+      <div className={styles.leafFoot}><span>Web / API / Shared / Game core</span><span>Field notes 02</span></div>
      </article>
     </section>
     <section id="engineering" className={`${styles.leg} ${styles.third}`} aria-labelledby="engineering-heading">
@@ -146,7 +146,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
        <article><p className={styles.kicker}>The challenge</p><h3>{data.challengeTitle}</h3><p>{data.challenge}</p></article>
        <article><p className={styles.kicker}>The approach</p><h3>{data.approachTitle}</h3><p>{data.approach}</p></article>
       </div>
-      <div className={styles.leafFoot}><span>Stadiums / Game rules</span><span>Field notes 03</span></footer>
+      <div className={styles.leafFoot}><span>Stadiums / Game rules</span><span>Field notes 03</span></div>
      </article>
     </section>
     <section id="project-notes" className={`${styles.leg} ${styles.returnLeg}`} aria-labelledby="notes-heading">
@@ -156,7 +156,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
       <h2 id="notes-heading">The last swing<br/>isn't the end.</h2>
       <p className={styles.lead}>Player accounts, tournaments and saved progression connect one session to the next.</p>
       <div id="overview" className={styles.projectNotes}><p>{data.intro}</p><p>{data.outcome}</p><dl><div><dt>Role</dt><dd>{data.role}</dd></div><div><dt>Scope</dt><dd>{data.scope}</dd></div><div><dt>Stack</dt><dd>{data.stack.join(" / ")}</dd></div></dl></div>
-      <div className={styles.leafFoot}><span>Stefan Saladino / Case study 02</span><span>Field notes 04</span></footer>
+      <div className={styles.leafFoot}><span>Stefan Saladino / Case study 02</span><span>Field notes 04</span></div>
      </article>
     </section>
    </div>
