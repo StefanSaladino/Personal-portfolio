@@ -22,7 +22,7 @@ export default function TopSetHero({data}:{data:Pick<CaseStudyData,"title"|"acce
   useEffect(()=>{
     const node=film.current, stage=frame.current;
     if(!node||!stage||failed)return;
-    const policy=window.matchMedia("(prefers-reduced-motion: no-preference) and (min-width: 761px)");
+    const policy=window.matchMedia("(prefers-reduced-motion: no-preference) and (min-width: 761px) and (min-height: 551px) and (min-aspect-ratio: 4/5)");
     let inView=false;
     const sync=()=>{
       const wants= intent.current==="play" || (intent.current==="auto" && policy.matches);

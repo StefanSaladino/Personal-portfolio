@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+const read=p=>readFile(new URL("../"+p,import.meta.url),"utf8");
+test("filmstrip defers engine startup, geometry and frame scheduling until needed",async()=>{
+ const [s,f]=await Promise.all(["app/Showcase.tsx","app/film.ts"].map(read));
+ assert.match(s,/inView = visible === null/);
+ assert.match(s,/if \(alive && inView && !document.hidden && !reduced.matches && !scene && !loading && !failed\) void start\(\)/);
+ assert.match(s,/if \(alive && scene && inView && !document.hidden && !reduced.matches && !raf\)/);
+ assert.match(s,/function resize\(\) \{\s*geometryDirty = true;\s*request\(\)/);
+ assert.match(s,/if \(geometryDirty\) measure\(\)/);
+ assert.match(s,/cancelAnimationFrame\(raf\)/);
+ assert.match(s,/if \(!alive \|\| token !== loadId\) \{\s*engine\?\.dispose\(\)/);
+ assert.match(s,/Math.min\(1800, Math.max\(720/);
+ assert.match(s,/fetchPriority="high" width="1512"/);
+ assert.match(f,/sheet.width = sheet.height = 1/);
+});
+test("unchanged media quality, lazy secondary assets, short viewport playback and bounded caching",async()=>{
+ const [s,c,t,h,m]=await Promise.all(["app/Showcase.tsx","app/CrmScene.tsx","app/work/TopSetHero.tsx","public/_headers","tools/optimize-scroll-media.mjs"].map(read));
+ assert.match(s,/width="120" height="75" alt="" loading="lazy" decoding="async"/);
+ assert.match(c,/loading=\{fallback\?"lazy":"eager"\}/);
+ assert.match(c,/fetchPriority="low"/);
+ assert.match(c,/size\.cssWidth/);
+ assert.match(t,/min-height: 551px/);
+ assert.match(t,/min-aspect-ratio: 4\/5/);
+ assert.match(t,/Play training film/);
+ for(const prefix of ["work-media","software-media"])assert.ok(h.includes("/"+prefix+"/*\n  Cache-Control: public, max-age=86400, stale-while-revalidate=604800"));
+ assert.match(m,/"-crf","21"/);
+ assert.match(m,/\+faststart/);
+ assert.doesNotMatch(c,/\.currentTime\s*=/);
+});

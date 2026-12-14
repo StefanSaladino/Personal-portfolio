@@ -42,14 +42,24 @@ export default function Showcase() {
     const intro = root.querySelector<HTMLElement>(".identity")!;
     const foot = root.querySelector<HTMLElement>(".footline")!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const visible = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      request();
-    });
+    // A deep-linked case or section does not need a GPU projection until it is approached.
+    const visible = typeof IntersectionObserver === "function"
+      ? new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting;
+          if (inView) {
+            geometryDirty = true;
+            ensure();
+            request();
+          } else {
+            cancelAnimationFrame(raf);
+            raf = 0;
+          }
+        }, { rootMargin: "120px 0px" })
+      : null;
     let scene: Awaited<ReturnType<typeof makeFilm>> = null;
     let firstLight = 0;
     let alive = true,
-      inView = true,
+      inView = visible === null,
       raf = 0,
       current = desired.current;
     let x = 0,
@@ -58,6 +68,7 @@ export default function Showcase() {
       my = 0,
       last = 0,
       loadId = 0;
+    let geometryDirty = true, loading = false, failed = false;
     let sourceX = 0,
       sourceY = 0,
       sourceSize = 1,
@@ -66,9 +77,13 @@ export default function Showcase() {
       goalSize = 1,
       run = 1;
     const request = () => {
-      if (alive && inView && !document.hidden && !raf) raf = requestAnimationFrame(draw);
+      if (alive && scene && inView && !document.hidden && !reduced.matches && !raf) raf = requestAnimationFrame(draw);
     };
     function resize() {
+      geometryDirty = true;
+      request();
+    }
+    function measure() {
       const source = canvas.parentElement!.getBoundingClientRect();
       const area = root.getBoundingClientRect(),
         dest = target.getBoundingClientRect();
@@ -83,14 +98,20 @@ export default function Showcase() {
         Math.min(1800, Math.max(720, source.width * Math.min(2, window.devicePixelRatio) * 1.22)),
       );
       if (canvas.width !== pixels) canvas.width = canvas.height = pixels;
-      request();
+      geometryDirty = false;
     }
     function draw(time: number) {
       raf = 0;
       if (!alive || !inView || document.hidden || !scene || reduced.matches) return;
+      if (geometryDirty) measure();
+      if (sourceSize <= 0 || run <= 0) return;
+      if (!root.hasAttribute("data-gpu")) {
+        root.dataset.gpu = "true";
+        setReady(true);
+      }
       const p = Math.min(1, Math.max(0, -root.getBoundingClientRect().top / run));
       const light = ease((time - firstLight) / 1350);
-      const dt = Math.min(50, time - last);
+      const dt = Math.max(0, Math.min(50, time - last));
       last = time;
       const momentum = 1 - Math.exp(-dt * 0.009);
       // Frame changes in the gallery must already be registered when scrolling back up.
@@ -132,6 +153,9 @@ export default function Showcase() {
     };
     const off = () => {
       ++loadId;
+      loading = false;
+      cancelAnimationFrame(raf);
+      raf = 0;
       root.removeAttribute("data-gpu");
       intro.inert = foot.inert = false;
       canvas.style.opacity = "0";
@@ -139,10 +163,12 @@ export default function Showcase() {
       scene?.dispose();
       scene = null;
     };
+    function ensure() {
+      if (alive && inView && !document.hidden && !reduced.matches && !scene && !loading && !failed) void start();
+    }
     async function start() {
-      off();
-      if (reduced.matches) return;
-      const token = loadId;
+      loading = true;
+      const token = ++loadId;
       try {
         const { makeFilm } = await import("./film");
         if (!alive || token !== loadId) return;
@@ -151,46 +177,57 @@ export default function Showcase() {
           engine?.dispose();
           return;
         }
-        if (!engine) return;
+        if (!engine) { failed = true; return; }
         scene = engine;
         current = desired.current;
-        firstLight = performance.now();
-        resize();
-        root.dataset.gpu = "true";
-        setReady(true);
-        draw(performance.now());
+        firstLight = last = performance.now();
+        geometryDirty = true;
+        // Keep the still image until the first real visible projection can be measured.
+        if (inView && !document.hidden) request();
       } catch {
-        if (alive && token === loadId) off();
+        if (alive && token === loadId) { failed = true; off(); }
+      } finally {
+        if (alive && token === loadId) loading = false;
       }
     }
     const loss = (e: Event) => {
       e.preventDefault();
+      failed = true;
       off();
     };
-    const sizes = new ResizeObserver(resize);
-    sizes.observe(root);
-    sizes.observe(target);
-    sizes.observe(canvas.parentElement!);
-    visible.observe(root);
+    const restore = () => { failed = false; ensure(); };
+    const motionChange = () => {
+      if (reduced.matches) off();
+      else { failed = false; ensure(); }
+    };
+    const pageVisibility = () => {
+      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+      else { geometryDirty = true; ensure(); request(); }
+    };
+    const sizes = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : null;
+    sizes?.observe(root);
+    sizes?.observe(target);
+    sizes?.observe(canvas.parentElement!);
+    visible?.observe(root);
     canvas.addEventListener("webglcontextlost", loss);
-    canvas.addEventListener("webglcontextrestored", start);
-    reduced.addEventListener("change", start);
-    document.addEventListener("visibilitychange", request);
+    canvas.addEventListener("webglcontextrestored", restore);
+    reduced.addEventListener("change", motionChange);
+    document.addEventListener("visibilitychange", pageVisibility);
     window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("pointermove", point, { passive: true });
     window.addEventListener("resize", resize);
     paint.current = request;
-    void start();
+    ensure();
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
-      sizes.disconnect();
-      visible.disconnect();
+      sizes?.disconnect();
+      visible?.disconnect();
       scene?.dispose();
       canvas.removeEventListener("webglcontextlost", loss);
-      canvas.removeEventListener("webglcontextrestored", start);
-      reduced.removeEventListener("change", start);
-      document.removeEventListener("visibilitychange", request);
+      canvas.removeEventListener("webglcontextrestored", restore);
+      reduced.removeEventListener("change", motionChange);
+      document.removeEventListener("visibilitychange", pageVisibility);
       window.removeEventListener("scroll", request);
       window.removeEventListener("pointermove", point);
       window.removeEventListener("resize", resize);
@@ -339,6 +376,8 @@ export default function Showcase() {
                   height="900"
                   src={`/work-media/${project.image}.webp`}
                   alt={project.name + " website opening screen"}
+                  loading="lazy"
+                  decoding="async"
                 />
                 <span aria-hidden="true">+</span>
               </button>
@@ -354,7 +393,7 @@ export default function Showcase() {
                   aria-pressed={index === i}
                   onClick={() => pick(i)}
                 >
-                  <img src={`/work-media/${image}.webp`} width="120" height="75" alt="" />
+                  <img src={`/work-media/${image}.webp`} width="120" height="75" alt="" loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>

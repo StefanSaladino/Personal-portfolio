@@ -157,6 +157,8 @@ export async function makeFilm(canvas: HTMLCanvasElement) {
   gl.bindTexture(gl.TEXTURE_2D, texture);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet);
   gl.generateMipmap(gl.TEXTURE_2D);
+  // Texture data is now resident in WebGL; release the CPU-side 3600x1380 backing store.
+  sheet.width = sheet.height = 1;
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.enable(gl.DEPTH_TEST);

@@ -53,7 +53,7 @@ function DerbyProduct({ fallback=false }: {fallback?:boolean}) {
     </header>
     <figure className={styles.productFigure}>
      <div className={styles.productCapture}>
-      <img src="/projects/home-run-derby-dashboard.png" width={1900} height={951} alt="Actual Home Run Derby practice setup showing the selected player, practice rules, Oracle Park and the Start Practice control." decoding="async"/>
+      <img src="/projects/home-run-derby-dashboard.png" width={1900} height={951} alt="Actual Home Run Derby practice setup showing the selected player, practice rules, Oracle Park and the Start Practice control." loading={fallback?"lazy":"eager"} decoding="async" fetchPriority="low"/>
      </div>
      <figcaption className={styles.productCaption}><span>Actual product interface</span><span className={styles.cropCaption}>Practice panel detail</span></figcaption>
     </figure>
@@ -161,9 +161,9 @@ function CollabProduct({fallback=false}:{fallback?:boolean}){
        <div className={styles.deviceBack}/>
        <div className={styles.deviceRail}/>
        <div className={styles.deviceScreen}>
-        <img src="/projects/collaborative-pwa-private-blurred.png" width={1013} height={2048} alt="" decoding="async"/>
+        <img src="/projects/collaborative-pwa-private-blurred.png" width={1013} height={2048} alt="" loading={fallback?"lazy":"eager"} decoding="async" fetchPriority="low"/>
         {!fallback&&<NoteDemo side={side}/>}
-        {!fallback&&side==="cool"&&<div className={styles.topScreen}><img src="/projects/top-set-active-workout.jpeg" width={1007} height={2047} alt="" decoding="async"/></div>}
+        {!fallback&&side==="cool"&&<div className={styles.topScreen}><img src="/projects/top-set-active-workout.jpeg" width={1007} height={2047} alt="" decoding="async" fetchPriority="low"/></div>}
        </div>
        <div className={styles.deviceGlass}/>
        <div className={styles.deviceButton}/>
@@ -242,7 +242,7 @@ export default function CrmScene() {
        const phones=displayPose(collab,top,syncShot,workout,compact);
        flatScreens(phones.warmFlat,phones.coolFlat);
        for(const [key,value] of Object.entries({"--collab-display-warm-yaw":phones.warmYaw+"deg","--collab-display-cool-yaw":phones.coolYaw+"deg","--collab-display-warm-scale":phones.warmScale,"--collab-display-cool-scale":phones.coolScale}))stylesCache.set(key,String(value));
-       const width=Math.min(window.innerWidth*(compact?1.24:.82),compact?820:1480);
+       const width=Math.min(Math.max(1,size.cssWidth)*(compact?1.24:.82),compact?820:1480);
        const maxGap=Math.min(compact?30:52,size.cssHeight*(compact ? .046 : .065));
        const spread=state.separation*maxGap*836/width;
        if(lastSpread!==spread){

@@ -18,3 +18,9 @@
 
 /Stefan_Saladino_Resume_2026.pdf
   Cache-Control: public, max-age=86400
+
+/work-media/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/software-media/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
