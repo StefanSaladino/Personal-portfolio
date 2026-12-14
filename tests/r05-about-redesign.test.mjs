@@ -4,7 +4,9 @@ import {readFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
 const read=p=>readFile(new URL("../"+p,import.meta.url),"utf8");
 test("about preserves navigation, authentic narrative and uncropped portrait composition",async()=>{
- const [home,c,css]=await Promise.all(["app/page.tsx","app/AboutChapter.tsx","app/AboutChapter.module.css"].map(read));
+ const [home,c,css,config]=await Promise.all(["app/page.tsx","app/AboutChapter.tsx","app/AboutChapter.module.css","next.config.ts"].map(read));
+ assert.match(config,/NEXT_PUBLIC_ABOUT_PORTRAIT: String\(hasOriginalPortrait\(\)\)/);
+ assert.ok(config.includes("22203e7ec7596d5aa13b5e4a941eedd1b89f1e3e713cfb6f40372e67ef63c8e4"));
  assert.match(home,/<AboutChapter \/>/);
  assert.match(c,/id="about" tabIndex=\{-1\}/);
  assert.match(c,/id="capabilities"/);
@@ -14,6 +16,11 @@ test("about preserves navigation, authentic narrative and uncropped portrait com
  assert.match(c,/onError=\{\(\)=>setUnavailable\(true\)\}/);
  assert.match(css,/object-fit:contain/);
  assert.match(css,/data-portrait-unavailable="true"/);
+ assert.match(c,/NEXT_PUBLIC_ABOUT_PORTRAIT/);
+ assert.match(c,/data-about-redesign="r05-05a-polish"/);
+ assert.match(css,/\.portraitAct\{/);
+ assert.match(css,/\.philosophy\{/);
+ assert.match(css,/portraitArrival 980ms/);
  assert.match(css,/prefers-reduced-motion:reduce/);
  assert.doesNotMatch(css,/filter\s*:|object-fit:cover|animation-timeline|position:sticky/);
  assert.doesNotMatch(c,/stefan-saladino\.jpg|contemplative_coastal_sunset_portrait/);
