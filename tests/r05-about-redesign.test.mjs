@@ -17,11 +17,16 @@ test("about preserves navigation, authentic narrative and uncropped portrait com
  assert.match(css,/object-fit:contain/);
  assert.match(css,/data-portrait-unavailable="true"/);
  assert.match(c,/NEXT_PUBLIC_ABOUT_PORTRAIT/);
- assert.match(c,/data-about-redesign="r05-05a-portrait"/);
+ assert.match(c,/data-about-redesign="r05-05d"/);
  assert.match(css,/\.edition\{/);
  assert.match(css,/\.story:global\(#capabilities\)/);
- assert.match(css,/portraitArrival 760ms/);
+ assert.match(css,/portraitArrival 1050ms/);
  assert.match(css,/prefers-reduced-motion:reduce/);
+ assert.match(css,/grid-template-areas:"portrait" "intro"/);
+ assert.match(c,/IntersectionObserver/);
+ assert.match(c,/observer\.disconnect\(\)/);
+ assert.doesNotMatch(c,/requestAnimationFrame|addEventListener\("scroll"/);
+ assert.match(css,/clip-path:inset\(0\)/);
  assert.doesNotMatch(css,/filter\s*:|object-fit:cover|animation-timeline|position:sticky/);
  assert.doesNotMatch(c,/stefan-saladino\.jpg|contemplative_coastal_sunset_portrait/);
 });
