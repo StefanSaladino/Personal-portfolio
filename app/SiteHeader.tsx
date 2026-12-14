@@ -4,7 +4,8 @@ import { Mark } from "./Icons";
 import styles from "./SiteHeader.module.css";
 
 const links = [
-  ["Work", "/#work"],
+  ["Websites", "/#work"],
+  ["Software", "/#software"],
   ["About", "/#about"],
   ["Résumé", "/resume"],
 ] as const;

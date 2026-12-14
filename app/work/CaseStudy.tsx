@@ -75,7 +75,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
   ];
   const hero = data.theme === "topset" ? <TopSetHero data={data} /> : (
       <CaseSection className={data.theme === "crm" ? `case-hero ${styles.crmHero}` : "case-hero"} labelledBy="case-title">
-        <p className="section-index">Case study / {data.index}</p>
+        <p className="section-index">Case study</p>
         <div className="case-title">
           <p>{data.kicker}</p>
           <h1 id="case-title">
@@ -94,7 +94,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
       <a className="skip-link" href="#overview">Skip to case study</a>
       <div className="case-masthead">
         <a className="case-back" href="/#software">All software projects</a>
-        <span className="case-edition">Software / {data.index}</span>
+        <span className="case-edition">Software case study</span>
       </div>
 
       {data.theme === "crm" ? <CrmHeroSequence>{hero}</CrmHeroSequence> : data.theme === "collab" ? <CollabHero data={data} /> : hero}

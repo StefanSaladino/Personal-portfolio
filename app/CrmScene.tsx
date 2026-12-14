@@ -59,7 +59,7 @@ function DerbyProduct({ fallback=false }: {fallback?:boolean}) {
     </figure>
     <div className={styles.productDetails}>
      <p>React handles the application and player profiles. Phaser runs the game. Shared TypeScript rules keep both in sync.</p>
-     <a className={styles.link} href="/work/home-run-derby/" data-analytics-event="case_study_open" data-analytics-label="Home Run Derby">Read case study</a>
+     <a className={styles.link} href="/work/home-run-derby/" data-analytics-event="case_study_open" data-analytics-label="Home Run Derby" aria-label="Read Home Run Derby case study">Read case study</a>
     </div>
    </div>
   </section>
@@ -114,7 +114,7 @@ function ProgressStory(){
   <div className={styles.progressHistory}><p className={styles.eyebrow}>Recent lifting</p><p>Set 1 · Working</p><strong>{EXAMPLE_SET.weightKg} kg × {EXAMPLE_SET.reps}</strong><p>Recorded in history after the workout is saved.</p></div>
   <div className={styles.progressMetric}><p className={styles.eyebrow}>Exercise progress</p><strong>{metrics.e1rm?.toFixed(1)} <small>kg</small></strong><p>Epley estimated 1RM · {metrics.volume} kg·reps set volume</p></div>
   <div className={styles.progressCompetition}><p className={styles.eyebrow}>Fair competition</p><p>Completed eligible workouts are evaluated by server-side rules. A single set does not establish a rank or XP award.</p></div>
-  <a className={styles.link} href="/work/top-set/" data-analytics-event="case_study_open" data-analytics-label="Top Set">Read case study</a>
+  <a className={styles.link} href="/work/top-set/" data-analytics-event="case_study_open" data-analytics-label="Top Set" aria-label="Read Top Set case study">Read case study</a>
  </div>;
 }
 
@@ -124,7 +124,7 @@ function TopSetCopy({fallback=false}:{fallback?:boolean}){
   <h3 id={fallback?"top-static-title":"top-scene-title"}>Top Set<span>.</span></h3>
   <p className={styles.topThesis}>The work behind progress.</p>
   <p className={styles.topDescription}>A lifting-first workout tracker built around durable sessions, personal progress and fair competition.</p>
-  <a className={styles.link} href="/work/top-set/" data-analytics-event="case_study_open" data-analytics-label="Top Set">Read case study</a>
+  <a className={styles.link} href="/work/top-set/" data-analytics-event="case_study_open" data-analytics-label="Top Set" aria-label="Read Top Set case study">Read case study</a>
  </div>;
 }
 function GymBackdrop(){
@@ -152,7 +152,7 @@ function CollabProduct({fallback=false}:{fallback?:boolean}){
     <h3 id={titleId}>Two separate worlds.<br/>One shared space<span>.</span></h3>
     <p className={styles.collabDescription}>Collaborative PWA brings shared plans, places, recipes and notes together while keeping creator-only actions private.</p>
     <p className={styles.syncNarrative}>A surprise note is sent, delivered to its intended recipient in the app, and marked seen. Delivery is scoped to that recipient.</p>
-    <a className={styles.link} href="/work/collaborative-pwa/" data-analytics-event="case_study_open" data-analytics-label="Collaborative PWA">Read case study</a>
+    <a className={styles.link} href="/work/collaborative-pwa/" data-analytics-event="case_study_open" data-analytics-label="Collaborative PWA" aria-label="Read Collaborative PWA case study">Read case study</a>
    </div>
    <div className={styles.deviceSpace} aria-hidden="true">
     {(["warm","cool"] as const).map((side)=>(
@@ -340,7 +340,7 @@ export default function CrmScene() {
     </div>
     <div className={styles.details}>
      <p className={styles.description}>A private platform for client relationships, website intelligence and permission-aware workflows.</p>
-     <a className={styles.link} href="/work/boomer-automation-crm/" data-analytics-event="case_study_open" data-analytics-label="Boomer Automation CRM">Read case study</a>
+     <a className={styles.link} href="/work/boomer-automation-crm/" data-analytics-event="case_study_open" data-analytics-label="Boomer Automation CRM" aria-label="Read Boomer Automation CRM case study">Read case study</a>
     </div>
     <div className={styles.annotation} aria-hidden="true"><span/>Separate organizations. Shared platform.</div>
     <p className={styles.caption}>Conceptual architecture · Private product</p>

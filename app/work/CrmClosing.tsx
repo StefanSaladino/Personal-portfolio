@@ -15,7 +15,7 @@ export default function CrmClosing({href,label}:{href:string;label:string}) {
           </div>
         </div>
         <div className={styles.copy}>
-          <p className="section-index">Next case study / 02</p>
+          <p className="section-index">Next case study</p>
           <h2 id="next-heading">Under the<br/>floodlights.</h2>
           <p>From a private commercial platform to a real-time browser baseball game.</p>
           <a href={href} data-analytics-event="case_study_open" data-analytics-label={label} className={styles.projectLink}>

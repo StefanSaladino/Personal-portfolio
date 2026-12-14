@@ -51,7 +51,7 @@ export default function CollabHero({data}:{data:Pick<CaseStudyData,"index"|"titl
  },[]);
  return <CaseSection className={`case-hero ${styles.hero}`} labelledBy="case-title">
   <div className={styles.intro} data-collab-case-hero="r04-17">
-   <header className={styles.edition}><span>Case study / {data.index}</span><span>Real-time product / Mobile-first PWA</span></header>
+   <header className={styles.edition}><span>Case study</span><span>Real-time product / Mobile-first PWA</span></header>
    <div className={styles.introGrid}>
     <div className={`case-title ${styles.title}`}>
      <h1 id="case-title"><span className="case-title-line case-title-base">{data.title}</span>{" "}<span className="case-title-line case-title-accent">{data.accent}</span></h1>
@@ -65,7 +65,7 @@ export default function CollabHero({data}:{data:Pick<CaseStudyData,"index"|"titl
   <div ref={track} className={styles.track} data-collab-case-sequence="r04-18" data-collab-refinement="dedicated-device-scene">
    <div ref={scene} className={styles.scene}>
     <div className={styles.sceneCopy}>
-     <p className={styles.label}>01 / The shared space</p>
+     <p className={styles.label}>The shared space</p>
      <h2>Two people.<br/><em>One shared space.</em></h2>
      <p className={styles.sceneDescription}>Separate devices, the same shared home.</p>
     </div>

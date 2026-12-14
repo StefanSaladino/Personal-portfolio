@@ -34,18 +34,19 @@ export default function Home() {
           <div className="library-copy">
             <p className="eyebrow">Boomer Automation · Design library</p>
             <h2 id="template-library-title">Beyond the reel<span>.</span></h2>
-            <p>Explore the full collection of website concepts, from visual experiments to complete interactive experiences.</p>
+            <p>Explore the full collection of website concepts, from visual experiments to complete interactive experiences. The client work below sits alongside the concept library.</p>
           </div>
           <a className="library-link" href="https://stefansaladino.github.io/website-templates/" target="_blank" rel="noopener noreferrer" data-analytics-event="concept_visit" data-analytics-label="Boomer Automation Template Library">Explore website templates</a>
+          <div className="other-clients library-clients">
+            <p>Additional client websites</p>
+            <a href="https://davidcolavita.com/" target="_blank" rel="noreferrer" data-analytics-event="client_site_visit" data-analytics-label="David Colavita">David Colavita</a>
+            <a href="https://mike4wasagabeach.ca/" target="_blank" rel="noreferrer" data-analytics-event="client_site_visit" data-analytics-label="Mike Foley">Mike Foley</a>
+          </div>
         </aside>
         <section id="software" className="software editorial-software" aria-labelledby="software-title">
           <SoftwareHandoff />
           <CrmScene />
-          <div className="other-clients">
-            <p>More client websites</p>
-            <a href="https://davidcolavita.com/" target="_blank" rel="noreferrer" data-analytics-event="client_site_visit" data-analytics-label="David Colavita">David Colavita</a>
-            <a href="https://mike4wasagabeach.ca/" target="_blank" rel="noreferrer" data-analytics-event="client_site_visit" data-analytics-label="Mike Foley">Mike Foley</a>
-          </div>
+
         </section>
         <section className="about editorial-about" id="about" aria-labelledby="about-title">
           <div className="about-credit">

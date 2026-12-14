@@ -186,3 +186,12 @@
 @media(min-width:761px){
  .header[data-compact="true"]{background:rgba(14,14,14,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+
+/* R05.01 — keep the expanded editorial navigation comfortable on compact desktops. */
+@media(min-width:761px) and (max-width:1050px){
+ .header nav{gap:clamp(14px,2vw,24px)}
+ .header nav a,.contact{font-size:14px;white-space:nowrap}
+ .contact{padding-inline:14px}
+}
+@media(max-width:760px){.mobileMenu nav{margin-top:clamp(18px,5svh,48px)}}
+@media(max-height:520px){.mobileMenu nav{margin-top:0}}

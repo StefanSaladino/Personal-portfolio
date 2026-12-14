@@ -25,10 +25,10 @@ const views=[
  {name:"Venue",box:[430,603,748,141],detail:"Oracle Park is selected in this game capture, with its field dimensions and calm baseline condition."}
 ] as const;
 const layers=[
- {name:"React",tag:"01 / Interface",title:"The player’s world",detail:"Player selection, practice setup, profiles and tournament navigation are part of the React application."},
- {name:"Phaser",tag:"02 / Runtime",title:"The live game",detail:"The Phaser runtime handles real-time gameplay and sits within the larger application experience."},
- {name:"Game core",tag:"03 / Shared rules",title:"One common language",detail:"Shared TypeScript contracts and the game-core package help keep the web application and API aligned."},
- {name:"Persistence",tag:"04 / Player state",title:"A game that remembers",detail:"Player accounts and saved progression extend the experience beyond an individual session. Node.js and Supabase are part of the documented stack."}
+ {name:"React",tag:"Interface",title:"The player’s world",detail:"Player selection, practice setup, profiles and tournament navigation are part of the React application."},
+ {name:"Phaser",tag:"Runtime",title:"The live game",detail:"The Phaser runtime handles real-time gameplay and sits within the larger application experience."},
+ {name:"Game core",tag:"Shared rules",title:"One common language",detail:"Shared TypeScript contracts and the game-core package help keep the web application and API aligned."},
+ {name:"Persistence",tag:"Player state",title:"A game that remembers",detail:"Player accounts and saved progression extend the experience beyond an individual session. Node.js and Supabase are part of the documented stack."}
 ] as const;
 function Crop({src,box,alt}:{src:string;box:readonly number[];alt:string}){
  const [x,y,w,h]=box;
@@ -96,7 +96,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
  },[]);
  return <div className={styles.experience} data-derby-redesign="between-the-lines">
   <a className="skip-link" href="#interface">Skip to the experience</a>
-  <div className={styles.mast}><a href="/#software">All software projects</a><span>02 / Portfolio / Creative engineering</span></div>
+  <div className={styles.mast}><a href="/#software">All software projects</a><span>Software case study / Creative engineering</span></div>
   <div ref={course} className={styles.course}>
    <div ref={stage} className={styles.stage} data-aerial-failed={aerialFailed} data-field-failed={fieldFailed} aria-hidden="true">
     <img className={styles.fieldPhoto} src={FIELD} width={3840} height={2161} alt="" decoding="async" loading="eager" fetchPriority="low" referrerPolicy="no-referrer" onError={()=>setFieldFailed(true)} hidden={fieldFailed}/>
@@ -110,7 +110,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
     </nav>
     <section id="opening-pitch" className={`${styles.leg} ${styles.arrival}`} aria-labelledby="case-title">
      <div className={styles.arrivalInner}>
-      <p className={styles.kicker}>Home plate / 01</p>
+      <p className={styles.kicker}>Home plate</p>
       <div className={`case-title ${styles.title}`}><h1 id="case-title"><span className="case-title-line case-title-base">{data.title}</span>{" "}<span className="case-title-line case-title-accent">{data.accent}</span></h1></div>
       <div className={styles.heroFooter}><span>Between the lines</span><p>A case study in the design and engineering of a browser baseball game.</p></div>
       <a className={styles.begin} href="#interface">Take the field</a>
@@ -120,7 +120,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
     <section id="interface" className={`${styles.leg} ${styles.first}`} aria-labelledby="interface-heading">
      <div className={styles.location}><Stamp>1B</Stamp><span>First base / The experience</span></div>
      <article className={styles.leaf} data-base="first">
-      <header className={styles.leafHead}><p className={styles.kicker}>First base / Player experience</p><span>HRD / 01</span></header>
+      <header className={styles.leafHead}><p className={styles.kicker}>First base / Player experience</p></header>
       <h2 id="interface-heading">From the field<br/>to the interface.</h2>
       <p className={styles.lead}>The game begins before the first pitch. Every session starts with a hitter, a set of rules and a ballpark.</p>
       <div className={styles.indexTabs} role="group" aria-label="Inspect original interface details">{views.map((v,i)=><button key={v.name} type="button" aria-pressed={view===i} onClick={()=>setView(i)}>{v.name}</button>)}</div>
@@ -135,7 +135,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
     <section id="architecture" className={`${styles.leg} ${styles.second}`} aria-labelledby="architecture-heading">
      <div className={styles.location}><Stamp>2B</Stamp><span>Second base / The engine</span></div>
      <article className={styles.leaf} data-base="second">
-      <header className={styles.leafHead}><p className={styles.kicker}>Second base / System design</p><span>HRD / 02</span></header>
+      <header className={styles.leafHead}><p className={styles.kicker}>Second base / System design</p></header>
       <h2 id="architecture-heading">Inside the build.</h2>
       <p className={styles.lead}>A conventional web application and a real-time game must behave like one product.</p>
       <div className={styles.book}>
@@ -152,7 +152,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
      <span id="ball-flight" className={styles.anchor}/>
      <div className={styles.location}><Stamp>3B</Stamp><span>Third base / The field</span></div>
      <article className={styles.leaf} data-base="third">
-      <header className={styles.leafHead}><p className={styles.kicker}>Third base / Baseball context</p><span>HRD / 03</span></header>
+      <header className={styles.leafHead}><p className={styles.kicker}>Third base / Baseball context</p></header>
       <h2 id="engineering-heading">Every park<br/>plays differently.</h2>
       <p className={styles.lead}>Stadium behaviour, ball flight, contact and progression are part of the same engineering challenge.</p>
       <figure className={styles.venue}><Crop src={src} box={views[3].box} alt="Oracle Park stadium settings in original game capture"/><figcaption>Oracle Park / Original practice capture</figcaption></figure>
@@ -166,7 +166,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
     <section id="project-notes" className={`${styles.leg} ${styles.returnLeg}`} aria-labelledby="notes-heading">
      <div className={styles.location}><Stamp>H</Stamp><span>Home again / Beyond practice</span></div>
      <article className={styles.leaf} data-base="return">
-      <header className={styles.leafHead}><p className={styles.kicker}>Home again / Progression</p><span>HRD / 04</span></header>
+      <header className={styles.leafHead}><p className={styles.kicker}>Home again / Progression</p></header>
       <h2 id="notes-heading">The last swing<br/>isn't the end.</h2>
       <p className={styles.lead}>Player accounts, tournaments and saved progression connect one session to the next.</p>
       <div id="overview" className={styles.projectNotes}><p>{data.intro}</p><p>{data.outcome}</p><dl><div><dt>Role</dt><dd>{data.role}</dd></div><div><dt>Scope</dt><dd>{data.scope}</dd></div><div><dt>Stack</dt><dd>{data.stack.join(" / ")}</dd></div></dl></div>
@@ -178,7 +178,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
   <section ref={closing} className={styles.closing} aria-labelledby="next-heading" data-derby-handoff="field-to-shared">
    <div className={styles.handoffField} aria-hidden="true" style={{backgroundImage:`url("${FIELD}")`}}/>
    <div className={styles.handoffPaper} aria-hidden="true"/>
-   <div className={styles.handoffCopy}><p className={styles.kicker}>Next case study / 03</p><h2 id="next-heading">From competition<br/>to connection.</h2><p>One game ends. A shared experience begins.</p><a href={nextHref} data-analytics-event="case_study_open" data-analytics-label={data.nextLabel}>{data.nextLabel}</a></div>
+   <div className={styles.handoffCopy}><p className={styles.kicker}>Next case study</p><h2 id="next-heading">From competition<br/>to connection.</h2><p>One game ends. A shared experience begins.</p><a href={nextHref} data-analytics-event="case_study_open" data-analytics-label={data.nextLabel}>{data.nextLabel}</a></div>
    <figure className={styles.handoffDevices}>
     <div className={deviceStyles.deviceSpace+" "+styles.handoffSpace} aria-hidden="true">
      {(["warm","cool"] as const).map(side=>(
