@@ -231,3 +231,16 @@ test("links to the complete Boomer Automation design library outside the reel",a
   assert.match(library,/data-analytics-event="concept_visit"/);
   assert.doesNotMatch(library,/[←→↑↓↗↘↖↙]/u);
 });
+
+
+test("software route index is integrated into the film-gate paper and does not depend on scene visibility",async()=>{
+ const [home,source,css]=await Promise.all([readFile(path.join(out,"index.html"),"utf8"),readFile(path.join(root,"app/SoftwareHandoff.tsx"),"utf8"),readFile(path.join(root,"app/globals.css"),"utf8")]);
+ const paper=home.match(/<div class="handoff-paper">[\s\S]*?<nav class="software-route-index"[^>]*>[\s\S]*?<\/nav><\/div>/)?.[0];
+ assert.ok(paper,"index belongs inside handoff-paper");
+ for(const slug of ["boomer-automation-crm","home-run-derby","collaborative-pwa","top-set"])assert.ok(paper.includes('href="/work/'+slug+'/"'),slug);
+ assert.equal((home.match(/class="software-route-index"/g)||[]).length,1);
+ assert.match(source,/data-analytics-event="case_study_open"/);
+ assert.match(css,/\.software-handoff:focus-within \.gate-top/);
+ assert.match(css,/\.software-handoff:focus-within \.gate-bottom/);
+ assert.match(css,/\.software-handoff\[data-motion=true\]\{height:auto;padding-bottom:38svh\}/);
+});

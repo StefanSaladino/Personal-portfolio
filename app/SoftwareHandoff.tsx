@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { handoffFrame } from "./handoff-motion.mjs";
+import { cases } from "./projects";
 
 export default function SoftwareHandoff() {
   const track = useRef<HTMLDivElement>(null);
@@ -77,8 +78,12 @@ export default function SoftwareHandoff() {
           <div className="chapter-lead">
             <p className="eyebrow">Behind the interfaces</p>
             <h2 id="software-title">The work beneath<br />the surface<span>.</span></h2>
-            <p>Design is only the part you see. These are the products, rules and systems I build to make the experience work.</p>
+            <p>Design is only the part you see. Explore the products, rules and systems behind the experience.</p>
           </div>
+          <nav className="software-route-index" aria-label="Direct links to software case studies">
+            <p>Case studies</p>
+            <ul>{cases.map(([name, , slug]) => <li key={slug}><a href={`/work/${slug}/`} data-analytics-event="case_study_open" data-analytics-label={name}>{name}</a></li>)}</ul>
+          </nav>
         </div>
         <div className="handoff-gate gate-top" aria-hidden="true"><span className="gate-perforations" /></div>
         <div className="handoff-gate gate-bottom" aria-hidden="true"><span className="gate-perforations" /></div>

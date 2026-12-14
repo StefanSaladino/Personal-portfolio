@@ -6,7 +6,6 @@ import Showcase from "./Showcase";
 import SoftwareHandoff from "./SoftwareHandoff";
 import CrmScene from "./CrmScene";
 import AboutChapter from "./AboutChapter";
-import { cases } from "./projects";
 import { Mark } from "./Icons";
 import "./case-navigation.css";
 
@@ -47,12 +46,7 @@ export default function Home() {
         </aside>
         <section id="software" tabIndex={-1} className="software editorial-software" aria-labelledby="software-title">
           <SoftwareHandoff />
-          <nav className="software-route-index" aria-label="Direct links to software case studies">
-            <p>Explore the case studies</p>
-            <ul>{cases.map(([name, , slug]) => <li key={slug}><a href={`/work/${slug}/`} data-analytics-event="case_study_open" data-analytics-label={name}>{name}</a></li>)}</ul>
-          </nav>
           <CrmScene />
-
         </section>
         <AboutChapter />
         <section className="contact" id="contact" tabIndex={-1} aria-labelledby="contact-heading">

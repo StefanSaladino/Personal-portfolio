@@ -15,14 +15,15 @@ test("native dialogs have synchronized controls and meaningful entry focus",asyn
  assert.match(showcase,/intro\.inert = pastIntro && !intro\.contains\(focused\)/);
 });
 test("skip targets and permanent software routes do not depend on animation",async()=>{
- const [home,caseStudy,derby,primitives,resume]=await Promise.all(["app/page.tsx","app/work/CaseStudy.tsx","app/work/DerbyExperience.tsx","app/work/CaseStudyPrimitives.tsx","app/resume/page.tsx"].map(read));
+ const [home,caseStudy,derby,primitives,resume,handoff]=await Promise.all(["app/page.tsx","app/work/CaseStudy.tsx","app/work/DerbyExperience.tsx","app/work/CaseStudyPrimitives.tsx","app/resume/page.tsx","app/SoftwareHandoff.tsx"].map(read));
  assert.ok(caseStudy.lastIndexOf('className="skip-link"')<caseStudy.lastIndexOf("<SiteHeader />"));
  assert.doesNotMatch(derby,/className="skip-link"/);
  assert.match(derby,/id="interface" tabIndex=\{-1\}/);
  assert.match(primitives,/tabIndex=\{id \? -1 : undefined\}/);
  assert.match(resume,/id="resume-document" tabIndex=\{-1\}/);
- assert.match(home,/aria-label="Direct links to software case studies"/);
- assert.ok(home.indexOf("software-route-index")<home.indexOf("<CrmScene />"));
- assert.match(home,/cases\.map/);
+ assert.match(handoff,/aria-label="Direct links to software case studies"/);
+ assert.ok(home.indexOf("<SoftwareHandoff />")<home.indexOf("<CrmScene />"));
+ assert.match(handoff,/cases\.map/);
+ assert.doesNotMatch(home,/className="software-route-index"/);
  assert.match(home,/aria-labelledby="contact-heading"/);
 });
