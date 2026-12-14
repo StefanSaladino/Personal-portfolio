@@ -4,6 +4,8 @@ import {scrollProgress,selectScene,renderSize} from './motion.mjs';
 export function mountCinema(scenes,env=window){
  const doc=env.document,reduced=env.matchMedia("(prefers-reduced-motion: reduce)"),compact=env.matchMedia("(max-width: 760px), (max-aspect-ratio: 4/5), (max-height: 550px)");
  let alive=true,frame=null,active=-1,generation=0,adapter=null,abort=null,preloadAbort=null,failed=false,lost=false;
+ let observed=false;
+ const near=new Set();
  const disposed=new WeakSet();
  const dispose=value=>{if(value&&typeof value==="object"&&!disposed.has(value)){disposed.add(value);try{value.dispose();}catch{}}};
  const readyState=new Map();
@@ -11,7 +13,7 @@ export function mountCinema(scenes,env=window){
  const release=()=>{generation++;ready(active,false);abort?.abort();preloadAbort?.abort();abort=null;preloadAbort=null;dispose(adapter);adapter=null;active=-1;failed=false;lost=false;};
  const enabled=()=>alive&&!doc.hidden&&!reduced.matches;
  const cancel=()=>{if(frame!==null){env.cancelAnimationFrame(frame);frame=null;}};
- const request=()=>{if(enabled()&&frame===null)frame=env.requestAnimationFrame(tick);};
+ const request=(force=false)=>{if(enabled()&&frame===null&&(force===true||!observed||near.size>0||active>=0))frame=env.requestAnimationFrame(tick);};
  const report=(i,error)=>{try{scenes[i]?.onError?.(error);}catch{}};
  const fail=error=>{failed=true;ready(active,false);abort?.abort();dispose(adapter);adapter=null;report(active,error);};
  const activate=i=>{
@@ -42,9 +44,15 @@ export function mountCinema(scenes,env=window){
   s.stage.addEventListener("webglcontextlost",onLost,true);s.stage.addEventListener("webglcontextrestored",onRestored,true);ready(i,false);
   return()=>{s.stage.removeEventListener("webglcontextlost",onLost,true);s.stage.removeEventListener("webglcontextrestored",onRestored,true);};
  });
- const resize=typeof env.ResizeObserver==="function"?new env.ResizeObserver(request):null;
+ const visibility=typeof env.IntersectionObserver==="function"?new env.IntersectionObserver(entries=>{
+  observed=true;
+  for(const entry of entries){if(entry.isIntersecting)near.add(entry.target);else near.delete(entry.target);}
+  request(true);
+ },{rootMargin:"120px 0px",threshold:0}):null;
+ scenes.forEach(s=>visibility?.observe(s.track));
+ const resize=typeof env.ResizeObserver==="function"?new env.ResizeObserver(()=>request(true)):null;
  scenes.forEach(s=>{resize?.observe(s.track);resize?.observe(s.stage);});
  env.addEventListener("scroll",request,{passive:true});env.addEventListener("resize",request,{passive:true});doc.addEventListener("visibilitychange",policy);
  reduced.addEventListener("change",policy);compact.addEventListener("change",request);policy();
- return()=>{if(!alive)return;alive=false;cancel();release();resize?.disconnect();env.removeEventListener("scroll",request);env.removeEventListener("resize",request);doc.removeEventListener("visibilitychange",policy);reduced.removeEventListener("change",policy);compact.removeEventListener("change",request);handlers.forEach(fn=>fn());};
+ return()=>{if(!alive)return;alive=false;cancel();release();resize?.disconnect();visibility?.disconnect();near.clear();env.removeEventListener("scroll",request);env.removeEventListener("resize",request);doc.removeEventListener("visibilitychange",policy);reduced.removeEventListener("change",policy);compact.removeEventListener("change",request);handlers.forEach(fn=>fn());};
 }

@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages */
+import {useEntrance} from "../cinema/useEntrance";
 import {CaseSection} from "./CaseStudyPrimitives";
 import styles from "./TopSetClosing.module.css";
 
@@ -6,9 +7,10 @@ const GYM="/software-media/top-set/gym.jpg";
 
 /** A photographic bookend and a native return to the software exhibition. */
 export default function TopSetClosing({href,label}:{href:string;label:string}){
+ const entrance=useEntrance();
  return <div className={styles.sequence} data-topset-closing="r04-32">
   <CaseSection id="project-notes" className={styles.epilogue} labelledBy="notes-heading">
-   <div className={styles.frame}>
+   <div ref={entrance} className={styles.frame}>
     <div className={styles.atmosphere} aria-hidden="true">
      <img src={GYM} alt="" loading="lazy" decoding="async" onError={event=>{event.currentTarget.hidden=true;}}/>
      <div className={styles.shade}/>

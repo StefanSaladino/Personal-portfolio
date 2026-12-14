@@ -20,7 +20,9 @@ test("R04.32 bookends only Top Set and retains native return and analytics",asyn
  assert.equal((c.match(/<img /g)||[]).length,1);
  assert.match(c,/loading="lazy"/);
  assert.doesNotMatch(c,/<svg|<canvas|<video|useEffect|useState|requestAnimationFrame|scrollTo\(|preventDefault\(|https?:\/\/|[←→↑↓↗↘↖↙]/u);
- assert.match(css,/animation-timeline:--topset-end/);
+ assert.match(css,/data-entrance-played="true"/);
+ assert.doesNotMatch(css,/animation-timeline:/);
+ assert.match(c,/useEntrance\(\)/);
  assert.match(css,/prefers-reduced-motion:reduce/);
  assert.match(css,/max-width:760px/);
  assert.doesNotMatch(css,/position:sticky/);

@@ -8,7 +8,7 @@
 .finalCopy>p{color:#674e58;font-size:clamp(16px,1.4vw,22px);line-height:1.6;max-width:42ch}
 .signoff{font:400 clamp(16px,1.7vw,24px)/1.45 Georgia,serif;color:#75435b;border-top:1px solid #82506a45;padding-top:20px}
 :global(.case-study) .handoff{padding:0;background:#101012;color:#f6eee7;min-width:0}
-.frame{position:relative;isolation:isolate;overflow:hidden;min-width:0;padding:clamp(32px,5vw,76px) var(--case-gutter) clamp(18px,3vw,36px);background:#101012;view-timeline-name:--collab-close;view-timeline-axis:block}
+.frame{position:relative;isolation:isolate;overflow:hidden;min-width:0;padding:clamp(32px,5vw,76px) var(--case-gutter) clamp(18px,3vw,36px);background:#101012}
 .atmosphere,.gym,.wash{position:absolute;inset:0;pointer-events:none}
 .atmosphere{z-index:-1;background:#101012}
 .gym{opacity:.46;overflow:hidden}
@@ -30,14 +30,12 @@
 .capture img{display:block;width:100%;height:100%;object-fit:contain}
 .product figcaption{font:400 10px/1.5 var(--mono);text-align:center;color:#ded0c9;max-width:35ch}
 .credits{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;border-top:1px solid #ffffff29;padding-top:14px;margin-top:clamp(18px,3vw,42px);color:#c6b8b0;font-size:10px}
-@supports(animation-timeline:--collab-close){
- @media(prefers-reduced-motion:no-preference) and (min-width:761px) and (min-height:551px){
-  .gym{animation:arrival linear both;animation-timeline:--collab-close;animation-range:entry 0% entry 85%}
-  .capture{animation:workoutArrival linear both;animation-timeline:--collab-close;animation-range:entry 5% entry 90%}
- }
+@media(prefers-reduced-motion:no-preference) and (min-width:761px) and (min-height:551px) and (min-aspect-ratio:4/5){
+ .frame[data-entrance-played="true"] .gym{animation:arrival 900ms var(--ease) both}
+ .frame[data-entrance-played="true"] .capture{animation:workoutArrival 760ms var(--ease) both}
 }
 @keyframes arrival{from{opacity:.12;transform:scale(1.065)}to{opacity:.46;transform:scale(1)}}
-@keyframes workoutArrival{from{opacity:.65;transform:translateY(48px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes workoutArrival{from{opacity:.85;transform:translateY(24px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:760px),(max-aspect-ratio:4/5){
  .finalCopy,.stage{grid-template-columns:minmax(0,1fr)}
  .stage{min-height:0;gap:clamp(24px,6vw,44px)}

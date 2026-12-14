@@ -16,7 +16,9 @@ test("R04.24 replaces only the Collaborative closing and retains genuine media a
  assert.match(c,/currentTarget.hidden=true/);
  assert.equal((c.match(/loading="lazy"/g)||[]).length,2);
  assert.doesNotMatch(c,/<svg|<canvas|<video|useEffect|useState|requestAnimationFrame|scrollTo\(|preventDefault\(|https?:\/\/|[←→↑↓↗↘↖↙]/u);
- assert.match(css,/animation-timeline:--collab-close/);
+ assert.match(css,/data-entrance-played="true"/);
+ assert.doesNotMatch(css,/animation-timeline:/);
+ assert.match(c,/useEntrance\(\)/);
  assert.match(css,/prefers-reduced-motion:reduce/);
  assert.match(css,/max-width:760px/);
  assert.doesNotMatch(css,/position:sticky/);

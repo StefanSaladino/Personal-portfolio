@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Mark } from "./Icons";
+import { mountInteractionMode } from "./interaction-mode.mjs";
 import styles from "./SiteHeader.module.css";
 
 const links = [
@@ -13,6 +14,7 @@ export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const nav = useRef<HTMLDialogElement>(null);
   useEffect(() => {
+    const unmountInteractionMode = mountInteractionMode(document);
     let previous: boolean | undefined;
     const scroll = () => {
       const next = scrollY > 55;
@@ -26,6 +28,7 @@ export default function SiteHeader() {
     window.addEventListener("scroll", scroll, { passive: true });
     desktop.addEventListener("change", dismiss);
     return () => {
+      unmountInteractionMode();
       window.removeEventListener("scroll", scroll);
       desktop.removeEventListener("change", dismiss);
     };

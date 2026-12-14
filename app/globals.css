@@ -73,6 +73,12 @@ button {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
+/* R05.02: suppress touch overlays and pointer-origin focus rectangles, not keyboard focus. */
+summary, video, [tabindex] { -webkit-tap-highlight-color: transparent; }
+html[data-input-modality="pointer"] :focus:not(input, textarea, select, [contenteditable="true"], .skip-link) {
+  outline: none !important;
+}
+
 img,
 svg {
   display: block;

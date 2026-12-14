@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-img-element */
+import {useEntrance} from "../cinema/useEntrance";
 import { CaseSection } from "./CaseStudyPrimitives";
 import styles from "./CollabClosing.module.css";
 
@@ -7,6 +8,7 @@ const GYM = "/software-media/top-set/gym.jpg";
 
 /** The outgoing story and incoming project share a normal-flow editorial transition. */
 export default function CollabClosing({href,label}:{href:string;label:string}) {
+  const entrance=useEntrance();
   return <div className={styles.sequence} data-collab-closing="r04-24">
     <CaseSection id="project-notes" className={styles.epilogue} labelledBy="notes-heading">
       <div className={styles.edition}><span>Closing notes / Collaborative PWA</span><span>Product design · Engineering</span></div>
@@ -18,7 +20,7 @@ export default function CollabClosing({href,label}:{href:string;label:string}) {
     </CaseSection>
 
     <CaseSection className={styles.handoff} labelledBy="next-heading">
-      <div className={styles.frame} data-topset-handoff="r04-24">
+      <div ref={entrance} className={styles.frame} data-topset-handoff="r04-24">
         <div className={styles.atmosphere} aria-hidden="true">
           <div className={styles.gym}>
             <img src={GYM} alt="" loading="lazy" decoding="async" onError={event=>{event.currentTarget.hidden=true;}}/>
