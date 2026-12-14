@@ -5,6 +5,7 @@ import SiteHeader from "./SiteHeader";
 import Showcase from "./Showcase";
 import SoftwareHandoff from "./SoftwareHandoff";
 import CrmScene from "./CrmScene";
+import AboutChapter from "./AboutChapter";
 import { cases } from "./projects";
 import { Mark } from "./Icons";
 import "./case-navigation.css";
@@ -53,22 +54,7 @@ export default function Home() {
           <CrmScene />
 
         </section>
-        <section className="about editorial-about" id="about" tabIndex={-1} aria-labelledby="about-title">
-          <div className="about-credit">
-            <p className="eyebrow">The person behind the work</p>
-            <p className="about-name">Stefan Saladino</p>
-            <p className="about-location">Maple, Ontario</p>
-          </div>
-          <div className="bio">
-            <h2 id="about-title">I like to see things through<span>.</span></h2>
-            <p className="about-intro">I’m a full-stack developer and the founder of <a href="https://boomerautomation.com/" target="_blank" rel="noreferrer" data-analytics-event="client_site_visit" data-analytics-label="Boomer Automation">Boomer Automation</a>.</p>
-            <div id="capabilities">
-              <p>Before software, I led insulation crews. You learn pretty quickly on a job site that the person who draws up the plan should be around when it’s time to build it.</p>
-              <p>That’s how I work today. I design the interface, write the code on both sides of the screen and stay involved after launch. My usual tools are TypeScript, React, Node.js and PostgreSQL.</p>
-            </div>
-            <a className="action" href="/resume">View résumé</a>
-          </div>
-        </section>
+        <AboutChapter />
         <section className="contact" id="contact" tabIndex={-1} aria-labelledby="contact-heading">
           <div className="end-film" aria-hidden="true" />
           <p className="eyebrow">Get in touch</p>
