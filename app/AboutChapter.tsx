@@ -49,7 +49,7 @@ export default function AboutChapter(){
   <div id="capabilities" tabIndex={-1} className={styles.story}>
    <div className={`about-credit ${styles.storyLead}`}>
     <p className={styles.label}>From the trades to technology</p>
-    <h3>I've always liked<br/>building things<span className={styles.dot}>.</span></h3>
+    <h3>I've always liked<br/> building things<span className={styles.dot}>.</span></h3>
    </div>
    <div className={styles.storyBody}>
     <p>Before software, I led insulation crews. The trades taught me to take ownership of the work, solve problems as they arise and see a job through to the end.</p>

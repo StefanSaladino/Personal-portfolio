@@ -23,6 +23,8 @@ test("about preserves navigation, authentic narrative and uncropped portrait com
  assert.match(css,/portraitArrival 1050ms/);
  assert.match(css,/prefers-reduced-motion:reduce/);
  assert.match(css,/grid-template-areas:"portrait" "intro"/);
+ assert.match(c,/liked<br\/> building things/);
+ assert.match(css,/min-width:641px\) and \(max-height:550px\)/);
  assert.match(c,/IntersectionObserver/);
  assert.match(c,/observer\.disconnect\(\)/);
  assert.doesNotMatch(c,/requestAnimationFrame|addEventListener\("scroll"/);

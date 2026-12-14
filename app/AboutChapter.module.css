@@ -51,3 +51,15 @@
 @media(max-width:400px){.introduction{padding-bottom:30px;gap:20px}.identity h2{font-size:clamp(52px,15vw,68px)}.role{font-size:21px}.story h3{font-size:35px}.introFoot{padding-top:14px}}
 @media(max-height:550px) and (orientation:landscape) and (min-width:901px){.introduction{padding-block:24px;gap:16px}.identity h2{font-size:clamp(54px,7vw,88px)}.identity{padding-block:0}}
 @media(prefers-reduced-motion:reduce){.identity,.portrait,.introFoot{animation:none}}
+
+/* Short landscape phones: preserve the complete portrait without a tall stacked runway. */
+@media(min-width:641px) and (max-height:550px) and (orientation:landscape){
+ .opening{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-areas:"intro portrait"}
+ .portrait{width:100%;max-width:none;justify-self:stretch}
+ .introduction{padding:22px clamp(20px,3vw,42px) 24px var(--edge);gap:16px}
+ .identity{padding-block:0;gap:12px}
+ .identity h2{font-size:clamp(46px,7vw,88px)}
+ .role{font-size:clamp(18px,2.2vw,24px)}
+ .introFoot{padding-top:12px;gap:4px}
+ .introFoot p{font-size:15px}
+}
