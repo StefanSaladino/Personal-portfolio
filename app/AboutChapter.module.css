@@ -1,65 +1,82 @@
-/* R05.05D — a photographic editorial spread, not another project card.
-   The original image is displayed at its full 3:4 aspect, with no pixel treatment. */
-:global(.editorial-about).chapter{display:block;min-width:0;padding:0;background:#151515;color:var(--paper);isolation:isolate}
-.opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.88fr);grid-template-areas:"intro portrait";align-items:stretch;min-width:0;border-top:1px solid #ffffff26}
-.introduction{grid-area:intro;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(20px,3vw,50px);min-width:0;padding:clamp(28px,4.5vw,76px) clamp(24px,4vw,70px) clamp(28px,4vw,64px) var(--edge);background:#171717}
+/* R05.05E — closing montage, match cut to identity, narrative title sequence.
+   Real existing project stills only. The original portrait is never cropped or filtered. */
+:global(.editorial-about).chapter{display:block;min-width:0;padding:0;background:#101010;color:var(--paper);isolation:isolate}
+.opening{position:relative;isolation:isolate;overflow:hidden;min-width:0;padding:clamp(24px,3.6vw,62px) var(--edge) clamp(24px,3.6vw,62px);display:grid;gap:clamp(20px,2.7vw,44px);background:#101010;border-top:1px solid #ffffff20}
 .edition{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding-bottom:12px;border-bottom:1px solid #ffffff36;color:#c9c4bb;font:500 11px/1.5 var(--mono);letter-spacing:.065em;text-transform:uppercase}
-.identity{display:grid;align-content:center;justify-items:start;gap:clamp(16px,2.4vw,34px);min-width:0;padding-block:clamp(8px,1.8vw,30px)}
+.frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.84fr);grid-template-areas:"identity portrait";align-items:center;gap:clamp(26px,6vw,108px);min-width:0;min-height:clamp(360px,58svh,720px)}
+.identity{grid-area:identity;display:grid;align-content:center;justify-items:start;gap:clamp(16px,2.4vw,36px);min-width:0;position:relative}
 .preTitle,.label{font:500 11px/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase;color:#ff9c80}
-.identity h2{font-size:clamp(60px,8.15vw,148px);font-weight:550;line-height:.83;letter-spacing:-.077em;margin:0;max-width:100%;min-width:0}
+.identity h2{font-size:clamp(58px,8vw,146px);font-weight:550;line-height:.87;letter-spacing:-.073em;margin:0;max-width:100%;min-width:0}
 .identity h2>span{display:block;overflow-wrap:anywhere}
 .dot{color:var(--accent)}
-.role{color:#f1ede5;font-size:clamp(20px,2vw,34px);letter-spacing:-.035em;line-height:1.22}
+.role{color:#f1ede5;font-size:clamp(20px,2.05vw,34px);letter-spacing:-.035em;line-height:1.24}
 .role a{display:inline;text-decoration:underline;text-decoration-color:#f1ede578;text-underline-offset:5px}
-.introFoot{display:grid;gap:12px;border-top:1px solid #ffffff36;padding-top:18px;justify-items:start}
-.introFoot p{font-size:clamp(16px,1.3vw,21px);line-height:1.55;color:#c9c4bb;max-width:39ch}
+.portrait{grid-area:portrait;justify-self:center;align-self:center;min-width:0;margin:0;width:min(100%,calc(69svh * .75),620px)}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+.introFoot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;border-top:1px solid #ffffff36;padding-top:14px}
+.introFoot p{font-size:clamp(16px,1.3vw,21px);line-height:1.55;color:#c9c4bb;max-width:55ch}
 .resume,.storyLinks a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.4;text-decoration:underline;text-underline-offset:5px;font-weight:550}
 .chapter a:hover{color:#ff9c80}
 .chapter a:focus-visible{outline:2px solid #ff9c80;outline-offset:4px}
-.portrait{grid-area:portrait;align-self:center;min-width:0;margin:0;width:100%;background:#171717}
-.portrait img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
-.opening[data-portrait-unavailable="true"]{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro"}
-.opening[data-portrait-unavailable="true"] .introduction{padding-right:var(--edge);min-height:clamp(440px,65svh,720px)}
-.opening[data-portrait-unavailable="true"] .identity h2{font-size:clamp(60px,10vw,148px)}
-:global(.editorial-about) .story:global(#capabilities){display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,7vw,124px);align-items:start;padding:clamp(48px,7vw,110px) var(--edge);margin:0;max-width:none;min-width:0;background:#eae5dc;color:#201d19;border-top:1px solid #201d1924}
-:global(.about-credit).storyLead{display:grid;gap:18px;border:0;padding:0;min-width:0}
+.opening[data-portrait-unavailable="true"] .frame{grid-template-columns:minmax(0,1fr);grid-template-areas:"identity"}
+/* The film itself is a temporary, noninteractive overlay. It is absent from the
+   accessibility tree and hidden at rest, including the no-JS fallback. */
+.montage{position:absolute;inset:0;z-index:3;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));pointer-events:none;visibility:hidden;overflow:hidden}
+.shot{position:relative;min-height:0;overflow:hidden;background:#101010}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 47%}
+:global(.editorial-about) .story:global(#capabilities){display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:clamp(30px,7vw,128px);align-items:start;padding:clamp(58px,9vw,150px) var(--edge);margin:0;max-width:none;min-width:0;background:#eae5dc;color:#201d19;border-top:1px solid #201d1924}
+:global(.about-credit).storyLead{display:grid;gap:20px;border:0;padding:0;min-width:0}
 .story .label{color:#79442e}
-.story h3{font-size:clamp(34px,4.6vw,80px);font-weight:540;line-height:.97;letter-spacing:-.064em;overflow-wrap:anywhere}
+.story h3{font-size:clamp(42px,5.5vw,96px);font-weight:540;line-height:.98;letter-spacing:-.065em;overflow-wrap:anywhere;margin:0}
+.story h3>span{display:block}
+.story h3>span+span{margin-top:.15em}
 .story .dot{color:#b84022}
-.storyBody{display:grid;gap:clamp(14px,1.7vw,26px);min-width:0}
-.storyBody p{font-size:clamp(16px,1.4vw,22px);line-height:1.62;color:#4a423a;max-width:59ch}
-.storyLinks{display:flex;flex-wrap:wrap;gap:4px 24px;border-top:1px solid #201d1938;padding-top:12px}
+.storyBody{display:grid;gap:clamp(16px,2.4vw,35px);min-width:0}
+.passage{display:grid;gap:10px;padding-top:15px;border-top:1px solid #201d1938}
+.passage p:not(.label){font-size:clamp(17px,1.4vw,22px);line-height:1.6;color:#4a423a;max-width:59ch}
+.storyLinks{display:flex;flex-wrap:wrap;gap:4px 24px}
 .story a:hover{color:#a13a21}
 .story a:focus-visible{outline-color:#a13a21}
 @media(prefers-reduced-motion:no-preference) and (min-height:551px){
- .opening[data-arrived="true"] .portrait{animation:portraitArrival 1050ms var(--ease) both}
- .opening[data-arrived="true"] .identity{animation:typeArrival 850ms var(--ease) 100ms both}
- .opening[data-arrived="true"] .introFoot{animation:typeArrival 720ms var(--ease) 180ms both}
+ .opening[data-cue="playing"] .montage{animation:montageLife 2350ms step-end both}
+ .opening[data-cue="playing"] .shot[data-shot="0"]{animation:cutLeft 1580ms var(--ease) 260ms both}
+ .opening[data-cue="playing"] .shot[data-shot="1"]{animation:cutRight 1660ms var(--ease) 440ms both}
+ .opening[data-cue="playing"] .shot[data-shot="2"]{animation:cutLeft 1730ms var(--ease) 590ms both}
+ .opening[data-cue="playing"] .portrait{animation:portraitResolve 1850ms var(--ease) 300ms both}
+ .opening[data-cue="playing"] .identity h2>span:first-child{animation:creditIn 1150ms var(--ease) 800ms both}
+ .opening[data-cue="playing"] .identity h2>span:nth-child(2){animation:creditIn 1150ms var(--ease) 980ms both}
+ .opening[data-cue="playing"] .identity .role{animation:creditIn 900ms var(--ease) 1300ms both}
+ .story[data-cue="playing"] .storyLead h3>span:first-child{animation:statementIn 850ms var(--ease) both}
+ .story[data-cue="playing"] .storyLead h3>span:nth-child(2){animation:statementIn 850ms var(--ease) 200ms both}
+ .story[data-cue="playing"] .passage{animation:statementIn 780ms var(--ease) 120ms both}
+ .story[data-cue="playing"] .passage:nth-child(2){animation-delay:220ms}
+ .story[data-cue="playing"] .passage:nth-child(3){animation-delay:320ms}
 }
-@keyframes portraitArrival{from{clip-path:inset(0 0 18% 0);transform:translateY(10px)}to{clip-path:inset(0);transform:none}}
-@keyframes typeArrival{from{opacity:.78;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes montageLife{from{visibility:visible}to{visibility:hidden}}
+@keyframes cutLeft{0%{transform:translateX(0)}25%{transform:translateX(0)}100%{transform:translateX(-105%)}}
+@keyframes cutRight{0%{transform:translateX(0)}25%{transform:translateX(0)}100%{transform:translateX(105%)}}
+@keyframes portraitResolve{from{transform:translateY(22px) scale(.87)}to{transform:none}}
+@keyframes creditIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes statementIn{from{opacity:.35;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* Focus immediately restores the final frame, including links under the montage. */
+.opening:focus-within .montage{display:none}
 @media(max-width:900px),(max-aspect-ratio:4/5){
- .opening{grid-template-columns:minmax(0,1fr);grid-template-areas:"portrait" "intro"}
- .portrait{width:100%;max-width:680px;justify-self:center}
- .introduction{padding:24px var(--edge) 38px;gap:24px}
- .identity{padding-block:0;gap:16px}
- .identity h2{font-size:clamp(56px,14vw,112px)}
+ .opening{padding:24px var(--edge) 30px;gap:24px}
+ .frame{grid-template-columns:minmax(0,1fr);grid-template-areas:"portrait" "identity";min-height:0;gap:26px}
+ .portrait{width:min(100%,calc(64svh * .75),520px)}
+ .identity{gap:15px}
+ .identity h2{font-size:clamp(55px,14.5vw,110px)}
  .edition{font-size:10px}
- :global(.editorial-about) .story:global(#capabilities){grid-template-columns:minmax(0,1fr);gap:22px;padding-block:38px 44px}
- .story h3 br{display:none}
+ .introFoot{padding-top:12px}
+ :global(.editorial-about) .story:global(#capabilities){grid-template-columns:minmax(0,1fr);gap:30px;padding-block:46px 50px}
+ .story h3{font-size:clamp(40px,10vw,74px)}
+ .shot img{object-position:center}
 }
-@media(max-width:400px){.introduction{padding-bottom:30px;gap:20px}.identity h2{font-size:clamp(52px,15vw,68px)}.role{font-size:21px}.story h3{font-size:35px}.introFoot{padding-top:14px}}
-@media(max-height:550px) and (orientation:landscape) and (min-width:901px){.introduction{padding-block:24px;gap:16px}.identity h2{font-size:clamp(54px,7vw,88px)}.identity{padding-block:0}}
-@media(prefers-reduced-motion:reduce){.identity,.portrait,.introFoot{animation:none}}
-
-/* Short landscape phones: preserve the complete portrait without a tall stacked runway. */
+@media(max-width:400px){.identity h2{font-size:clamp(50px,15vw,67px)}.role{font-size:21px}.story h3{font-size:clamp(36px,10.4vw,44px)}}
 @media(min-width:641px) and (max-height:550px) and (orientation:landscape){
- .opening{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-areas:"intro portrait"}
- .portrait{width:100%;max-width:none;justify-self:stretch}
- .introduction{padding:22px clamp(20px,3vw,42px) 24px var(--edge);gap:16px}
- .identity{padding-block:0;gap:12px}
+ .frame{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-areas:"identity portrait";min-height:0;gap:24px}
+ .portrait{width:min(100%,calc(84svh * .75));max-width:none}
  .identity h2{font-size:clamp(46px,7vw,88px)}
  .role{font-size:clamp(18px,2.2vw,24px)}
- .introFoot{padding-top:12px;gap:4px}
- .introFoot p{font-size:15px}
 }
+@media(prefers-reduced-motion:reduce),(max-height:550px){.montage{display:none}.identity,.identity h2>span,.portrait,.storyLead h3>span,.passage{animation:none!important}}
