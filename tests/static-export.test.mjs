@@ -233,14 +233,16 @@ test("links to the complete Boomer Automation design library outside the reel",a
 });
 
 
-test("software route index is integrated into the film-gate paper and does not depend on scene visibility",async()=>{
+test("software routes remain accessible through a native disclosure inside the film gate",async()=>{
  const [home,source,css]=await Promise.all([readFile(path.join(out,"index.html"),"utf8"),readFile(path.join(root,"app/SoftwareHandoff.tsx"),"utf8"),readFile(path.join(root,"app/globals.css"),"utf8")]);
- const paper=home.match(/<div class="handoff-paper">[\s\S]*?<nav class="software-route-index"[^>]*>[\s\S]*?<\/nav><\/div>/)?.[0];
- assert.ok(paper,"index belongs inside handoff-paper");
- for(const slug of ["boomer-automation-crm","home-run-derby","collaborative-pwa","top-set"])assert.ok(paper.includes('href="/work/'+slug+'/"'),slug);
+ const disclosure=home.match(/<details class="software-route-disclosure"[^>]*>[\s\S]*?<\/details>/)?.[0];
+ assert.ok(disclosure);
+ assert.match(disclosure,/<summary>Browse case studies/);
+ assert.doesNotMatch(disclosure,/<details[^>]*\sopen(?:[=>\s])/);
+ for(const slug of ["boomer-automation-crm","home-run-derby","collaborative-pwa","top-set"])assert.ok(disclosure.includes('href="/work/'+slug+'/"'),slug);
  assert.equal((home.match(/class="software-route-index"/g)||[]).length,1);
  assert.match(source,/data-analytics-event="case_study_open"/);
  assert.match(css,/\.software-handoff:focus-within \.gate-top/);
- assert.match(css,/\.software-handoff:focus-within \.gate-bottom/);
+ assert.match(css,/\.software-handoff:has\(\.software-route-disclosure\[open\]\)/);
  assert.match(css,/\.software-handoff\[data-motion=true\]\{height:auto;padding-bottom:38svh\}/);
 });

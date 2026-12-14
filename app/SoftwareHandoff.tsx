@@ -80,10 +80,12 @@ export default function SoftwareHandoff() {
             <h2 id="software-title">The work beneath<br />the surface<span>.</span></h2>
             <p>Design is only the part you see. Explore the products, rules and systems behind the experience.</p>
           </div>
-          <nav className="software-route-index" aria-label="Direct links to software case studies">
-            <p>Case studies</p>
+          <details className="software-route-disclosure">
+            <summary>Browse case studies <span aria-hidden="true" className="route-toggle"></span></summary>
+            <nav className="software-route-index" aria-label="Direct links to software case studies">
             <ul>{cases.map(([name, , slug]) => <li key={slug}><a href={`/work/${slug}/`} data-analytics-event="case_study_open" data-analytics-label={name}>{name}</a></li>)}</ul>
-          </nav>
+            </nav>
+          </details>
         </div>
         <div className="handoff-gate gate-top" aria-hidden="true"><span className="gate-perforations" /></div>
         <div className="handoff-gate gate-bottom" aria-hidden="true"><span className="gate-perforations" /></div>

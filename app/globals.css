@@ -1627,30 +1627,31 @@ footer a:first-child svg {
 /* The skip destination is focusable, but not added to sequential Tab order. */
 .skip-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
-/* R05.05B — the project index belongs to the film-gate title sequence, not a separate panel. */
-.handoff-paper{align-content:center;align-items:start;gap:clamp(22px,3.5vw,54px);padding-block:clamp(40px,5vw,78px);min-height:clamp(370px,58svh,700px)}
+/* R05.05C — one small native disclosure replaces the exposed project list. */
+.handoff-paper{align-content:center;align-items:start;gap:clamp(18px,2.8vw,38px);padding-block:clamp(40px,5vw,78px);min-height:clamp(370px,58svh,700px)}
 .handoff-paper .chapter-lead{gap:clamp(16px,2vw,30px) 5vw}
-.handoff-paper .software-route-index{position:relative;display:grid;grid-template-columns:minmax(115px,.24fr) minmax(0,1fr);align-items:baseline;gap:8px 24px;padding:clamp(12px,1.4vw,22px) 0 0;border-top:1px solid #201d1940;color:var(--ink);min-width:0}
-.software-route-index>p{font:500 11px/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase;color:#5c554d}
-.software-route-index ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px clamp(12px,2vw,34px);list-style:none;margin:0;padding:0;min-width:0}
+.software-route-disclosure{position:relative;justify-self:start;min-width:0;max-width:100%;color:var(--ink)}
+.software-route-disclosure[open]{width:100%}
+.software-route-disclosure summary{display:inline-flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-size:15px;font-weight:550;list-style:none;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#201d1980}
+.software-route-disclosure summary::-webkit-details-marker{display:none}
+.route-toggle{position:relative;width:12px;height:12px;flex:none}
+.route-toggle::before,.route-toggle::after{content:"";position:absolute;inset:5px 0 auto;height:1px;background:currentColor}
+.route-toggle::after{transform:rotate(90deg)}
+.software-route-disclosure[open] .route-toggle::after{transform:none}
+.software-route-index ul{display:flex;flex-wrap:wrap;gap:0 clamp(14px,2.5vw,35px);list-style:none;margin:0;padding:8px 0 0;min-width:0}
 .software-route-index li{min-width:0}
-.software-route-index a{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(14px,1.05vw,17px);line-height:1.35;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#201d1966;overflow-wrap:anywhere}
-.software-route-index a:hover,.software-route-index a:focus-visible{color:#a9361d;text-decoration-color:currentColor}
-.software-route-index a:focus-visible{outline:2px solid #a9361d;outline-offset:3px}
-/* A focused route is never obscured by the decorative moving gate. */
-.software-handoff:focus-within .gate-top{transform:translateY(-105%)}
-.software-handoff:focus-within .gate-bottom{transform:translateY(105%)}
+.software-route-index a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;line-height:1.35;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.software-route-index a:hover,.software-route-disclosure summary:hover{color:#a9361d}
+.software-route-index a:focus-visible,.software-route-disclosure summary:focus-visible{outline:2px solid #a9361d;outline-offset:3px}
+.software-handoff:focus-within .gate-top,.software-handoff:has(.software-route-disclosure[open]) .gate-top{transform:translateY(-105%)}
+.software-handoff:focus-within .gate-bottom,.software-handoff:has(.software-route-disclosure[open]) .gate-bottom{transform:translateY(105%)}
 .software-handoff:focus-within .chapter-lead{transform:none}
 @media(min-width:761px) and (min-aspect-ratio:4/5) and (min-height:551px) and (prefers-reduced-motion:no-preference){
  .software-handoff[data-motion=true]{height:auto;padding-bottom:38svh}
 }
-@media(max-width:1050px){.software-route-index ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px),(max-aspect-ratio:4/5),(max-height:550px){
- .handoff-paper{min-height:0;padding-block:clamp(38px,7vw,58px) clamp(26px,5vw,40px);gap:26px}
- .handoff-paper .chapter-lead{gap:16px;grid-template-columns:minmax(0,1fr)}
+ .handoff-paper{min-height:0;padding-block:clamp(32px,6vw,48px) clamp(22px,4vw,32px);gap:12px}
+ .handoff-paper .chapter-lead{gap:14px;grid-template-columns:minmax(0,1fr)}
  .handoff-paper .chapter-lead>p:last-child{max-width:36ch}
- .handoff-paper .software-route-index{grid-template-columns:minmax(0,1fr);gap:6px;padding-top:15px}
- .software-route-index ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
- .software-route-index a{font-size:14px}
+ .software-route-index ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
 }
-@media(max-width:360px){.software-route-index ul{gap:0 10px}.software-route-index a{font-size:13px}}
