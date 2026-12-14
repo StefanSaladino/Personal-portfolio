@@ -25,10 +25,8 @@ test("about preserves navigation, authentic narrative and uncropped portrait com
  assert.doesNotMatch(css,/filter\s*:|object-fit:cover|animation-timeline|position:sticky/);
  assert.doesNotMatch(c,/stefan-saladino\.jpg|contemplative_coastal_sunset_portrait/);
 });
-test("supplied JPEG must match the original bytes when added",async t=>{
- let bytes;
- try{bytes=await readFile(new URL("../public/work-media/about-portrait.jpeg",import.meta.url));}
- catch(e){if(e.code==="ENOENT"){t.skip("Original photograph still needs to be uploaded — release blocker");return;}throw e;}
+test("supplied JPEG must be present and match the original bytes",async()=>{
+ const bytes=await readFile(new URL("../public/work-media/about-portrait.jpeg",import.meta.url));
  assert.equal(bytes.length,267248);
  assert.equal(createHash("sha256").update(bytes).digest("hex"),"22203e7ec7596d5aa13b5e4a941eedd1b89f1e3e713cfb6f40372e67ef63c8e4");
 });

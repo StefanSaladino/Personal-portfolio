@@ -192,7 +192,7 @@ test("editorial portfolio retains case studies and eliminates directional link i
   assert.match(caseSource,/case-takeaway/);
 });
 
-test("About uses only the supplied portrait, never the homepage social card",async()=>{const home=await readFile(path.join(out,"index.html"),"utf8");const section=home.match(/<section[^>]*id="about"[\s\S]*?<\/section>/)?.[0];assert.ok(section);assert.match(section,/about-credit/);if(section.includes("/work-media/about-portrait.jpeg")){assert.match(section,/data-portrait-unavailable="false"/);}else{assert.match(section,/data-portrait-unavailable="true"/);assert.doesNotMatch(section,/<img\b/);}assert.doesNotMatch(section,/stefan-saladino\.jpg|contemplative_coastal_sunset_portrait/);});
+test("About uses only the supplied portrait, never the homepage social card",async()=>{const home=await readFile(path.join(out,"index.html"),"utf8");const section=home.match(/<section[^>]*id="about"[\s\S]*?<\/section>/)?.[0];assert.ok(section);assert.match(section,/about-credit/);assert.match(section,/\/work-media\/about-portrait\.jpeg/);assert.match(section,/data-portrait-unavailable="false"/);assert.doesNotMatch(section,/stefan-saladino\.jpg|contemplative_coastal_sunset_portrait/);});
 
 test("software handoff is reversible, accessible and separate from the opening projection", async () => {
   const home = await readFile(path.join(out,"index.html"),"utf8");
