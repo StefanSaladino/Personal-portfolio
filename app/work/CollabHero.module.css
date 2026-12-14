@@ -71,3 +71,7 @@
  .scene{padding-block:24px}
  .productStage{width:min(100%,380px)}
 }
+
+/* Bound the phone stage on compact portrait and keep captions inside the scene. */
+@media(max-width:400px){.sceneCopy h2{font-size:clamp(27px,7.4vw,34px)}.productStage{width:min(100%,360px,max(160px,calc((100svh - 250px)/1.14)))}.caption{overflow-wrap:anywhere}.edition,.endnote{overflow-wrap:anywhere}}
+@media(max-height:559px){.scene{gap:16px}.productStage{width:min(100%,310px)}.sceneCopy h2{overflow-wrap:anywhere}}

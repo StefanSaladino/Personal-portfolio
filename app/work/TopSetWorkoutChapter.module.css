@@ -1,5 +1,5 @@
 /* R04.26 — typographic training ledger, not a mock application screen. */
-:global(.case-study) .chapter{background:#111113;color:#f5f0eb;padding:clamp(42px,7vw,112px) var(--case-gutter);display:grid;gap:clamp(24px,4.5vw,70px);min-width:0}
+:global(.case-study[data-case-theme="topset"]) .chapter{background:#111113;color:#f5f0eb;padding:clamp(42px,7vw,112px) var(--case-gutter);display:grid;gap:clamp(24px,4.5vw,70px);min-width:0}
 .edition,.exhibitTop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;border-block:1px solid #ffffff30;padding:12px 0;color:#ffad82;font:500 10px/1.55 var(--mono);letter-spacing:.075em;text-transform:uppercase}
 .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(18px,4vw,64px);align-items:end}
 .intro h2{font:800 clamp(44px,7vw,114px)/.9 system-ui,sans-serif;letter-spacing:-.075em;overflow-wrap:anywhere}
@@ -42,5 +42,7 @@
 .context .label{color:#ffad82}
 .context h3{font:750 clamp(28px,3.5vw,60px)/1.02 system-ui,sans-serif;letter-spacing:-.055em}
 .foot{color:#d5c8c0;border-top:1px solid #ffffff30;padding-top:14px;font-size:13px;line-height:1.6;max-width:85ch}
-@media(max-width:760px){.intro,.ledgerHeading,.context,.receipt{grid-template-columns:minmax(0,1fr)}.receipt button{justify-self:start}.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px}.stageName{grid-column:1/-1}.adjust{margin-left:0;flex-basis:100%}.load,.repBlock{align-self:start}.options{flex:1 1 100%}.options button{flex:1 1 auto}.toolbar{align-items:flex-start}}
+@media(max-width:760px),(max-aspect-ratio:4/5){.intro,.ledgerHeading,.context,.receipt{grid-template-columns:minmax(0,1fr)}.receipt button{justify-self:start}.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px}.stageName{grid-column:1/-1}.adjust{margin-left:0;flex-basis:100%}.load,.repBlock{align-self:start}.options{flex:1 1 100%}.options button{flex:1 1 auto}.toolbar{align-items:flex-start}}
 @media(max-width:360px){.options button{flex:1 1 100%;text-align:left}.exhibit{padding:14px}.adjust button{min-width:44px}}
+
+@media(max-width:430px){.stage{grid-template-columns:minmax(0,1fr)}.stageName{grid-column:auto}.entryHeader{flex-wrap:wrap}.entryActions button{max-width:100%;overflow-wrap:anywhere}.adjust{flex-wrap:wrap}}

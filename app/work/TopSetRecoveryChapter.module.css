@@ -1,5 +1,5 @@
 /* R04.29 — interruption/recovery technical trace; no artificial app or network simulator. */
-:global(.case-study) .chapter{background:#eae4dc;color:#25211f;padding:clamp(42px,7vw,112px) var(--case-gutter);display:grid;gap:clamp(22px,4.5vw,70px);min-width:0}
+:global(.case-study[data-case-theme="topset"]) .chapter{background:#eae4dc;color:#25211f;padding:clamp(42px,7vw,112px) var(--case-gutter);display:grid;gap:clamp(22px,4.5vw,70px);min-width:0}
 .edition,.exhibitTop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;border-block:1px solid #79594350;padding:12px 0;color:#70452e;font:500 10px/1.55 var(--mono);letter-spacing:.075em;text-transform:uppercase}
 .heading{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:end;gap:clamp(18px,4vw,64px)}
 .heading h2{font:800 clamp(42px,7vw,116px)/.9 system-ui,sans-serif;letter-spacing:-.075em;overflow-wrap:anywhere}
@@ -45,5 +45,7 @@
 .notes>div{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,.8fr) minmax(0,1fr);gap:clamp(14px,3vw,48px);padding-block:clamp(20px,3vw,44px);border-top:1px solid #79594350;align-items:start}
 .notes .label{color:#70452e}
 .notes h3{font:750 clamp(26px,3vw,48px)/1.04 system-ui,sans-serif;letter-spacing:-.05em}
-@media(max-width:760px){.heading,.pathTitle,.notes>div{grid-template-columns:minmax(0,1fr)}.options button{flex:1 1 44%}.timeline li{flex:1 1 44%}.timeline button{min-height:54px}.journal{grid-template-columns:repeat(2,minmax(0,1fr))}.journal>div{border-bottom:1px solid #ffffff30;padding-left:10px}.journal>div:nth-child(even){border-right:0}.journal>div:nth-child(odd){padding-left:0}.journal>div:last-child{grid-column:1/-1;border-bottom:0}.value{font-size:clamp(43px,11vw,72px)}}
+@media(max-width:760px),(max-aspect-ratio:4/5){.heading,.pathTitle,.notes>div{grid-template-columns:minmax(0,1fr)}.options button{flex:1 1 44%}.timeline li{flex:1 1 44%}.timeline button{min-height:54px}.journal{grid-template-columns:repeat(2,minmax(0,1fr))}.journal>div{border-bottom:1px solid #ffffff30;padding-left:10px}.journal>div:nth-child(even){border-right:0}.journal>div:nth-child(odd){padding-left:0}.journal>div:last-child{grid-column:1/-1;border-bottom:0}.value{font-size:clamp(43px,11vw,72px)}}
 @media(max-width:360px){.options button{flex:1 1 100%}.timeline li{flex-basis:100%}.value small{display:block;margin-top:6px}}
+
+@media(max-width:400px){.timeline button,.options button{min-width:0;overflow-wrap:anywhere}.journal dt{overflow-wrap:anywhere}.controls button{flex:1 1 100%}}

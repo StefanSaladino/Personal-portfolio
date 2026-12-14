@@ -272,3 +272,24 @@
 .foundation[data-case-theme="hrd"]{padding-top:clamp(96px,13svh,146px)}
 .foundation[data-case-theme="hrd"] :global(.case-masthead){min-height:48px}
 @media(max-width:760px),(max-aspect-ratio:4/5){.foundation[data-case-theme="hrd"]{padding-top:82px}}
+
+/* R05.03 — keep the shared editorial framing flexible at narrow widths. */
+.foundation :global(.case-masthead){flex-wrap:wrap;gap:4px 16px;min-width:0}
+.foundation :global(.case-edition){white-space:normal;overflow-wrap:anywhere;min-width:0}
+.foundation :global(.case-meta) dd{overflow-wrap:anywhere}
+.foundation :global(.case-meta) ul{padding-inline-start:1.2em}
+.foundation :global(.case-chapters) li{min-width:0;max-width:100%}
+.foundation :global(.case-chapters) a{overflow-wrap:anywhere}
+@media(max-width:400px){
+ .foundation{--case-space:clamp(36px,10vw,48px)}
+ .foundation :global(.case-masthead){align-items:baseline;padding-bottom:8px}
+ .foundation :global(.case-back){min-height:44px;display:inline-flex;align-items:center}
+ .foundation :global(.case-chapters) ol{gap:0 16px}
+ .foundation :global(.case-chapters) a{font-size:12px}
+ .foundation :global(.case-intro){font-size:clamp(21px,6.4vw,26px)}
+ .foundation:global(.case-study) .crmHero :global(.case-title) h1{font-size:clamp(36px,10.5vw,44px);overflow-wrap:anywhere}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .foundation,.foundation[data-case-theme="hrd"]{padding-top:76px;--case-space:clamp(36px,6vw,72px)}
+ .foundation :global(.case-chapter-heading){margin-bottom:24px}
+}

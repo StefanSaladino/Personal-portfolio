@@ -7,7 +7,7 @@
 .finalCopy h2 em{font-weight:400;color:#85465e}
 .finalCopy>p{color:#674e58;font-size:clamp(16px,1.4vw,22px);line-height:1.6;max-width:42ch}
 .signoff{font:400 clamp(16px,1.7vw,24px)/1.45 Georgia,serif;color:#75435b;border-top:1px solid #82506a45;padding-top:20px}
-:global(.case-study) .handoff{padding:0;background:#101012;color:#f6eee7;min-width:0}
+:global(.case-study[data-case-theme="collab"]) .handoff{padding:0;background:#101012;color:#f6eee7;min-width:0}
 .frame{position:relative;isolation:isolate;overflow:hidden;min-width:0;padding:clamp(32px,5vw,76px) var(--case-gutter) clamp(18px,3vw,36px);background:#101012}
 .atmosphere,.gym,.wash{position:absolute;inset:0;pointer-events:none}
 .atmosphere{z-index:-1;background:#101012}
@@ -48,3 +48,6 @@
 }
 @media(max-height:550px) and (min-width:761px){.stage{min-height:0}.capture{width:min(100%,235px)}}
 @media(prefers-reduced-motion:reduce){.gym,.capture{animation:none;transform:none}.link{transition:none}}
+
+/* Short viewports can make a vh-based capture width zero or negative. */
+@media(max-height:550px) and (min-width:761px){.capture{width:min(100%,235px);min-width:0}.stage{min-height:0}.frame{padding-block:28px 18px}}

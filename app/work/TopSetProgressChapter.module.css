@@ -1,5 +1,5 @@
 /* R04.27 — compare performance as an editorial spread, not a fabricated history chart. */
-:global(.case-study) .chapter{background:#eae4dc;color:#25211f;padding:clamp(42px,7vw,112px) var(--case-gutter);display:grid;gap:clamp(22px,4.5vw,70px);min-width:0}
+:global(.case-study[data-case-theme="topset"]) .chapter{background:#eae4dc;color:#25211f;padding:clamp(42px,7vw,112px) var(--case-gutter);display:grid;gap:clamp(22px,4.5vw,70px);min-width:0}
 .edition,.exhibitTop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;border-block:1px solid #79594350;padding:12px 0;color:#70452e;font:500 10px/1.55 var(--mono);letter-spacing:.075em;text-transform:uppercase}
 .heading{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(18px,4vw,64px);align-items:end}
 .heading h2{font:800 clamp(42px,7.3vw,118px)/.9 system-ui,sans-serif;letter-spacing:-.075em;overflow-wrap:anywhere}
@@ -41,5 +41,5 @@
 .close div{display:grid;gap:16px}
 .close h3{font:750 clamp(29px,4vw,60px)/1.03 system-ui,sans-serif;letter-spacing:-.055em}
 .exhibit button:focus-visible{outline:2px solid #ffad82;outline-offset:3px}
-@media(max-width:760px){.heading,.outcome,.method,.close{grid-template-columns:minmax(0,1fr)}.measure{font-size:clamp(30px,8vw,60px)}.measure[data-unavailable="true"]{font-size:clamp(20px,5.6vw,35px)}.options button{padding:10px}.options button small{font-size:11px}}
+@media(max-width:760px),(max-aspect-ratio:4/5){.heading,.outcome,.method,.close{grid-template-columns:minmax(0,1fr)}.measure{font-size:clamp(30px,8vw,60px)}.measure[data-unavailable="true"]{font-size:clamp(20px,5.6vw,35px)}.options button{padding:10px}.options button small{font-size:11px}}
 @media(max-width:360px){.spread,.options{grid-template-columns:minmax(0,1fr)}.reference{border-right:0;border-bottom:1px solid #ffffff30;padding-right:0}.candidate{padding-left:0}.measure{font-size:42px}}

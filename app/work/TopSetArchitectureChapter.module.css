@@ -1,5 +1,5 @@
 /* R04.30 — a semantic architectural section, intentionally static and readable. */
-:global(.case-study) .chapter{background:#151517;color:#f5f0eb;padding:clamp(42px,7vw,112px) var(--case-gutter);display:grid;gap:clamp(22px,4.5vw,70px);min-width:0}
+:global(.case-study[data-case-theme="topset"]) .chapter{background:#151517;color:#f5f0eb;padding:clamp(42px,7vw,112px) var(--case-gutter);display:grid;gap:clamp(22px,4.5vw,70px);min-width:0}
 .edition,.drawingTitle{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;border-block:1px solid #ffffff30;padding:12px 0;color:#ffad82;font:500 10px/1.55 var(--mono);letter-spacing:.075em;text-transform:uppercase}
 .heading{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(18px,4vw,64px);align-items:end}
 .heading h2{font:800 clamp(42px,7vw,112px)/.9 system-ui,sans-serif;letter-spacing:-.075em;overflow-wrap:anywhere}
@@ -47,4 +47,4 @@
 .followThrough code{color:#ffad82}
 .followThrough div>.qualification{font-size:12px;color:#d5c8c0}
 @media(max-width:1000px) and (min-width:761px){.sourceFlow{grid-template-columns:repeat(2,minmax(0,1fr))}.sourceFlow>div:nth-child(2){border-right:0}.sourceFlow>div:nth-child(-n+2){border-bottom:1px solid #79594355}}
-@media(max-width:760px){.heading,.clientFlow,.sourceFlow,.gateway,.outputs,.followThrough{grid-template-columns:minmax(0,1fr)}.clientFlow>div,.sourceFlow>div{border-right:0;border-bottom:1px solid #79594355}.clientFlow>div:last-child,.sourceFlow>div:last-child{border-bottom:0}.gateway{gap:18px}.gateway>div+div{border-top:1px solid #ffffff30;padding-top:14px}.output,.output:first-child,.output:last-child{padding:18px 0;border-right:0;border-bottom:1px solid #79594355}.output:last-child{border-bottom:0}.figureNote{margin-top:0}.sourceFlow>div>code{font-size:13px}}
+@media(max-width:760px),(max-aspect-ratio:4/5){.heading,.clientFlow,.sourceFlow,.gateway,.outputs,.followThrough{grid-template-columns:minmax(0,1fr)}.clientFlow>div,.sourceFlow>div{border-right:0;border-bottom:1px solid #79594355}.clientFlow>div:last-child,.sourceFlow>div:last-child{border-bottom:0}.gateway{gap:18px}.gateway>div+div{border-top:1px solid #ffffff30;padding-top:14px}.output,.output:first-child,.output:last-child{padding:18px 0;border-right:0;border-bottom:1px solid #79594355}.output:last-child{border-bottom:0}.figureNote{margin-top:0}.sourceFlow>div>code{font-size:13px}}

@@ -1,5 +1,5 @@
 /* R04.31 — alternating editorial evidence spreads, no app replicas or animation runway. */
-:global(.case-study) .chapter{background:#eae4dc;color:#25211f;padding:clamp(42px,7vw,112px) var(--case-gutter);display:grid;gap:clamp(22px,4.5vw,70px);min-width:0}
+:global(.case-study[data-case-theme="topset"]) .chapter{background:#eae4dc;color:#25211f;padding:clamp(42px,7vw,112px) var(--case-gutter);display:grid;gap:clamp(22px,4.5vw,70px);min-width:0}
 .edition{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;border-block:1px solid #79594350;padding:12px 0;color:#70452e;font:500 10px/1.55 var(--mono);letter-spacing:.075em;text-transform:uppercase}
 .heading{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:clamp(18px,4vw,64px)}
 .heading h2{font:800 clamp(42px,7vw,112px)/.91 system-ui,sans-serif;letter-spacing:-.07em;overflow-wrap:anywhere}
@@ -28,4 +28,4 @@
 .gates code{font:500 13px/1.5 var(--mono);overflow-wrap:anywhere}
 .gates dd{margin:0}
 .disclosure{grid-column:1/-1;border-top:1px solid #ffffff30;padding-top:14px;font-size:12px;line-height:1.65;color:#d3c4bc;max-width:100ch}
-@media(max-width:850px){.heading,.decision,.release{grid-template-columns:minmax(0,1fr)}.evidence pre{font-size:12px}.decision{padding:28px 0}.releaseIntro h3{font-size:clamp(28px,7vw,50px)}}
+@media(max-width:850px),(max-aspect-ratio:4/5){.heading,.decision,.release{grid-template-columns:minmax(0,1fr)}.evidence pre{font-size:12px}.decision{padding:28px 0}.releaseIntro h3{font-size:clamp(28px,7vw,50px)}}
