@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { projects } from "./projects";
 import type { makeFilm } from "./film";
 
@@ -17,6 +18,8 @@ export default function Showcase() {
   const screen = useRef<HTMLDivElement>(null);
   const modal = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const viewerClose = useRef<HTMLButtonElement>(null);
+  const viewerOpener = useRef<HTMLElement | null>(null);
   const [playing, setPlaying] = useState(false);
   const [index, setIndex] = useState(0);
   const [enlarged, setEnlarged] = useState(false);
@@ -136,7 +139,10 @@ export default function Showcase() {
       root.style.setProperty("--crop", (1 - reveal) * 50 + "%");
       root.style.setProperty("--shade", String(1 - unroll));
       const pastIntro = p > 0.4;
-      if (foot.inert !== pastIntro) foot.inert = intro.inert = pastIntro;
+      // Do not make an actively focused control inert as its scene scrolls away.
+      const focused = document.activeElement;
+      foot.inert = pastIntro && !foot.contains(focused);
+      intro.inert = pastIntro && !intro.contains(focused);
       canvas.style.opacity = String(1 - ease((p - 0.89) / 0.06));
       if (p < 0.97) scene.draw(x, y, current, unroll, light);
       if (
@@ -215,6 +221,7 @@ export default function Showcase() {
     document.addEventListener("visibilitychange", pageVisibility);
     window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("pointermove", point, { passive: true });
+    root.addEventListener("focusout", request);
     window.addEventListener("resize", resize);
     paint.current = request;
     ensure();
@@ -230,17 +237,22 @@ export default function Showcase() {
       document.removeEventListener("visibilitychange", pageVisibility);
       window.removeEventListener("scroll", request);
       window.removeEventListener("pointermove", point);
+      root.removeEventListener("focusout", request);
       window.removeEventListener("resize", resize);
     };
   }, []);
 
-  const open = (reel: boolean) => {
+  const open = (reel: boolean, opener: HTMLElement) => {
+    const dialog = modal.current;
+    if (!dialog || dialog.open) return;
+    viewerOpener.current = opener;
     window.gtag?.("event", reel ? "showreel_open" : "preview_open", {
       item_name: reel ? "Portfolio" : project.name,
     });
-    setPlaying(reel);
-    setEnlarged(!reel);
-    modal.current?.showModal();
+    // Commit the accessible name and correct content before opening the native modal.
+    flushSync(() => { setPlaying(reel); setEnlarged(!reel); });
+    dialog.showModal();
+    viewerClose.current?.focus({ preventScroll: true });
     if (reel) {
       const player = video.current!;
       player.currentTime = 0;
@@ -299,7 +311,7 @@ export default function Showcase() {
               <br />
               Saladino<span>.</span>
             </h1>
-            <button className="play" type="button" aria-haspopup="dialog" onClick={() => open(true)}>
+            <button className="play" type="button" aria-haspopup="dialog" aria-controls="project-viewer" onClick={event => open(true, event.currentTarget)}>
               <span className="disc">
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
                   <path fill="currentColor" d="M6 3L21 12L6 21Z" />
@@ -328,7 +340,7 @@ export default function Showcase() {
             )}
           </div>
         </section>
-        <section className="showcase" id="work" aria-labelledby="work-title">
+        <section className="showcase" id="work" tabIndex={-1} aria-labelledby="work-title">
           <div className="gallery-heading">
             <h2 className="eyebrow" id="work-title">
               Selected work
@@ -357,7 +369,7 @@ export default function Showcase() {
                     {project.type === "Client website" ? "Visit website" : "Explore concept"} 
                   </a>
                 ) : (
-                  <button className="action" type="button" onClick={() => open(false)}>
+                  <button className="action" type="button" onClick={event => open(false, event.currentTarget)}>
                     View project 
                   </button>
                 )}
@@ -366,9 +378,9 @@ export default function Showcase() {
             <div className="work-screen" ref={screen} {...swipe}>
               <button
                 type="button"
-                onClick={() => open(false)}
+                onClick={event => open(false, event.currentTarget)}
                 aria-label={"Enlarge " + project.name + " preview"}
-                aria-haspopup="dialog"
+                aria-haspopup="dialog" aria-controls="project-viewer"
               >
                 <img
                   key={project.image}
@@ -403,17 +415,21 @@ export default function Showcase() {
       </div>
       <dialog
         className="viewer"
+        id="project-viewer"
         ref={modal}
         aria-label={playing ? "Stefan Saladino showreel" : project.name + " project preview"}
         onClose={() => {
           video.current?.pause();
           setPlaying(false);
           setEnlarged(false);
+          const opener = viewerOpener.current;
+          viewerOpener.current = null;
+          if (opener?.isConnected && !opener.closest("[inert]") && opener.getClientRects().length) opener.focus({ preventScroll: true });
         }}
       >
         <div className="viewer-bar">
           <b>{playing ? "Showreel  /  Stefan Saladino" : project.name}</b>
-          <button type="button" onClick={() => modal.current?.close()}>
+          <button ref={viewerClose} type="button" onClick={() => modal.current?.close()}>
             Close <span aria-hidden="true">×</span>
           </button>
         </div>

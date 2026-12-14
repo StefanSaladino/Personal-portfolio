@@ -5,6 +5,7 @@ import SiteHeader from "./SiteHeader";
 import Showcase from "./Showcase";
 import SoftwareHandoff from "./SoftwareHandoff";
 import CrmScene from "./CrmScene";
+import { cases } from "./projects";
 import { Mark } from "./Icons";
 import "./case-navigation.css";
 
@@ -43,12 +44,16 @@ export default function Home() {
             <a href="https://mike4wasagabeach.ca/" target="_blank" rel="noreferrer" data-analytics-event="client_site_visit" data-analytics-label="Mike Foley">Mike Foley</a>
           </div>
         </aside>
-        <section id="software" className="software editorial-software" aria-labelledby="software-title">
+        <section id="software" tabIndex={-1} className="software editorial-software" aria-labelledby="software-title">
           <SoftwareHandoff />
+          <nav className="software-route-index" aria-label="Direct links to software case studies">
+            <p>Explore the case studies</p>
+            <ul>{cases.map(([name, , slug]) => <li key={slug}><a href={`/work/${slug}/`} data-analytics-event="case_study_open" data-analytics-label={name}>{name}</a></li>)}</ul>
+          </nav>
           <CrmScene />
 
         </section>
-        <section className="about editorial-about" id="about" aria-labelledby="about-title">
+        <section className="about editorial-about" id="about" tabIndex={-1} aria-labelledby="about-title">
           <div className="about-credit">
             <p className="eyebrow">The person behind the work</p>
             <p className="about-name">Stefan Saladino</p>
@@ -64,10 +69,10 @@ export default function Home() {
             <a className="action" href="/resume">View résumé</a>
           </div>
         </section>
-        <section className="contact" id="contact">
+        <section className="contact" id="contact" tabIndex={-1} aria-labelledby="contact-heading">
           <div className="end-film" aria-hidden="true" />
           <p className="eyebrow">Get in touch</p>
-          <h2>
+          <h2 id="contact-heading">
             What are we<br />building<span>?</span>
           </h2>
           <button className="action" type="button" onClick={openEmail}>

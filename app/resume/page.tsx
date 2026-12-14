@@ -16,7 +16,7 @@ export default function ResumePage() {
         Skip to résumé
       </a>
       <SiteHeader />
-      <main className="resume-page" id="resume-document">
+      <main className="resume-page" id="resume-document" tabIndex={-1}>
         <section className="resume-intro">
           <p className="section-index">Résumé / 2026</p>
           <div className="resume-heading">

@@ -88,10 +88,11 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
       </CaseSection>
   );
   return (
+    <>
+    <a className="skip-link" href={data.theme === "hrd" ? "#interface" : "#overview"}>{data.theme === "hrd" ? "Skip to the experience" : "Skip to case study"}</a>
+    <SiteHeader />
     <main id="case-content" className={`case-study case-${data.theme} ${styles.foundation}`} data-case-foundation="r04-01" data-case-theme={data.theme}>
-      <SiteHeader />
       {data.theme === "hrd" ? <DerbyExperience data={data} nextHref={nextHref} /> : <>
-      <a className="skip-link" href="#overview">Skip to case study</a>
       <div className="case-masthead">
         <a className="case-back" href="/#software">All software projects</a>
         <span className="case-edition">Software case study</span>
@@ -168,6 +169,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
         <a href="/#contact">Get in touch</a>
       </footer>
     </main>
+    </>
   );
 }
 

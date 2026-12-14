@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 /** Shared editorial primitives. Project chapters may supply their own composition. */
 export function CaseSection({ id, className, labelledBy, children }: { id?: string; className: string; labelledBy: string; children: ReactNode }) {
-  return <section id={id} className={className} aria-labelledby={labelledBy}>{children}</section>;
+  return <section id={id} className={className} aria-labelledby={labelledBy} tabIndex={id ? -1 : undefined}>{children}</section>;
 }
 
 export function ChapterHeading({ id, label, title }: { id: string; label: string; title: string }) {

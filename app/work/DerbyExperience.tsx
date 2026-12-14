@@ -95,7 +95,6 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
   return()=>{policy.removeEventListener("change",sync);window.removeEventListener("scroll",scheduleChapter);window.removeEventListener("resize",scheduleChapter);if(navFrame!==null)window.cancelAnimationFrame(navFrame);routeObserver?.disconnect();disable();};
  },[]);
  return <div className={styles.experience} data-derby-redesign="between-the-lines">
-  <a className="skip-link" href="#interface">Skip to the experience</a>
   <div className={styles.mast}><a href="/#software">All software projects</a><span>Software case study / Creative engineering</span></div>
   <div ref={course} className={styles.course}>
    <div ref={stage} className={styles.stage} data-aerial-failed={aerialFailed} data-field-failed={fieldFailed} aria-hidden="true">
@@ -117,7 +116,7 @@ export default function DerbyExperience({data,nextHref}:{data:CaseStudyData;next
      </div>
      <div className={styles.photoCaption}>Rogers Centre / Toronto, Ontario</div>
     </section>
-    <section id="interface" className={`${styles.leg} ${styles.first}`} aria-labelledby="interface-heading">
+    <section id="interface" tabIndex={-1} className={`${styles.leg} ${styles.first}`} aria-labelledby="interface-heading">
      <div className={styles.location}><Stamp>1B</Stamp><span>First base / The experience</span></div>
      <article className={styles.leaf} data-base="first">
       <header className={styles.leafHead}><p className={styles.kicker}>First base / Player experience</p></header>

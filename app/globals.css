@@ -1623,3 +1623,13 @@ footer a:first-child svg {
  .viewer-bar{height:54px}
  .viewer video{height:calc(100dvh - 70px)}
 }
+
+/* R05.05 — permanent direct routes, independent of cinematic scene state. */
+.software-route-index{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px clamp(16px,3vw,48px);padding:16px var(--edge);border-block:1px solid #ffffff25;background:#171717;color:var(--paper)}
+.software-route-index>p{font:500 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#c2c2be}
+.software-route-index ul{display:flex;flex-wrap:wrap;gap:0 clamp(14px,2.5vw,40px);list-style:none;padding:0;margin:0;min-width:0}
+.software-route-index a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;line-height:1.4;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff65;overflow-wrap:anywhere}
+.software-route-index a:hover,.software-route-index a:focus-visible{color:var(--accent);text-decoration-color:currentColor}
+@media(max-width:760px),(max-aspect-ratio:4/5){.software-route-index{gap:4px 14px;padding-block:12px}.software-route-index ul{gap:0 18px}}
+/* The skip destination is focusable, but not added to sequential Tab order. */
+.skip-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}

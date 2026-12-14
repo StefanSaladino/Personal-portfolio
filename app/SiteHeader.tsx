@@ -12,7 +12,9 @@ const links = [
 ] as const;
 export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const nav = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const unmountInteractionMode = mountInteractionMode(document);
     let previous: boolean | undefined;
@@ -34,6 +36,12 @@ export default function SiteHeader() {
     };
   }, []);
   const close = () => nav.current?.close();
+  const open = () => {
+    if (!nav.current || nav.current.open) return;
+    nav.current.showModal();
+    setMenuOpen(true);
+    closeButton.current?.focus({ preventScroll: true });
+  };
   return (
     <>
       <header className={styles.header} data-compact={scrolled}>
@@ -56,7 +64,8 @@ export default function SiteHeader() {
           aria-label="Open navigation"
           aria-haspopup="dialog"
           aria-controls="mobile-navigation"
-          onClick={() => nav.current?.showModal()}
+          aria-expanded={menuOpen}
+          onClick={open}
         >
           <span />
           <span />
@@ -67,12 +76,13 @@ export default function SiteHeader() {
         id="mobile-navigation"
         aria-label="Site navigation"
         ref={nav}
+        onClose={() => setMenuOpen(false)}
       >
         <div className={styles.top}>
           <a aria-label="Stefan Saladino, home" href="/#top" onClick={close}>
             <Mark />
           </a>
-          <button className={styles.toggle} type="button" aria-label="Close navigation" onClick={close}>
+          <button ref={closeButton} className={styles.toggle} type="button" aria-label="Close navigation" onClick={close}>
             <span />
             <span />
           </button>
