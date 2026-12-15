@@ -109,20 +109,18 @@
 /* R03.07 film: actual footage replaces the synthetic swing entirely. */
 .track[data-motion="true"]{height:510svh}
 .stage{--arrival:1;--film-opacity:0;--macro-opacity:0;--macro-scale:1;--flight-title:1}
-.derbyWorld .baseball{opacity:calc(var(--ball) * var(--arrival))}
+.derbyWorld .baseball{opacity:var(--ball)}
 .derbyWorld .derbyHeading{opacity:calc(var(--derby-title) * var(--flight-title));z-index:4}
 .swingFilm{position:absolute;inset:0;z-index:3;overflow:hidden;opacity:var(--film-opacity);pointer-events:none;background:#0b1118}
 .swingFilm::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 35%,#08101944 72%,#070b11ae 100%);pointer-events:none}
 .swingVideo{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:brightness(.87) contrast(1.08) saturate(.85);pointer-events:none}
-.macroBall{position:absolute;left:50%;top:50%;width:min(92vw,1500px);max-width:none;height:auto;transform:translate(-50%,-50%) scale(var(--macro-scale));opacity:var(--macro-opacity);z-index:2;pointer-events:none;filter:brightness(.87) contrast(1.12);mask-image:radial-gradient(ellipse 41% 57% at 50% 46%,#000 69%,#000e 79%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 41% 57% at 50% 46%,#000 69%,#000e 79%,transparent 100%)}
 @media(max-width:760px),(max-aspect-ratio:4/5){
  .track[data-motion="true"]{height:525svh}
  .swingVideo{object-position:50% 50%}
- .macroBall{width:128vw;max-width:850px}
 }
 @media(max-height:540px) and (orientation:landscape),(prefers-reduced-motion:reduce){
  .track[data-motion="true"]{height:auto}
- .swingFilm,.macroBall{display:none}
+ .swingFilm{display:none}
 }
 
 /* R03.08: the real interface emerges through a circular editorial aperture.
@@ -381,7 +379,6 @@
 .stage[data-cinema-ready="true"] .matchLight{visibility:var(--paint-flare,hidden)}
 .stage[data-cinema-ready="true"] .swingFilm{visibility:var(--paint-film,hidden)}
 .stage[data-cinema-ready="true"] .baseball{visibility:var(--paint-arrival,hidden)}
-.stage[data-cinema-ready="true"] .macroBall{visibility:var(--paint-macro,hidden)}
 .stage[data-cinema-ready="true"] .collabWorld .gymBackdrop{visibility:var(--paint-gym,hidden)}
 .stage[data-cinema-ready="true"] .trainingFilm{visibility:var(--paint-training,hidden)}
 .stage[data-cinema-ready="true"] .collabWorld .deviceWarm{visibility:var(--paint-warm,visible)}
@@ -457,3 +454,15 @@
 .track[data-motion="true"]{height:1215svh}
 @media(max-width:760px),(max-aspect-ratio:4/5){.track[data-motion="true"]{height:1230svh}}
 @media(max-height:540px) and (orientation:landscape),(prefers-reduced-motion:reduce){.track[data-motion="true"]{height:auto}}
+
+/* Production hotfix: one photographed ball from arrival to the product aperture.
+   Only the same element moves; no alpha-blended duplicate or intervening dark card. */
+.stage{--ball-advance:0;--ball-scale:1}
+.derbyWorld .baseball{
+ left:calc(68% - 18% * var(--ball-advance));
+ top:calc(51% - 1% * var(--ball-advance));
+ transform:translate(-50%,-50%) scale(calc((.91 + var(--ball) * .09) * var(--ball-scale)));
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .derbyWorld .baseball{left:50%;top:calc(55% - 5% * var(--ball-advance))}
+}

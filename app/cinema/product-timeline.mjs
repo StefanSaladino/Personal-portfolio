@@ -13,6 +13,8 @@ export function productTimeline(progress,compact=false){
  return 1;
 }
 export function stillDerby(q){
- const x=clamp((q-.10)/.80),macro=x*x*(3-2*x);
- return {arrival:1-macro,macro,title:1-macro,scale:1+.32*macro};
+ const x=clamp((q-.08)/.84),advance=x*x*(3-2*x);
+ const t=clamp((q-.35)/.65),title=1-t*t*(3-2*t);
+ // The ball stays fully opaque until the actual interface covers it.
+ return {advance,title,scale:1+.32*advance};
 }

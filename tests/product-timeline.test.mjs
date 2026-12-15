@@ -11,8 +11,9 @@ test("footage removal shortens both runways without changing remaining chapter b
   assert.equal(last,1);
  }
 });
-test("ball photograph transitions continuously into the macro aperture",()=>{
- assert.deepEqual(stillDerby(0),{arrival:1,macro:0,title:1,scale:1});
- assert.deepEqual(stillDerby(1),{arrival:0,macro:1,title:0,scale:1.32});
- for(let i=0;i<=100;i++){const v=stillDerby(i/100);assert.ok(Math.abs(v.arrival+v.macro-1)<1e-9);assert.ok(v.scale>=1&&v.scale<=1.32);}
+test("one ball travels continuously and never crossfades into a duplicate",()=>{
+ assert.deepEqual(stillDerby(0),{advance:0,title:1,scale:1});
+ assert.deepEqual(stillDerby(1),{advance:1,title:0,scale:1.32});
+ let previous=stillDerby(0);
+ for(let i=1;i<=1000;i++){const v=stillDerby(i/1000);assert.ok(v.advance>=previous.advance&&v.title<=previous.title&&v.scale>=previous.scale&&v.scale<=1.32);assert.ok(v.scale-previous.scale<.001);previous=v;}
 });

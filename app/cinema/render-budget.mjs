@@ -15,7 +15,7 @@ export function shouldSeek(q,begin,end,video,target){
 export function scopeFor(key){
  if(/^--(?:top-|sync-|collab-|progress-|training-film$)/.test(key))return "collab";
  if(/^--(?:product-|derby-departure$)/.test(key))return "product";
- if(/^--(?:night$|lamps$|ball$|derby-title$|arrival$|film-opacity$|macro-|flight-title$)/.test(key))return "derby";
+ if(/^--(?:night$|lamps$|ball$|ball-|derby-title$|arrival$|film-opacity$|macro-|flight-title$)/.test(key))return "derby";
  return "stage";
 }
 

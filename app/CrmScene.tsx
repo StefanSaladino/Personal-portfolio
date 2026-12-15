@@ -194,7 +194,7 @@ export default function CrmScene() {
   const find=(name:string)=>screen.querySelector<HTMLElement>("."+name);
   const scoped={stage:createStyleCache(screen.style),derby:createStyleCache((find(styles.derbyWorld)??screen).style),product:createStyleCache((find(styles.productReveal)??screen).style),collab:createStyleCache((find(styles.collabWorld)??screen).style)};
   const stylesCache={set(key:string,value:string|number){return scoped[scopeFor(key)].set(key,value);},clear(){Object.values(scoped).forEach(cache=>cache.clear());}};
-  const paintCache=createPaintCache({assembled:find(styles.assembled),exploded:find(styles.exploded),derby:find(styles.derbyWorld),flare:find(styles.matchLight),arrival:find(styles.baseball),macro:find(styles.macroBall),gym:find(styles.gymBackdrop),warm:find(styles.deviceWarm),product:find(styles.productReveal),collab:find(styles.collabWorld)});
+  const paintCache=createPaintCache({assembled:find(styles.assembled),exploded:find(styles.exploded),derby:find(styles.derbyWorld),flare:find(styles.matchLight),arrival:find(styles.baseball),gym:find(styles.gymBackdrop),warm:find(styles.deviceWarm),product:find(styles.productReveal),collab:find(styles.collabWorld)});
   const warmDevice=find(styles.deviceWarm),coolDevice=find(styles.deviceCool);
   let warmFlat=false,coolFlat=false;
   const flatScreens=(warm:boolean,cool:boolean)=>{
@@ -249,7 +249,7 @@ export default function CrmScene() {
        for(const [key,value] of Object.entries({"--push":bridge.push,"--out":bridge.out,"--flare":bridge.flare,"--night":bridge.night,"--lamps":bridge.lamps,"--ball":bridge.ball,"--derby-title":bridge.title,"--light-x":bridge.lightX+"%","--light-y":bridge.lightY+"%","--approach":bridge.approach}))stylesCache.set(key,String(value));
        // A continuous photographic match cut now connects the CRM bridge to the real game interface.
        const weights=stillDerby(derby.q);
-       const layers=visibleLayers({out:bridge.out,blend:state.blend,night:bridge.night,flare:bridge.flare,productRadius:reveal.radius,productSurface:reveal.surface,departure:collab.departure,world:collab.world,film:0,arrival:weights.arrival*bridge.ball,macro:weights.macro,gym:top.gym,training:0,topDeparture:top.departure});
+       const layers=visibleLayers({out:bridge.out,blend:state.blend,night:bridge.night,flare:bridge.flare,productRadius:reveal.radius,productSurface:reveal.surface,departure:collab.departure,world:collab.world,film:0,arrival:bridge.ball,macro:0,gym:top.gym,training:0,topDeparture:top.departure});
        for(const [key,value] of Object.entries(layers)){stylesCache.set("--paint-"+key,value?"visible":"hidden");paintCache.set(key,value);}
        paintCache.set("product",reveal.visible&&collab.departure<1);
        paintCache.set("collab",collab.visible&&collab.world>0);
@@ -258,7 +258,7 @@ export default function CrmScene() {
        for(const [key,value] of Object.entries({"--sync-compose":syncShot.compose,"--sync-sent":syncShot.sent,"--sync-received":syncShot.received,"--sync-seen":syncShot.seen,"--sync-pulse":syncShot.pulse,"--sync-x":syncShot.x+"%","--sync-y":syncShot.y+"%","--sync-focus":syncShot.focus,"--sync-caption":syncShot.caption,"--sync-sender":syncShot.senderLight,"--sync-recipient":syncShot.recipientLight}))stylesCache.set(key,String(value));
        for(const [key,value] of Object.entries({"--derby-departure":collab.departure,"--collab-world":collab.world,"--collab-visible":collab.visible?"visible":"hidden","--collab-left":collab.left,"--collab-right":collab.right,"--collab-left-yaw":collab.leftYaw+"deg","--collab-right-yaw":collab.rightYaw+"deg","--collab-left-x":collab.leftX+"vw","--collab-right-x":collab.rightX+"vw","--collab-left-light":collab.leftLight,"--collab-right-light":collab.rightLight,"--collab-copy":collab.copy,"--collab-link":collab.link&&top.departure<.15?"visible":"hidden"}))stylesCache.set(key,String(value));
        for(const [key,value] of Object.entries({"--product-radius":reveal.radius+"vmax","--product-surface":reveal.surface,"--product-capture":reveal.capture,"--product-copy":reveal.copy,"--product-scale":reveal.scale,"--product-visibility":reveal.visible&&collab.departure<1?"visible":"hidden","--product-link":reveal.link&&collab.departure<.20?"visible":"hidden"}))stylesCache.set(key,String(value));
-       for(const [key,value] of Object.entries({"--arrival":weights.arrival,"--macro-opacity":weights.macro,"--macro-scale":weights.scale,"--flight-title":weights.title}))stylesCache.set(key,String(value));
+       for(const [key,value] of Object.entries({"--ball-advance":weights.advance,"--ball-scale":weights.scale,"--flight-title":weights.title}))stylesCache.set(key,String(value));
       },
       dispose:reset
      };
@@ -303,7 +303,6 @@ export default function CrmScene() {
      <div className={styles.lampBank+" "+styles.lampLeft}>{Array.from({length:6},(_,i)=><i key={i}/>)}</div>
      <div className={styles.lampBank+" "+styles.lampRight}>{Array.from({length:6},(_,i)=><i key={i}/>)}</div>
      <img className={styles.baseball} src={BASEBALL} width={960} height={638} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.visibility="hidden";}}/>
-     <img className={styles.macroBall} src={BASEBALL} width={960} height={638} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.visibility="hidden";}}/>
      <div className={styles.derbyHeading}><p className={styles.eyebrow}>Browser game</p><p className={styles.derbyTitle}>Home Run<br/>Derby<span>.</span></p></div>
     </div>
     <div className={styles.matchLight} aria-hidden="true"/>
