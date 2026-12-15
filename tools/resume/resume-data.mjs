@@ -25,7 +25,7 @@ export const resume = {
     {
       "role": "Founder & Full-Stack Software Developer",
       "org": "Boomer Automation",
-      "dates": "Sep 2024 - Present",
+      "dates": "2023 - Present",
       "bullets": [
         "Lead client delivery from discovery and UI/UX through architecture, implementation, QA, deployment and ongoing maintenance.",
         "Build responsive production websites and interactive concepts using React, TypeScript, Next.js and custom WebGL/GLSL, including photographic transitions, camera choreography and reusable animation systems.",
@@ -38,9 +38,9 @@ export const resume = {
     {
       "role": "Insulation Installer / Crew Foreman",
       "org": "Castlehill Insulation, Brampton, ON",
-      "dates": "Jan 2020 - Present",
+      "dates": "2020 - 2025",
       "bullets": [
-        "Lead installation crews, coordinate work and troubleshoot on site while maintaining safety, quality and project deadlines.",
+        "Led installation crews, coordinated work and troubleshot on site while maintaining safety, quality and project deadlines.",
         "Introduced tool and vehicle maintenance checklists to improve accountability and operational consistency."
       ]
     }
