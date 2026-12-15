@@ -15,15 +15,15 @@ test("filmstrip defers engine startup, geometry and frame scheduling until neede
  assert.match(s,/fetchPriority="high" width="1512"/);
  assert.match(f,/sheet.width = sheet.height = 1/);
 });
-test("unchanged media quality, lazy secondary assets, short viewport playback and bounded caching",async()=>{
+test("unchanged media quality, lazy secondary assets, still-only sports context and bounded caching",async()=>{
  const [s,c,t,h,m]=await Promise.all(["app/Showcase.tsx","app/CrmScene.tsx","app/work/TopSetHero.tsx","public/_headers","tools/optimize-scroll-media.mjs"].map(read));
  assert.match(s,/width="120" height="75" alt="" loading="lazy" decoding="async"/);
  assert.match(c,/loading=\{fallback\?"lazy":"eager"\}/);
  assert.match(c,/fetchPriority="low"/);
  assert.match(c,/size\.cssWidth/);
- assert.match(t,/min-height: 551px/);
- assert.match(t,/min-aspect-ratio: 4\/5/);
- assert.match(t,/Play training film/);
+ assert.match(t,/data-media="still"/);
+ assert.match(c,/productTimeline\(progress/);
+ assert.doesNotMatch(t,/<video|Play training film|bench\.mp4/);
  for(const prefix of ["work-media","software-media"])assert.ok(h.includes("/"+prefix+"/*\n  Cache-Control: public, max-age=86400, stale-while-revalidate=604800"));
  assert.match(m,/"-crf","21"/);
  assert.match(m,/\+faststart/);

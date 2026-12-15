@@ -246,3 +246,6 @@ test("software routes remain accessible through a native disclosure inside the f
  assert.match(css,/\.software-handoff:has\(\.software-route-disclosure\[open\]\)/);
  assert.match(css,/\.software-handoff\[data-motion=true\]\{height:auto;padding-bottom:38svh\}/);
 });
+
+
+test("stock sports footage is absent from the exported homepage",async()=>{const html=await readFile(path.join(out,"index.html"),"utf8");assert.doesNotMatch(html,/swing\.mp4|bench\.mp4|data-training-film/);assert.match(html,/showreel\.mp4/);});

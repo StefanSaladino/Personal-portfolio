@@ -452,3 +452,8 @@
 @media(min-width:1000px) and (min-aspect-ratio:6/5) and (min-height:551px) and (prefers-reduced-motion:no-preference){
  .stage[data-cinema-ready="true"] .collabWorld .devicePosition{--device-base-width:min(24vw,34svh,400px)}
 }
+
+/* R05.06A — remove sports footage from the exhibition and reclaim its runway. */
+.track[data-motion="true"]{height:1215svh}
+@media(max-width:760px),(max-aspect-ratio:4/5){.track[data-motion="true"]{height:1230svh}}
+@media(max-height:540px) and (orientation:landscape),(prefers-reduced-motion:reduce){.track[data-motion="true"]{height:auto}}

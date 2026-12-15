@@ -6,7 +6,6 @@ import styles from "./AboutChapter.module.css";
 
 const PORTRAIT="/work-media/about-portrait.jpeg";
 const HAS_PORTRAIT=process.env.NEXT_PUBLIC_ABOUT_PORTRAIT==="true";
-const SHOTS=["boomer.webp","calibre.webp","oltre.webp"] as const;
 
 export default function AboutChapter(){
  const film=useRef<HTMLDivElement>(null);
@@ -14,46 +13,34 @@ export default function AboutChapter(){
  const [unavailable,setUnavailable]=useState(!HAS_PORTRAIT);
  useEffect(()=>mountClosingCue(film.current),[]);
  useEffect(()=>mountClosingCue(narrative.current),[]);
- return <section id="about" tabIndex={-1} aria-labelledby="about-title" className={`editorial-about ${styles.chapter}`} data-about-redesign="r05-05e">
+ return <section id="about" tabIndex={-1} aria-labelledby="about-title" className={`editorial-about ${styles.chapter}`} data-about-redesign="r05-05f">
   <div className={styles.opening} data-portrait-unavailable={unavailable} ref={film}>
-   <div className={styles.edition}><span>The person behind the work</span><span>Maple, Ontario, Canada</span></div>
+   <div className={styles.edition}><span>About</span><span>Maple, Ontario, Canada</span></div>
    <div className={styles.frame}>
-    <div className={styles.identity}>
-     <p className={styles.preTitle}>About me</p>
-     <h2 id="about-title"><span>Stefan</span><span>Saladino<span className={styles.dot}>.</span></span></h2>
-     <p className={styles.role}>Full-stack developer.<br/>Founder of <a href="https://boomerautomation.com/" target="_blank" rel="noreferrer" data-analytics-event="client_site_visit" data-analytics-label="Boomer Automation">Boomer Automation</a>.</p>
-    </div>
+    <h2 id="about-title" className={styles.identity}><span>Stefan</span>{" "}<span>Saladino<span className={styles.dot}>.</span></span></h2>
     {!unavailable&&<figure className={styles.portrait}>
      <img data-closing-portrait="" src={PORTRAIT} alt="Stefan Saladino standing at a coastal overlook at sunset" width={1152} height={1536} loading="lazy" decoding="async" onError={()=>setUnavailable(true)}/>
     </figure>}
+    <div className={styles.titleCurtain} aria-hidden="true"><span>Behind</span><span>the work<span className={styles.dot}>.</span></span></div>
    </div>
-   <div className={styles.introFoot}>
-    <p>I build websites and software, from the experience you see to the systems that make it work.</p>
+   <div className={styles.credits}>
+    <p className={styles.role}>Full-stack developer.<br/>Founder of <a href="https://boomerautomation.com/" target="_blank" rel="noreferrer" data-analytics-event="client_site_visit" data-analytics-label="Boomer Automation">Boomer Automation</a>.</p>
+    <p className={styles.intro}>I build the experience you see and the systems that make it work.</p>
     <a className={styles.resume} href="/resume">View résumé</a>
    </div>
-   {!unavailable&&<div className={styles.montage} aria-hidden="true">
-    {SHOTS.map((shot,index)=><div key={shot} className={styles.shot} data-shot={index}><img data-closing-shot="" src={`/work-media/${shot}`} alt="" loading="lazy" decoding="async"/></div>)}
-   </div>}
   </div>
   <div id="capabilities" tabIndex={-1} className={styles.story} ref={narrative}>
    <div className={`about-credit ${styles.storyLead}`}>
     <p className={styles.label}>From the trades to technology</p>
-    <h3><span>The tools changed.</span><span>The mindset didn’t<span className={styles.dot}>.</span></span></h3>
+    <h3><span>I learned to build</span>{" "}<span>before I learned <em>to code<span className={styles.dot}>.</span></em></span></h3>
    </div>
    <div className={styles.storyBody}>
-    <div className={styles.passage}>
-     <p className={styles.label}>Before software</p>
-     <p>I led insulation crews. The trades taught me to take ownership of the work, solve problems as they arise and see a job through to the end.</p>
+    <p className={styles.origin}>Before software, I led insulation crews. Working in the trades taught me to own the work, solve problems as they arise and see a job through to the end.</p>
+    <div className={styles.present}>
+     <p>Now I apply that same approach to full-stack development. I design the interface, write the application logic and build the systems underneath it, working primarily with TypeScript, React, Node.js and PostgreSQL.</p>
+     <p>At Boomer Automation and in my own software projects, the goal is the same: build something that works as thoughtfully as it looks.</p>
+     <div className={styles.storyLinks}><a href="/#software">Explore my software work</a><a href="#contact">Get in touch</a></div>
     </div>
-    <div className={styles.passage}>
-     <p className={styles.label}>Today</p>
-     <p>I bring that approach to full-stack development, designing interfaces, writing application logic and building the data systems underneath. I work primarily with TypeScript, React, Node.js and PostgreSQL.</p>
-    </div>
-    <div className={styles.passage}>
-     <p className={styles.label}>What drives the work</p>
-     <p>Through Boomer Automation and my own software projects, I combine creative design with engineering. I want the finished product to work as thoughtfully as it looks.</p>
-    </div>
-    <div className={styles.storyLinks}><a href="/#software">Explore my software work</a><a href="#contact">Get in touch</a></div>
    </div>
   </div>
  </section>;

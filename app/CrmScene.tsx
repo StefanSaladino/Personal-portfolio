@@ -4,20 +4,19 @@ import { useEffect, useRef } from "react";
 import { mountCinema } from "./cinema/lifecycle.mjs";
 import { crmFrame } from "./cinema/crm-motion.mjs";
 import { bridgeFrame } from "./cinema/bridge-motion.mjs";
-import { derbyFrame, filmWeights } from "./cinema/derby-motion.mjs";
+import { derbyFrame } from "./cinema/derby-motion.mjs";
+import { productTimeline, stillDerby } from "./cinema/product-timeline.mjs";
 import { revealFrame } from "./cinema/reveal-motion.mjs";
 import { collabFrame } from "./cinema/collab-motion.mjs";
 import { syncFrame, DEMO_NOTE } from "./cinema/sync-motion.mjs";
 import { topFrame } from "./cinema/top-motion.mjs";
 import { progressFrame, EXAMPLE_SET, setMetrics } from "./cinema/progress-motion.mjs";
 import { createStyleCache, visibleLayers, scopeFor, createPaintCache } from "./cinema/render-budget.mjs";
-import { createNativeShot } from "./cinema/native-shot.mjs";
 import { displayPose } from "./cinema/phone-display.mjs";
 import styles from "./CrmScene.module.css";
 
 const PHOTO="/software-media/crm/monolith-master.webp";
 const BASEBALL="https://cdn.stocksnap.io/img-thumbs/960w/baseball-ball_TXQJEEV01S.jpg";
-const DERBY_VIDEO="/software-media/derby/swing.mp4";
 const TOP="112,175 273,126 717,172 581,235";
 const LAYERS=[
   {
@@ -173,7 +172,6 @@ function CollabProduct({fallback=false}:{fallback?:boolean}){
    </div>
    {!fallback&&<TopSetCopy/>}
    {!fallback&&<ProgressStory/>}
-   {!fallback&&<div className={styles.trainingFilm} aria-hidden="true"><video data-training-film src="/software-media/top-set/bench.mp4" muted playsInline preload="none" disablePictureInPicture tabIndex={-1}/><p>Bench press · Training footage</p></div>}
    {!fallback&&<p className={styles.topCredit}>Actual active-workout capture</p>}
    {!fallback&&<div className={styles.syncPulse} aria-hidden="true"><span/></div>}
    <p className={styles.collabCredit}><span className={styles.captureCredit}>Actual shared-home capture · Private names redacted</span>{!fallback&&<span className={styles.demoCredit}>Local demo · Fictional note · No live account</span>}</p>
@@ -186,20 +184,17 @@ export default function CrmScene() {
  const stage=useRef<HTMLDivElement>(null);
  const visual=useRef<HTMLDivElement>(null);
  const photo=useRef<HTMLImageElement>(null);
- const derbyVideo=useRef<HTMLVideoElement>(null);
 
  useEffect(()=>{
   const root=track.current,screen=stage.current,frame=visual.current,image=photo.current;
-  const clip=derbyVideo.current;
-  const training=screen?.querySelector<HTMLVideoElement>("[data-training-film]");
-  if(!root||!screen||!frame||!image||!clip)return;
+  if(!root||!screen||!frame||!image)return;
   const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
   const short=window.matchMedia("(max-height: 540px) and (orientation: landscape)");
   const plates=Array.from(frame.querySelectorAll<SVGGElement>("[data-crm-layer]"));
   const find=(name:string)=>screen.querySelector<HTMLElement>("."+name);
   const scoped={stage:createStyleCache(screen.style),derby:createStyleCache((find(styles.derbyWorld)??screen).style),product:createStyleCache((find(styles.productReveal)??screen).style),collab:createStyleCache((find(styles.collabWorld)??screen).style)};
   const stylesCache={set(key:string,value:string|number){return scoped[scopeFor(key)].set(key,value);},clear(){Object.values(scoped).forEach(cache=>cache.clear());}};
-  const paintCache=createPaintCache({assembled:find(styles.assembled),exploded:find(styles.exploded),derby:find(styles.derbyWorld),flare:find(styles.matchLight),film:find(styles.swingFilm),arrival:find(styles.baseball),macro:find(styles.macroBall),gym:find(styles.gymBackdrop),training:find(styles.trainingFilm),warm:find(styles.deviceWarm),product:find(styles.productReveal),collab:find(styles.collabWorld)});
+  const paintCache=createPaintCache({assembled:find(styles.assembled),exploded:find(styles.exploded),derby:find(styles.derbyWorld),flare:find(styles.matchLight),arrival:find(styles.baseball),macro:find(styles.macroBall),gym:find(styles.gymBackdrop),warm:find(styles.deviceWarm),product:find(styles.productReveal),collab:find(styles.collabWorld)});
   const warmDevice=find(styles.deviceWarm),coolDevice=find(styles.deviceCool);
   let warmFlat=false,coolFlat=false;
   const flatScreens=(warm:boolean,cool:boolean)=>{
@@ -208,12 +203,8 @@ export default function CrmScene() {
   };
   let lastSpread:number|undefined;
   let alive=true,loaded=false,stop:(()=>void)|undefined;
-  let invalidate:(()=>void)|undefined,requested=false,trainingRequested=false;
-  const derbyShot=createNativeShot(clip,()=>invalidate?.());
-  const trainingShot=training?createNativeShot(training,()=>invalidate?.()):null;
   const reset=()=>{
-   stylesCache.clear();paintCache.clear();flatScreens(false,false);derbyShot.reset();trainingShot?.reset();lastSpread=undefined;
-   invalidate=undefined;
+   stylesCache.clear();paintCache.clear();flatScreens(false,false);lastSpread=undefined;
    plates.forEach(plate=>plate.removeAttribute("transform"));
   };
   const sync=()=>{
@@ -226,11 +217,10 @@ export default function CrmScene() {
    stop=mountCinema([{
     track:root,stage:screen,
     onError(){root.removeAttribute("data-motion");},
-    create({invalidate:request}){
-     invalidate=request;
+    create(){
      return {
       render({progress,layout,size}){
-       const workout=progressFrame(progress,layout==="compact");
+       const workout=progressFrame(productTimeline(progress,layout==="compact"),layout==="compact");
        const top=topFrame(workout.top,layout==="compact");
        const syncShot=syncFrame(top.sync,layout==="compact");
        const collab=collabFrame(syncShot.collab,layout==="compact");
@@ -257,29 +247,18 @@ export default function CrmScene() {
        stylesCache.set("--detail",String(state.detail));
        stylesCache.set("--exit",String(state.exit));
        for(const [key,value] of Object.entries({"--push":bridge.push,"--out":bridge.out,"--flare":bridge.flare,"--night":bridge.night,"--lamps":bridge.lamps,"--ball":bridge.ball,"--derby-title":bridge.title,"--light-x":bridge.lightX+"%","--light-y":bridge.lightY+"%","--approach":bridge.approach}))stylesCache.set(key,String(value));
-       if(bridge.cut>.35&&!requested){requested=true;clip.preload="auto";clip.load();}
-       if(training&&top.q>.6&&!trainingRequested){trainingRequested=true;training.preload="auto";training.load();}
-       // Scroll only controls shot visibility. Video decoding follows its own clock.
-       const derbyActive=derby.q>=.13&&derby.q<.92;
-       const trainingActive=workout.q>=.04&&workout.q<.43;
-       const filmReady=derbyActive&&derbyShot.ready();
-       const weights=filmWeights(derby,filmReady);
-       const liftOpacity=trainingActive&&trainingShot?.ready()?workout.film:0;
-       const layers=visibleLayers({out:bridge.out,blend:state.blend,night:bridge.night,flare:bridge.flare,productRadius:reveal.radius,productSurface:reveal.surface,departure:collab.departure,world:collab.world,film:weights.film,arrival:weights.arrival*bridge.ball,macro:weights.macro,gym:top.gym,training:liftOpacity,topDeparture:top.departure});
-       // Keep the video element renderable during startup, even while its opacity is zero.
-       layers.film=derbyActive;
-       layers.training=trainingActive;
+       // A continuous photographic match cut now connects the CRM bridge to the real game interface.
+       const weights=stillDerby(derby.q);
+       const layers=visibleLayers({out:bridge.out,blend:state.blend,night:bridge.night,flare:bridge.flare,productRadius:reveal.radius,productSurface:reveal.surface,departure:collab.departure,world:collab.world,film:0,arrival:weights.arrival*bridge.ball,macro:weights.macro,gym:top.gym,training:0,topDeparture:top.departure});
        for(const [key,value] of Object.entries(layers)){stylesCache.set("--paint-"+key,value?"visible":"hidden");paintCache.set(key,value);}
        paintCache.set("product",reveal.visible&&collab.departure<1);
        paintCache.set("collab",collab.visible&&collab.world>0);
-       derbyShot.setActive(derbyActive);
-       trainingShot?.setActive(trainingActive);
-       for(const [key,value] of Object.entries({"--training-film":liftOpacity,"--progress-copy":workout.copy,"--progress-detail":workout.detail,"--progress-history":workout.history,"--progress-metric":workout.metric,"--progress-compete":workout.competition,"--progress-scale":workout.phoneScale,"--progress-phone":workout.phoneDim,"--progress-link":workout.link?"visible":"hidden","--progress-visible":workout.copy>0?"visible":"hidden"}))stylesCache.set(key,String(value));
+       for(const [key,value] of Object.entries({"--progress-copy":workout.copy,"--progress-detail":workout.detail,"--progress-history":workout.history,"--progress-metric":workout.metric,"--progress-compete":workout.competition,"--progress-scale":workout.phoneScale,"--progress-phone":workout.phoneDim,"--progress-link":workout.link?"visible":"hidden","--progress-visible":workout.copy>0?"visible":"hidden"}))stylesCache.set(key,String(value));
        for(const [key,value] of Object.entries({"--top-departure":top.departure,"--top-gym":top.gym,"--top-travel":top.travel,"--top-yaw":top.yaw+"deg","--top-screen":top.screen,"--top-copy":top.copy,"--top-link":top.link&&workout.copy<.1?"visible":"hidden","--top-scale":top.scale,"--top-dx":top.dx+"vw","--top-dy":top.dy+"svh","--top-tilt":top.tilt+"deg","--top-visible":top.copy>0?"visible":"hidden"}))stylesCache.set(key,String(value));
        for(const [key,value] of Object.entries({"--sync-compose":syncShot.compose,"--sync-sent":syncShot.sent,"--sync-received":syncShot.received,"--sync-seen":syncShot.seen,"--sync-pulse":syncShot.pulse,"--sync-x":syncShot.x+"%","--sync-y":syncShot.y+"%","--sync-focus":syncShot.focus,"--sync-caption":syncShot.caption,"--sync-sender":syncShot.senderLight,"--sync-recipient":syncShot.recipientLight}))stylesCache.set(key,String(value));
        for(const [key,value] of Object.entries({"--derby-departure":collab.departure,"--collab-world":collab.world,"--collab-visible":collab.visible?"visible":"hidden","--collab-left":collab.left,"--collab-right":collab.right,"--collab-left-yaw":collab.leftYaw+"deg","--collab-right-yaw":collab.rightYaw+"deg","--collab-left-x":collab.leftX+"vw","--collab-right-x":collab.rightX+"vw","--collab-left-light":collab.leftLight,"--collab-right-light":collab.rightLight,"--collab-copy":collab.copy,"--collab-link":collab.link&&top.departure<.15?"visible":"hidden"}))stylesCache.set(key,String(value));
        for(const [key,value] of Object.entries({"--product-radius":reveal.radius+"vmax","--product-surface":reveal.surface,"--product-capture":reveal.capture,"--product-copy":reveal.copy,"--product-scale":reveal.scale,"--product-visibility":reveal.visible&&collab.departure<1?"visible":"hidden","--product-link":reveal.link&&collab.departure<.20?"visible":"hidden"}))stylesCache.set(key,String(value));
-       for(const [key,value] of Object.entries({"--arrival":weights.arrival,"--film-opacity":weights.film,"--macro-opacity":weights.macro,"--macro-scale":derby.macroScale,"--flight-title":filmReady?derby.title:1-derby.macro}))stylesCache.set(key,String(value));
+       for(const [key,value] of Object.entries({"--arrival":weights.arrival,"--macro-opacity":weights.macro,"--macro-scale":weights.scale,"--flight-title":weights.title}))stylesCache.set(key,String(value));
       },
       dispose:reset
      };
@@ -295,7 +274,6 @@ export default function CrmScene() {
    alive=false;stop?.();reset();root.removeAttribute("data-motion");
    image.removeEventListener("load",ready);image.removeEventListener("error",failure);
    reduce.removeEventListener("change",sync);short.removeEventListener("change",sync);
-   derbyShot.dispose();trainingShot?.dispose();
   };
  },[]);
 
@@ -325,9 +303,6 @@ export default function CrmScene() {
      <div className={styles.lampBank+" "+styles.lampLeft}>{Array.from({length:6},(_,i)=><i key={i}/>)}</div>
      <div className={styles.lampBank+" "+styles.lampRight}>{Array.from({length:6},(_,i)=><i key={i}/>)}</div>
      <img className={styles.baseball} src={BASEBALL} width={960} height={638} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.visibility="hidden";}}/>
-     <div className={styles.swingFilm} aria-hidden="true">
-      <video ref={derbyVideo} className={styles.swingVideo} src={DERBY_VIDEO} muted playsInline preload="none" disablePictureInPicture tabIndex={-1}/>
-     </div>
      <img className={styles.macroBall} src={BASEBALL} width={960} height={638} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.visibility="hidden";}}/>
      <div className={styles.derbyHeading}><p className={styles.eyebrow}>Browser game</p><p className={styles.derbyTitle}>Home Run<br/>Derby<span>.</span></p></div>
     </div>

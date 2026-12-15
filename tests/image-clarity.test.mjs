@@ -15,7 +15,7 @@ test("the verified original-resolution asset is used directly in assembly and bo
  assert.match(s.toString(),/src=\{PHOTO\} width=\{1672\} height=\{940\}/);
  assert.doesNotMatch(p.toString(),/prepare-crm-display/);
  assert.match(s.toString(),/collaborative-pwa-private-blurred\.png/);assert.match(s.toString(),/top-set-active-workout\.jpeg/);
- assert.match(c.toString(),/data-flat-screen/);assert.match(s.toString(),/derbyShot\.setActive\(derbyActive\)/);assert.match(s.toString(),/trainingShot\?\.setActive\(trainingActive\)/);
+ assert.match(c.toString(),/data-flat-screen/);assert.match(s.toString(),/stillDerby\(derby\.q\)/);assert.doesNotMatch(s.toString(),/<video|trainingShot/);
 });
 test("phone screen settles face-on on desktop but retains edge-on screen exchange and original compact poses",()=>{
  const c={left:1,right:1,leftYaw:-12,rightYaw:12},sync={focus:0},w={phoneScale:1};

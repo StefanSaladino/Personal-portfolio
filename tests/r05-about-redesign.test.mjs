@@ -9,19 +9,21 @@ test("closing chapter uses real imagery, preserves portrait and offers normal na
  assert.match(config,/NEXT_PUBLIC_ABOUT_PORTRAIT: String\(hasOriginalPortrait\(\)\)/);
  assert.ok(config.includes("22203e7ec7596d5aa13b5e4a941eedd1b89f1e3e713cfb6f40372e67ef63c8e4"));
  assert.match(home,/<AboutChapter \/>/);
- for(const s of ['id="about" tabIndex={-1}','id="capabilities"','href="/resume"','href="#contact"','width={1152} height={1536}','onError={()=>setUnavailable(true)}','data-about-redesign="r05-05e"','aria-hidden="true"','data-closing-shot=""','data-closing-portrait=""'])assert.ok(c.includes(s),s);
+ for(const s of ['id="about" tabIndex={-1}','id="capabilities"','href="/resume"','href="#contact"','width={1152} height={1536}','onError={()=>setUnavailable(true)}','data-about-redesign="r05-05f"','aria-hidden="true"','data-closing-portrait=""'])assert.ok(c.includes(s),s);
  assert.match(css,/\.portrait img\{[^}]*object-fit:contain/);
- assert.match(css,/\.montage\{[^}]*visibility:hidden/);
- assert.match(css,/cutLeft 1580ms/);
- assert.match(css,/cutRight 1660ms/);
- assert.match(css,/portraitResolve 1850ms/);
+ assert.match(css,/\.titleCurtain\{[^}]*visibility:hidden/);
+ assert.match(css,/titleCut 1680ms/);
+ assert.match(css,/creditFromLeft 1080ms/);
+ assert.match(css,/creditFromRight 1080ms/);
  assert.match(css,/prefers-reduced-motion:reduce/);
- assert.match(css,/grid-template-areas:"portrait" "identity"/);
- assert.match(css,/\.opening:focus-within \.montage\{display:none\}/);
+ assert.match(css,/\.portrait\{grid-column:2;grid-row:1/);
+ assert.match(css,/\.opening:focus-within \.titleCurtain\{display:none\}/);
  assert.doesNotMatch(css,/filter\s*:|animation-timeline|position:sticky/);
  assert.doesNotMatch(cue,/requestAnimationFrame|addEventListener\("scroll"/);
  assert.doesNotMatch(c,/stefan-saladino\.jpg|contemplative_coastal_sunset_portrait/);
- for(const asset of ["boomer.webp","calibre.webp","oltre.webp"]){assert.ok(c.includes(asset));assert.ok((await readFile(new URL("../public/work-media/"+asset,import.meta.url))).length>0);}
+ assert.doesNotMatch(c,/data-closing-shot|boomer\.webp|calibre\.webp|oltre\.webp/);
+ assert.match(c,/I learned to build/);
+ assert.match(c,/before I learned/);
 });
 test("supplied JPEG must be present and match the original bytes",async()=>{
  const bytes=await readFile(new URL("../public/work-media/about-portrait.jpeg",import.meta.url));
