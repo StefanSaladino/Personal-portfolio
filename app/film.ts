@@ -35,6 +35,7 @@ void main() {
 const fragment = `#version 300 es
 precision highp float;
 uniform sampler2D frames;
+uniform float rasterSize;
 uniform float illumination;
 uniform float enter;
 in vec2 uv;
@@ -64,7 +65,10 @@ void main(){
   float lamp = exp(-sq((bank-mix(-1.6,1.6,illumination)) * 5.));
   lit += vec3(1.,.73,.47)*lamp*.27*depth;
   lit *= 1.-smoothstep(3.4,5.8,abs(surface.z));
-  color = vec4(mix(lit,stock.rgb,enter),1.);
+  float row = gl_FragCoord.y / rasterSize;
+  float fade = smoothstep(0.0,.18,row) * (1.-smoothstep(.84,1.,row));
+  float alpha = mix(fade,1.,enter);
+  color = vec4(mix(lit,stock.rgb,enter)*alpha,alpha);
 }`;
 
 // The contact sheet holds eight real project photographs or interface details.
@@ -126,7 +130,8 @@ async function contactSheet() {
 }
 
 export async function makeFilm(canvas: HTMLCanvasElement) {
-  const gl = canvas.getContext("webgl2", { antialias: true, alpha: true, powerPreference: "low-power" });
+  const compact = matchMedia("(max-width: 760px), (max-aspect-ratio: 4/5)").matches;
+  const gl = canvas.getContext("webgl2", { antialias: !compact, alpha: true, powerPreference: "default" });
   if (!gl) return null;
   const sheet = await contactSheet();
   const program = gl.createProgram()!;
@@ -166,15 +171,26 @@ export async function makeFilm(canvas: HTMLCanvasElement) {
   const illumination = gl.getUniformLocation(program, "illumination");
   const advance = gl.getUniformLocation(program, "advance");
   const enter = gl.getUniformLocation(program, "enter");
+  const rasterSize = gl.getUniformLocation(program, "rasterSize");
   return {
-    draw(x: number, y: number, frame: number, travel: number, light = 1) {
+    draw(x: number, y: number, frame: number, travel: number, light = 1, crop = 0) {
       gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.disable(gl.SCISSOR_TEST);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      // Crop in the framebuffer rather than regenerating a CSS clipping layer.
+      const insetX = Math.floor(canvas.width * .275 * crop);
+      const insetY = Math.floor(canvas.height * .3594 * crop);
+      if (crop > 0) {
+        gl.enable(gl.SCISSOR_TEST);
+        gl.scissor(insetX, insetY, canvas.width - 2 * insetX, canvas.height - 2 * insetY);
+      }
+      gl.uniform1f(rasterSize, canvas.height);
       gl.uniform2f(aim, x, y);
       gl.uniform1f(advance, frame);
       gl.uniform1f(illumination, light);
       gl.uniform1f(enter, travel);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, vertices.length / 2);
+      gl.disable(gl.SCISSOR_TEST);
     },
     dispose() {
       gl.deleteBuffer(buffer);

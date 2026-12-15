@@ -11,7 +11,7 @@ test("filmstrip defers engine startup, geometry and frame scheduling until neede
  assert.match(s,/if \(geometryDirty\) measure\(\)/);
  assert.match(s,/cancelAnimationFrame\(raf\)/);
  assert.match(s,/if \(!alive \|\| token !== loadId\) \{\s*engine\?\.dispose\(\)/);
- assert.match(s,/Math.min\(1800, Math.max\(720/);
+ assert.match(s,/filmRaster\(source.width, window.devicePixelRatio, compact.matches\)/);
  assert.match(s,/fetchPriority="high" width="1512"/);
  assert.match(f,/sheet.width = sheet.height = 1/);
 });

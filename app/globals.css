@@ -473,8 +473,9 @@ footer .arrow {
 }
 [data-gpu] .work-screen {
   z-index: 2;
-  clip-path: inset(var(--crop, 0%) 0);
+  opacity: var(--gallery-reveal, 1);
 }
+[data-gpu] .work-screen:focus-within { opacity: 1; }
 .work-screen button:focus-visible {
   outline-offset: -4px;
 }
@@ -1655,3 +1656,9 @@ footer a:first-child svg {
  .handoff-paper .chapter-lead>p:last-child{max-width:36ch}
  .software-route-index ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
 }
+
+/* Film handoff: local opacity/transform only. The shader handles edge fade and framebuffer crop. */
+.sequence[data-gpu] .pin{mask-image:none;-webkit-mask-image:none}
+.sequence[data-gpu] .source canvas{will-change:transform,opacity}
+/* The opening projection is the reveal; avoid a competing screenshot wipe. */
+.sequence[data-gpu] .work-screen img{animation:none}

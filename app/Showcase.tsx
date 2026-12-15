@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { projects } from "./projects";
 import type { makeFilm } from "./film";
+import { settleFilm, filmPose, filmRaster } from "./film-handoff.mjs";
 
 const ease = (n: number) => {
   n = Math.min(1, Math.max(0, n));
@@ -45,6 +46,7 @@ export default function Showcase() {
     const intro = root.querySelector<HTMLElement>(".identity")!;
     const foot = root.querySelector<HTMLElement>(".footline")!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const compact = matchMedia("(max-width: 760px), (max-aspect-ratio: 4/5)");
     // A deep-linked case or section does not need a GPU projection until it is approached.
     const visible = typeof IntersectionObserver === "function"
       ? new IntersectionObserver(([entry]) => {
@@ -56,6 +58,7 @@ export default function Showcase() {
           } else {
             cancelAnimationFrame(raf);
             raf = 0;
+            camera = null;
           }
         }, { rootMargin: "120px 0px" })
       : null;
@@ -78,7 +81,10 @@ export default function Showcase() {
       goalX = 0,
       goalY = 0,
       goalSize = 1,
-      run = 1;
+      run = 1,
+      documentTop = 0;
+    let camera: number | null = null;
+    let lastDraw = "";
     const request = () => {
       if (alive && scene && inView && !document.hidden && !reduced.matches && !raf) raf = requestAnimationFrame(draw);
     };
@@ -90,6 +96,7 @@ export default function Showcase() {
       const source = canvas.parentElement!.getBoundingClientRect();
       const area = root.getBoundingClientRect(),
         dest = target.getBoundingClientRect();
+      documentTop = area.top + window.scrollY;
       run = root.querySelector("section")!.offsetHeight;
       sourceSize = source.width;
       sourceX = source.left + source.width / 2;
@@ -97,10 +104,8 @@ export default function Showcase() {
       goalSize = dest.width / 0.45;
       goalX = dest.left + dest.width / 2;
       goalY = dest.top - area.top - run + dest.height / 2;
-      const pixels = Math.round(
-        Math.min(1800, Math.max(720, source.width * Math.min(2, window.devicePixelRatio) * 1.22)),
-      );
-      if (canvas.width !== pixels) canvas.width = canvas.height = pixels;
+      const pixels = filmRaster(source.width, window.devicePixelRatio, compact.matches);
+      if (canvas.width !== pixels) { canvas.width = canvas.height = pixels; lastDraw = ""; }
       geometryDirty = false;
     }
     function draw(time: number) {
@@ -108,47 +113,44 @@ export default function Showcase() {
       if (!alive || !inView || document.hidden || !scene || reduced.matches) return;
       if (geometryDirty) measure();
       if (sourceSize <= 0 || run <= 0) return;
+      const raw = (window.scrollY - documentTop) / run;
+      const actual = Math.min(1, Math.max(0, raw));
+      const dt = Math.max(0, Math.min(50, time - last));
+      last = time;
+      // A direct link or restored scroll starts at the correct frame, not a delayed hero.
+      camera = camera === null || raw > 1.2 ? actual : settleFilm(camera, actual, dt);
+      const p = camera;
+      const light = ease((time - firstLight) / 1350);
+      const momentum = 1 - Math.exp(-dt * 0.009);
+      current += (desired.current - current) * (actual >= 0.95 ? 1 : momentum);
+      if (Math.abs(current - desired.current) < 0.0008) current = desired.current;
+      x += (mx - x) * momentum * 0.64;
+      y += (my - y) * momentum * 0.64;
+      const pose = filmPose(p, actual, { sourceX, sourceY, sourceSize, goalX, goalY, goalSize, run });
+      const transform = `translate3d(${pose.tx.toFixed(3)}px,${pose.ty.toFixed(3)}px,0) scale(${pose.scale.toFixed(5)})`;
+      if (canvas.style.transform !== transform) canvas.style.transform = transform;
+      // The GPU crops the strip; the gallery takes over by opacity, not a second moving mask.
+      const value = (n: number) => n.toFixed(4);
+      canvas.style.opacity = value(pose.opacity);
+      target.style.setProperty("--gallery-reveal", value(pose.gallery));
+      intro.style.setProperty("--intro", value(pose.intro));
+      foot.style.setProperty("--intro", value(pose.intro));
+      const pastIntro = actual > 0.4;
+      const focused = document.activeElement;
+      foot.inert = pastIntro && !foot.contains(focused);
+      intro.inert = pastIntro && !intro.contains(focused);
+      const key = [x, y, current, pose.unroll, light, pose.crop].map(value).join(":");
+      if (pose.opacity > 0 && key !== lastDraw) {
+        scene.draw(x, y, current, pose.unroll, light, pose.crop);
+        lastDraw = key;
+      }
+      // Hide the poster only after the first real rendered frame / settled gallery.
       if (!root.hasAttribute("data-gpu")) {
         root.dataset.gpu = "true";
         setReady(true);
       }
-      const p = Math.min(1, Math.max(0, -root.getBoundingClientRect().top / run));
-      const light = ease((time - firstLight) / 1350);
-      const dt = Math.max(0, Math.min(50, time - last));
-      last = time;
-      const momentum = 1 - Math.exp(-dt * 0.009);
-      // Frame changes in the gallery must already be registered when scrolling back up.
-      current += (desired.current - current) * (p >= 0.95 ? 1 : momentum);
-      if (Math.abs(current - desired.current) < 0.0008) current = desired.current;
-      x += (mx - x) * momentum * 0.64;
-      y += (my - y) * momentum * 0.64;
-      const enter = ease((p - 0.04) / 0.77),
-        unroll = ease(p / 0.74);
-      // The camera and the opening crop follow the real project bounds after
-      // every resize. Moving in either direction follows the same path.
-      const scale = 1 + (goalSize / sourceSize - 1) * enter;
-      const tx = (goalX - sourceX) * enter;
-      const ty =
-        (goalY - sourceY + (1 - p) * run * ease((p - 0.31) / 0.39)) * enter +
-        (1 - enter) * (-p * run * 0.21);
-      canvas.style.transform = `translate3d(${tx}px,${ty}px,0) scale(${scale})`;
-      const mask = ease((p - 0.32) / 0.4);
-      canvas.style.clipPath = `inset(${mask * 35.94}% ${mask * 27.5}%)`;
-      const reveal = ease((p - 0.7) / 0.24);
-      root.style.setProperty("--intro", String(1 - ease((p - 0.045) / 0.33)));
-      root.style.setProperty("--crop", (1 - reveal) * 50 + "%");
-      root.style.setProperty("--shade", String(1 - unroll));
-      const pastIntro = p > 0.4;
-      // Do not make an actively focused control inert as its scene scrolls away.
-      const focused = document.activeElement;
-      foot.inert = pastIntro && !foot.contains(focused);
-      intro.inert = pastIntro && !intro.contains(focused);
-      canvas.style.opacity = String(1 - ease((p - 0.89) / 0.06));
-      if (p < 0.97) scene.draw(x, y, current, unroll, light);
-      if (
-        p < 0.97 &&
-        (light < 1 || current !== desired.current || Math.abs(mx - x) + Math.abs(my - y) > 0.002)
-      )
+      if (camera !== actual || (pose.opacity > 0 &&
+        (light < 1 || current !== desired.current || Math.abs(mx - x) + Math.abs(my - y) > 0.002)))
         request();
     }
     const point = (e: PointerEvent) => {
@@ -165,6 +167,10 @@ export default function Showcase() {
       root.removeAttribute("data-gpu");
       intro.inert = foot.inert = false;
       canvas.style.opacity = "0";
+      target.style.removeProperty("--gallery-reveal");
+      intro.style.removeProperty("--intro");
+      foot.style.removeProperty("--intro");
+      camera = null; lastDraw = "";
       setReady(false);
       scene?.dispose();
       scene = null;
@@ -187,6 +193,7 @@ export default function Showcase() {
         scene = engine;
         current = desired.current;
         firstLight = last = performance.now();
+        camera = null; lastDraw = "";
         geometryDirty = true;
         // Keep the still image until the first real visible projection can be measured.
         if (inView && !document.hidden) request();
@@ -208,7 +215,7 @@ export default function Showcase() {
     };
     const pageVisibility = () => {
       if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
-      else { geometryDirty = true; ensure(); request(); }
+      else { geometryDirty = true; camera = null; ensure(); request(); }
     };
     const sizes = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : null;
     sizes?.observe(root);
@@ -388,7 +395,8 @@ export default function Showcase() {
                   height="900"
                   src={`/work-media/${project.image}.webp`}
                   alt={project.name + " website opening screen"}
-                  loading="lazy"
+                  loading="eager"
+                  fetchPriority="low"
                   decoding="async"
                 />
                 <span aria-hidden="true">+</span>
