@@ -5,7 +5,7 @@ const resumePath = "/Stefan_Saladino_Resume_2026.pdf";
 
 export const metadata: Metadata = {
   title: "Résumé",
-  description: "View or download Stefan Saladino's full-stack software development résumé.",
+  description: "View or download Stefan Saladino's full-stack software development and creative web engineering résumé.",
   alternates: { canonical: "/resume" },
 };
 
@@ -18,14 +18,15 @@ export default function ResumePage() {
       <SiteHeader />
       <main className="resume-page" id="resume-document" tabIndex={-1}>
         <section className="resume-intro">
-          <p className="section-index">Résumé / 2026</p>
+          <p className="section-index">Résumé / December 2026</p>
           <div className="resume-heading">
             <h1>
               Stefan Saladino<span>.</span>
             </h1>
           </div>
           <div className="resume-summary">
-            <p>Full-stack developer based in Maple, Ontario.</p>
+            <p>Full-stack developer and founder of Boomer Automation, based in Maple, Ontario. My work combines application architecture, creative web engineering, interactive graphics and production delivery.</p>
+            <p>Includes published Top Set, private multi-tenant CRM, real-time collaboration, browser game development, WebGL and ongoing Blender/Python prototyping.</p>
             <div className="resume-actions">
               <a className="button button-primary" href={resumePath} target="_blank" rel="noreferrer">
                 Open PDF 
