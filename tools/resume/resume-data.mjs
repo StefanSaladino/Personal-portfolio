@@ -20,7 +20,7 @@ export const resume = {
       "https://boomerautomation.com/"
     ]
   ],
-  "profile": "Full-stack software developer and founder of Boomer Automation. I build production websites, multi-tenant platforms, mobile-first PWAs and immersive browser experiences. My work spans product design, secure application architecture, interactive graphics, performance optimization and reliable deployment.",
+  "profile": "Full-stack software developer and founder of Boomer Automation. I build production websites, multi-tenant platforms, mobile-first PWAs and immersive browser experiences. My work combines secure software architecture, creative engineering, paid digital marketing, analytics and production delivery.",
   "experience": [
     {
       "role": "Founder & Full-Stack Software Developer",
@@ -31,7 +31,8 @@ export const resume = {
         "Build responsive production websites and interactive concepts using React, TypeScript, Next.js and custom WebGL/GLSL, including photographic transitions, camera choreography and reusable animation systems.",
         "Engineer smooth motion with viewport-triggered sequences, texture lifecycle management, lazy loading, reduced-motion fallbacks and mobile-specific layouts.",
         "Deliver secure APIs and PostgreSQL-backed applications with authentication, role-based authorization, tenant isolation, real-time updates and automated quality checks.",
-        "Manage preview and production releases, DNS migrations, forms, caching, security headers, technical SEO, structured data, GA4, GTM and conversion tracking.",
+        "Manage production releases, DNS migrations, forms, caching, security headers, technical SEO and structured data.",
+        "Work with Google Ads (Search and YouTube), Meta Ads and LinkedIn Ads; connect paid campaigns with landing pages, GA4, Google Tag Manager, conversion tracking and performance reporting.",
         "Published a framework-agnostic npm component system to standardize reusable interface patterns."
       ]
     },
@@ -64,7 +65,11 @@ export const resume = {
     ],
     [
       "Production web",
-      "Accessibility-minded UI, performance, DNS, technical SEO, JSON-LD, GA4, GTM, Google Ads conversions"
+      "Accessibility-minded UI, performance, DNS, technical SEO, JSON-LD"
+    ],
+    [
+      "Digital marketing & analytics",
+      "Google Ads (Search, YouTube), Meta Ads (Facebook, Instagram), LinkedIn Ads, Google Analytics 4 (GA4), Google Tag Manager (GTM), conversion tracking, campaign reporting"
     ]
   ],
   "projects": [

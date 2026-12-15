@@ -12,7 +12,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 6421 >>
+<< /Length 7125 >>
 stream
 0.05 0.37 0.40 rg 0 786 612 6 re f
 0.10 0.15 0.20 rg BT /F2 30 Tf 1 0 0 1 42.00 744.00 Tm (Stefan Saladino) Tj ET
@@ -24,8 +24,8 @@ stream
 0.05 0.37 0.40 rg BT /F1 9.1 Tf 1 0 0 1 358.13 688.00 Tm (Boomer Automation) Tj ET
 0.78 0.82 0.83 RG 0.55 w 42 676.00 m 570 676.00 l S
 0.10 0.15 0.20 rg BT /F1 11 Tf 1 0 0 1 42.00 659.00 Tm (Full-stack software developer and founder of Boomer Automation. I build production websites, multi-tenant) Tj ET
-0.10 0.15 0.20 rg BT /F1 11 Tf 1 0 0 1 42.00 644.40 Tm (platforms, mobile-first PWAs and immersive browser experiences. My work spans product design, secure) Tj ET
-0.10 0.15 0.20 rg BT /F1 11 Tf 1 0 0 1 42.00 629.80 Tm (application architecture, interactive graphics, performance optimization and reliable deployment.) Tj ET
+0.10 0.15 0.20 rg BT /F1 11 Tf 1 0 0 1 42.00 644.40 Tm (platforms, mobile-first PWAs and immersive browser experiences. My work combines secure software) Tj ET
+0.10 0.15 0.20 rg BT /F1 11 Tf 1 0 0 1 42.00 629.80 Tm (architecture, creative engineering, paid digital marketing, analytics and production delivery.) Tj ET
 0.05 0.37 0.40 rg BT /F2 11.1 Tf 1 0 0 1 42.00 606.20 Tm (PROFESSIONAL EXPERIENCE) Tj ET
 0.78 0.82 0.83 RG 0.55 w 42 600.70 m 570 600.70 l S
 0.10 0.15 0.20 rg BT /F2 11.7 Tf 1 0 0 1 42.00 585.20 Tm (Founder & Full-Stack Software Developer) Tj ET
@@ -44,34 +44,40 @@ stream
 0.10 0.15 0.20 rg BT /F1 10.3 Tf 1 0 0 1 54.00 469.70 Tm (Deliver secure APIs and PostgreSQL-backed applications with authentication, role-based authorization, tenant) Tj ET
 0.10 0.15 0.20 rg BT /F1 10.3 Tf 1 0 0 1 54.00 456.60 Tm (isolation, real-time updates and automated quality checks.) Tj ET
 0.05 0.37 0.40 rg BT /F2 10.3 Tf 1 0 0 1 42.00 441.20 Tm (-) Tj ET
-0.10 0.15 0.20 rg BT /F1 10.3 Tf 1 0 0 1 54.00 441.20 Tm (Manage preview and production releases, DNS migrations, forms, caching, security headers, technical SEO,) Tj ET
-0.10 0.15 0.20 rg BT /F1 10.3 Tf 1 0 0 1 54.00 428.10 Tm (structured data, GA4, GTM and conversion tracking.) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.3 Tf 1 0 0 1 54.00 441.20 Tm (Manage production releases, DNS migrations, forms, caching, security headers, technical SEO and structured) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.3 Tf 1 0 0 1 54.00 428.10 Tm (data.) Tj ET
 0.05 0.37 0.40 rg BT /F2 10.3 Tf 1 0 0 1 42.00 412.70 Tm (-) Tj ET
-0.10 0.15 0.20 rg BT /F1 10.3 Tf 1 0 0 1 54.00 412.70 Tm (Published a framework-agnostic npm component system to standardize reusable interface patterns.) Tj ET
-0.10 0.15 0.20 rg BT /F2 11.7 Tf 1 0 0 1 42.00 394.30 Tm (Insulation Installer / Crew Foreman) Tj ET
-0.30 0.35 0.39 rg BT /F1 9.8 Tf 1 0 0 1 517.70 394.30 Tm (2020 - 2025) Tj ET
-0.30 0.35 0.39 rg BT /F1 10.3 Tf 1 0 0 1 42.00 379.30 Tm (Castlehill Insulation, Brampton, ON) Tj ET
-0.05 0.37 0.40 rg BT /F2 10.3 Tf 1 0 0 1 42.00 364.30 Tm (-) Tj ET
-0.10 0.15 0.20 rg BT /F1 10.3 Tf 1 0 0 1 54.00 364.30 Tm (Led installation crews, coordinated work and troubleshot on site while maintaining safety, quality and project) Tj ET
-0.10 0.15 0.20 rg BT /F1 10.3 Tf 1 0 0 1 54.00 351.20 Tm (deadlines.) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.3 Tf 1 0 0 1 54.00 412.70 Tm (Work with Google Ads \(Search and YouTube\), Meta Ads and LinkedIn Ads; connect paid campaigns with landing) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.3 Tf 1 0 0 1 54.00 399.60 Tm (pages, GA4, Google Tag Manager, conversion tracking and performance reporting.) Tj ET
+0.05 0.37 0.40 rg BT /F2 10.3 Tf 1 0 0 1 42.00 384.20 Tm (-) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.3 Tf 1 0 0 1 54.00 384.20 Tm (Published a framework-agnostic npm component system to standardize reusable interface patterns.) Tj ET
+0.10 0.15 0.20 rg BT /F2 11.7 Tf 1 0 0 1 42.00 365.80 Tm (Insulation Installer / Crew Foreman) Tj ET
+0.30 0.35 0.39 rg BT /F1 9.8 Tf 1 0 0 1 517.70 365.80 Tm (2020 - 2025) Tj ET
+0.30 0.35 0.39 rg BT /F1 10.3 Tf 1 0 0 1 42.00 350.80 Tm (Castlehill Insulation, Brampton, ON) Tj ET
 0.05 0.37 0.40 rg BT /F2 10.3 Tf 1 0 0 1 42.00 335.80 Tm (-) Tj ET
-0.10 0.15 0.20 rg BT /F1 10.3 Tf 1 0 0 1 54.00 335.80 Tm (Introduced tool and vehicle maintenance checklists to improve accountability and operational consistency.) Tj ET
-0.05 0.37 0.40 rg BT /F2 11.1 Tf 1 0 0 1 42.00 311.40 Tm (TECHNICAL SKILLS) Tj ET
-0.78 0.82 0.83 RG 0.55 w 42 305.90 m 570 305.90 l S
-0.10 0.15 0.20 rg BT /F2 10.1 Tf 1 0 0 1 42.00 290.40 Tm (Languages & frontend: ) Tj ET
-0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 155.35 290.40 Tm (TypeScript, JavaScript, SQL, HTML, CSS, React, Next.js, Vite, React Router, PWAs) Tj ET
-0.10 0.15 0.20 rg BT /F2 10.1 Tf 1 0 0 1 42.00 274.70 Tm (Creative engineering: ) Tj ET
-0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 148.08 274.70 Tm (WebGL, GLSL, Phaser, animation timelines, browser rendering, responsive motion,) Tj ET
-0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 42.00 262.00 Tm (Blender/Python prototyping) Tj ET
-0.10 0.15 0.20 rg BT /F2 10.1 Tf 1 0 0 1 42.00 246.30 Tm (Backend & data: ) Tj ET
-0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 123.94 246.30 Tm (Node.js, Fastify, REST APIs, JWT, webhooks, PostgreSQL, Prisma, Supabase, MySQL, MongoDB,) Tj ET
-0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 42.00 233.60 Tm (RLS, IndexedDB) Tj ET
-0.10 0.15 0.20 rg BT /F2 10.1 Tf 1 0 0 1 42.00 217.90 Tm (Quality & delivery: ) Tj ET
-0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 133.50 217.90 Tm (Git, GitHub Actions, CI/CD, npm workspaces, Jest, Vitest, React Testing Library, linting, type) Tj ET
-0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 42.00 205.20 Tm (checking, Netlify, Cloudflare Pages, Firebase, Render) Tj ET
-0.10 0.15 0.20 rg BT /F2 10.1 Tf 1 0 0 1 42.00 189.50 Tm (Production web: ) Tj ET
-0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 123.93 189.50 Tm (Accessibility-minded UI, performance, DNS, technical SEO, JSON-LD, GA4, GTM, Google Ads) Tj ET
-0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 42.00 176.80 Tm (conversions) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.3 Tf 1 0 0 1 54.00 335.80 Tm (Led installation crews, coordinated work and troubleshot on site while maintaining safety, quality and project) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.3 Tf 1 0 0 1 54.00 322.70 Tm (deadlines.) Tj ET
+0.05 0.37 0.40 rg BT /F2 10.3 Tf 1 0 0 1 42.00 307.30 Tm (-) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.3 Tf 1 0 0 1 54.00 307.30 Tm (Introduced tool and vehicle maintenance checklists to improve accountability and operational consistency.) Tj ET
+0.05 0.37 0.40 rg BT /F2 11.1 Tf 1 0 0 1 42.00 282.90 Tm (TECHNICAL SKILLS) Tj ET
+0.78 0.82 0.83 RG 0.55 w 42 277.40 m 570 277.40 l S
+0.10 0.15 0.20 rg BT /F2 10.1 Tf 1 0 0 1 42.00 261.90 Tm (Languages & frontend: ) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 155.35 261.90 Tm (TypeScript, JavaScript, SQL, HTML, CSS, React, Next.js, Vite, React Router, PWAs) Tj ET
+0.10 0.15 0.20 rg BT /F2 10.1 Tf 1 0 0 1 42.00 246.20 Tm (Creative engineering: ) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 148.08 246.20 Tm (WebGL, GLSL, Phaser, animation timelines, browser rendering, responsive motion,) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 42.00 233.50 Tm (Blender/Python prototyping) Tj ET
+0.10 0.15 0.20 rg BT /F2 10.1 Tf 1 0 0 1 42.00 217.80 Tm (Backend & data: ) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 123.94 217.80 Tm (Node.js, Fastify, REST APIs, JWT, webhooks, PostgreSQL, Prisma, Supabase, MySQL, MongoDB,) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 42.00 205.10 Tm (RLS, IndexedDB) Tj ET
+0.10 0.15 0.20 rg BT /F2 10.1 Tf 1 0 0 1 42.00 189.40 Tm (Quality & delivery: ) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 133.50 189.40 Tm (Git, GitHub Actions, CI/CD, npm workspaces, Jest, Vitest, React Testing Library, linting, type) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 42.00 176.70 Tm (checking, Netlify, Cloudflare Pages, Firebase, Render) Tj ET
+0.10 0.15 0.20 rg BT /F2 10.1 Tf 1 0 0 1 42.00 161.00 Tm (Production web: ) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 123.93 161.00 Tm (Accessibility-minded UI, performance, DNS, technical SEO, JSON-LD) Tj ET
+0.10 0.15 0.20 rg BT /F2 10.1 Tf 1 0 0 1 42.00 145.30 Tm (Digital marketing & analytics: ) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 186.25 145.30 Tm (Google Ads \(Search, YouTube\), Meta Ads \(Facebook, Instagram\), LinkedIn Ads,) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 42.00 132.60 Tm (Google Analytics 4 \(GA4\), Google Tag Manager \(GTM\), conversion tracking,) Tj ET
+0.10 0.15 0.20 rg BT /F1 10.1 Tf 1 0 0 1 42.00 119.90 Tm (campaign reporting) Tj ET
 0.78 0.82 0.83 RG 0.55 w 42 34.00 m 570 34.00 l S
 0.30 0.35 0.39 rg BT /F1 8 Tf 1 0 0 1 42.00 20.00 Tm (STEFAN SALADINO  |  RESUME) Tj ET
 0.30 0.35 0.39 rg BT /F1 8 Tf 1 0 0 1 554.43 20.00 Tm (1 / 2) Tj ET
@@ -180,21 +186,21 @@ xref
 0000000123 00000 n 
 0000000220 00000 n 
 0000000322 00000 n 
-0000006794 00000 n 
-0000006952 00000 n 
-0000007111 00000 n 
-0000007290 00000 n 
-0000007445 00000 n 
-0000007616 00000 n 
-0000013256 00000 n 
-0000013428 00000 n 
-0000013614 00000 n 
-0000013793 00000 n 
-0000013975 00000 n 
-0000014139 00000 n 
-0000014322 00000 n 
+0000007498 00000 n 
+0000007656 00000 n 
+0000007815 00000 n 
+0000007994 00000 n 
+0000008149 00000 n 
+0000008320 00000 n 
+0000013960 00000 n 
+0000014132 00000 n 
+0000014318 00000 n 
+0000014497 00000 n 
+0000014679 00000 n 
+0000014843 00000 n 
+0000015026 00000 n 
 trailer
 << /Size 19 /Root 1 0 R /Info 18 0 R >>
 startxref
-14485
+15189
 %%EOF
