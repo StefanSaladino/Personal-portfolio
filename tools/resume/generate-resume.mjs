@@ -1,5 +1,6 @@
 import {resume} from './resume-data.mjs';
 import {writeFileSync} from 'node:fs';
+import {resolve as requirePath} from 'node:path';
 function buildResume(r){
  const W=612,H=792,L=42,R=570,C=R-L;
  const regular=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
@@ -29,4 +30,9 @@ function buildResume(r){
  objs[2]=`<< /Type /Pages /Count ${kids.length} /Kids [${kids.map(i=>i+' 0 R').join(' ')}] >>`;
  const info=add('<< /Title (Stefan Saladino - Software Development Resume) /Author (Stefan Saladino) /Subject (Full-stack software and creative web engineering) >>');let pdf='%PDF-1.4\n',offsets=[0];for(let i=1;i<objs.length;i++){offsets.push(pdf.length);pdf+=`${i} 0 obj\n${objs[i]}\nendobj\n`;}const xref=pdf.length;pdf+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`;for(let i=1;i<objs.length;i++)pdf+=`${String(offsets[i]).padStart(10,'0')} 00000 n \n`;pdf+=`trailer\n<< /Size ${objs.length} /Root 1 0 R /Info ${info} 0 R >>\nstartxref\n${xref}\n%%EOF\n`;return pdf;
 }
-writeFileSync(process.argv[2] || 'public/Stefan_Saladino_Resume_2026.pdf',buildResume(resume),'ascii');
+// Historical renderer; this is not the source of the approved modern PDF.
+const output = process.argv[2];
+if (!output || requirePath(output) === requirePath('public/Stefan_Saladino_Resume_2026.pdf')) {
+ throw Error('Legacy generator: supply an explicit non-production output path. The approved modern PDF is maintained separately.');
+}
+writeFileSync(output,buildResume(resume),'ascii');
