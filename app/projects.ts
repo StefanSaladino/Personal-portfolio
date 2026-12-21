@@ -57,12 +57,12 @@ export const projects = [
       "A pair of headphones breaks into thousands of particles. I mapped the effect to the original photograph so the edges and shadows survive the transition.",
   },
   {
-    name: "Threshold",
-    type: "Spatial design concept",
-    image: "threshold",
-    href: study + "threshold-studio/",
+    name: "Arancia",
+    type: "Beverage brand concept",
+    image: "arancia",
+    href: study + "arancia/",
     detail:
-      "I built a series of rooms in WebGL. A continuous camera move takes you through each doorway while the typography slips behind the architecture.",
+      "A bilingual cinematic experience for a sparkling blood orange drink. I choreographed the fruit-to-can transformation, condensation and serving ritual, then carried the scene into the waters of Cefalù.",
   },
 ];
 export const cases = [

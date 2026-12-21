@@ -105,12 +105,12 @@ test("exports eight selectable projects, the filmstrip poster and silent showree
     "Longonot Group",
     "Sticazzi",
     "Boomer Automation",
-    "Threshold",
+    "Arancia",
   ]) {
     assert.ok(home.includes('aria-label="' + name + '"'));
   }
   assert.equal(home.match(/aria-pressed="true"/g)?.length, 1);
-  for (const file of ["strip.webp", "showreel.mp4", "custom-home.webp", "exhibition.webp"]) {
+  for (const file of ["strip.webp", "showreel.mp4", "arancia.webp", "custom-home.webp", "exhibition.webp"]) {
     await access(path.join(out, "work-media", file));
   }
   for (const match of home.matchAll(/src="(\/work-media\/[^"]+)"/g)) {
@@ -119,6 +119,10 @@ test("exports eight selectable projects, the filmstrip poster and silent showree
   for (const match of film.matchAll(/"(.*?)\.(webp|jpg)"/g)) {
     await access(path.join(out, "work-media", match[1] + "." + match[2]));
   }
+  assert.doesNotMatch(home, /Threshold|threshold-studio/);
+  assert.match(film, /"arancia\.webp".*"ARANCIA"/);
+  assert.match(showcase, /poster="\/work-media\/arancia\.webp"/);
+  assert.match(showcase, /Silent showreel featuring Arancia/);
   assert.match(showcase, /prefers-reduced-motion: reduce/);
   assert.match(showcase, /webglcontextlost/);
   assert.match(showcase, /webglcontextrestored/);

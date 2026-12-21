@@ -80,7 +80,7 @@ const negatives = [
   ["longonot-clean.webp", 0.555, 0.21, 0.44, 0.554, "LONGONOT"],
   ["espresso.webp", 0, 0.235, 1, 0.43, "STICAZZI"],
   ["listener.webp", 0, 0.15, 1, 0.435, "ÆTHER"],
-  ["threshold.webp", 0.3, 0.265, 0.7, 0.67, "THRESHOLD"],
+  ["arancia.webp", 0.00, 0.08, 0.54, 0.82, "ARANCIA"],
 ] as const;
 
 async function contactSheet() {

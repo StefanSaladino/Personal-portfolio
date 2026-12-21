@@ -448,8 +448,8 @@ export default function Showcase() {
           playsInline
           muted
           preload="none"
-          poster="/work-media/threshold.webp"
-          aria-label="Silent screen recordings of Threshold, Sticazzi, Æther and Boomer Automation"
+          poster="/work-media/arancia.webp"
+          aria-label="Silent showreel featuring Arancia, Sticazzi, Æther and Boomer Automation"
           src="/work-media/showreel.mp4"
         />
         {enlarged && (
