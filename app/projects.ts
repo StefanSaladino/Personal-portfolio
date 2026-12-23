@@ -60,7 +60,7 @@ export const projects = [
     name: "Arancia",
     type: "Beverage brand concept",
     image: "arancia",
-    href: "https://stefansaladino.github.io/website-templates/previews/arancia/",
+    href: "https://stefansaladino.github.io/website-templates/previews/arancia/?v=A04.1",
     detail:
       "A bilingual cinematic experience for a sparkling blood orange drink. I choreographed the fruit-to-can transformation, a falling bead of condensation and the can’s reformation, then carried the scene into the waters of Cefalù.",
   },
