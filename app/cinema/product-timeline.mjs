@@ -1,4 +1,4 @@
-// R05.06A: retain every product scene's original local coordinates while removing
+// Retain every product scene's original local coordinates while removing
 // 95svh of Derby footage and 100svh of Top Set's footage-only runway.
 const clamp=v=>Math.max(0,Math.min(1,Number.isFinite(v)?v:0));
 export function productTimeline(progress,compact=false){

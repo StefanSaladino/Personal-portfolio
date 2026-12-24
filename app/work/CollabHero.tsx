@@ -11,7 +11,7 @@ import styles from "./CollabHero.module.css";
 
 const CAPTURE="/projects/collaborative-pwa-private-blurred.png";
 
-/** R04.18R2: normal-flow editorial opening, followed by a self-contained device scene. */
+/** Normal-flow editorial opening, followed by a self-contained device scene. */
 export default function CollabHero({data}:{data:Pick<CaseStudyData,"index"|"title"|"accent"|"imageSrc">}){
  const src=data.imageSrc||CAPTURE;
  const track=useRef<HTMLDivElement>(null),scene=useRef<HTMLDivElement>(null);

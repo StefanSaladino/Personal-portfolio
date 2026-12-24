@@ -1,4 +1,4 @@
-/* R04.19 — editorial inspection of an actual product screenshot. No drawn device or recreated app UI. */
+/* Editorial inspection of an actual product screenshot. No drawn device or recreated app UI. */
 :global(.case-study) .chapter{background:#352631;color:#f5eae3;padding:clamp(32px,5vw,82px) var(--case-gutter);display:grid;gap:clamp(24px,4vw,64px);min-width:0}
 .edition{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;border-block:1px solid #e4aebf45;padding-block:12px;color:#e4aebf;font:500 10px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .heading{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:end}

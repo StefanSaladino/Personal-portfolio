@@ -1,4 +1,4 @@
-/* R04.23 — a continuous engineering editorial, not another dashboard or product simulation. */
+/* A continuous engineering editorial, not another dashboard or product simulation. */
 :global(.case-study) .chapter{background:#241c23;color:#f4ebe5;padding:clamp(48px,7vw,116px) var(--case-gutter);display:grid;gap:clamp(26px,5vw,80px);min-width:0}
 .edition{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;border-block:1px solid #e4aebf45;padding:12px 0;color:#e4aebf;font:500 10px/1.5 var(--mono);letter-spacing:.075em;text-transform:uppercase}
 .heading{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);align-items:end;gap:clamp(18px,4vw,56px);min-width:0}

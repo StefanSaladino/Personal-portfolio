@@ -1,4 +1,4 @@
-/* R04.21 — warm-to-plum product storytelling, not a technical dashboard or fabricated app. */
+/* Warm-to-plum product storytelling, not a technical dashboard or fabricated app. */
 :global(.case-study) .chapter{background:#352631;color:#f5eae3;padding:clamp(32px,6vw,100px) var(--case-gutter);display:grid;gap:clamp(24px,4vw,64px);min-width:0}
 .edition,.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;border-block:1px solid #e4aebf45;padding-block:12px;font:500 10px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#e4aebf}
 .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:end;gap:24px}

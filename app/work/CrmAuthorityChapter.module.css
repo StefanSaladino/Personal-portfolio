@@ -1,4 +1,4 @@
-/* R04.06 — authorization as a vertical architectural study, not a dashboard. */
+/* Authorization as a vertical architectural study, not a dashboard. */
 .chapter { background:#111214; color:var(--case-fg); border-bottom:1px solid var(--case-rule); }
 .heading { display:grid; gap:clamp(18px,3vw,34px); margin-bottom:clamp(30px,5vw,80px); }
 .heading h2 { font-size:clamp(42px,7.1vw,120px); line-height:.98; letter-spacing:-.06em; margin:0; }

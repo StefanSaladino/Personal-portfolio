@@ -1,4 +1,4 @@
-/* R04.18R2 — explicit standalone scroll scene, not a pin nested inside a figure/grid.
+/* Explicit standalone scroll scene, not a pin nested inside a figure/grid.
    Reuse the approved landing-page frames. The actual screens remain genuine. */
 :global(.case-study) .hero:global(.case-hero){display:block;position:relative;overflow:visible;padding:0;min-width:0;color:#392732;background:#efe5dc}
 .intro{padding:clamp(22px,3.5vw,56px) var(--case-gutter) clamp(32px,5vw,76px);background:#efe5dc}

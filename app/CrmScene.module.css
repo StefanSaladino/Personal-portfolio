@@ -70,7 +70,7 @@
  .visual{transform:translate(-50%,-50%)}
 }
 
-/* R03.06: one continuous stage, after the approved separation timeline. */
+/* One continuous stage, after the approved separation timeline. */
 .track[data-motion="true"]{height:360svh}
 .stage{--push:0;--out:0;--flare:0;--night:0;--lamps:0;--ball:0;--derby-title:0;--light-x:94%;--light-y:43%;--approach:0}
 .stage[data-cinema-ready="true"] .visual{
@@ -106,7 +106,7 @@
  .stage[data-cinema-ready="true"] .derbyWorld,.stage[data-cinema-ready="true"] .matchLight{display:none}
 }
 
-/* R03.07 film: actual footage replaces the synthetic swing entirely. */
+/* Actual footage replaces the synthetic swing entirely. */
 .track[data-motion="true"]{height:510svh}
 .stage{--arrival:1;--film-opacity:0;--macro-opacity:0;--macro-scale:1;--flight-title:1}
 .derbyWorld .baseball{opacity:var(--ball)}
@@ -123,7 +123,7 @@
  .swingFilm{display:none}
 }
 
-/* R03.08: the real interface emerges through a circular editorial aperture.
+/* The real interface emerges through a circular editorial aperture.
    Extend the scroll track without changing the previous chapters' allocations. */
 .track[data-motion="true"]{height:620svh}
 .stage{--product-radius:0vmax;--product-surface:0;--product-capture:0;--product-copy:0;--product-scale:1.045;--product-visibility:hidden;--product-link:hidden}
@@ -167,7 +167,7 @@
  .track[data-motion="true"] .productFallback{display:block}
 }
 
-/* R03.09 — device studio. Screens remain genuine captures; no sync demonstration yet. */
+/* Device studio. Use the captured screens; the following scene owns the sync demonstration. */
 .track[data-motion="true"]{height:770svh}
 .stage{--derby-departure:0;--collab-world:0;--collab-visible:hidden;--collab-left:0;--collab-right:0;--collab-left-yaw:-85deg;--collab-right-yaw:85deg;--collab-left-x:-9vw;--collab-right-x:9vw;--collab-left-light:0;--collab-right-light:0;--collab-copy:0;--collab-link:hidden}
 .stage[data-cinema-ready="true"] .productReveal{opacity:calc(var(--product-surface) * (1 - var(--derby-departure)));transform:scale(calc(1 - .045 * var(--derby-departure)))}
@@ -220,7 +220,7 @@
  .track[data-motion="true"] .collabFallback{display:block}
 }
 
-/* R03.10 — local source-derived note demonstration. No network or real account. */
+/* Local source-derived note demonstration. No network or real account. */
 .track[data-motion="true"]{height:950svh}
 .stage{--sync-compose:0;--sync-sent:0;--sync-received:0;--sync-seen:0;--sync-pulse:0;--sync-x:55%;--sync-y:47%;--sync-focus:0;--sync-caption:0;--sync-sender:0;--sync-recipient:0}
 .collabWorld .devicePosition{transform:translate(-50%,-50%) translateX(var(--device-x)) scale(calc(1 + .13 * var(--sync-focus)))}
@@ -275,7 +275,7 @@
  .syncPulse,.noteCompose,.noteSent,.noteReceive{display:none}
 }
 
-/* R03.11 — the same receiving device becomes Top Set. */
+/* The same receiving device becomes Top Set. */
 .track[data-motion="true"]{height:1110svh}
 .stage{--top-departure:0;--top-gym:0;--top-travel:0;--top-yaw:12deg;--top-screen:0;--top-copy:0;--top-link:hidden;--top-scale:1;--top-dx:0vw;--top-dy:0svh;--top-tilt:5deg;--top-visible:hidden}
 .gymBackdrop{position:absolute;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 69% 58%,#46382f 0%,#171819 42%,#08090a 78%)}
@@ -323,7 +323,7 @@
  .track[data-motion="true"] .topFallback{display:block}
 }
 
-/* R03.12 — physical effort, then the meaning of a captured completed set. */
+/* Physical effort, then the meaning of a captured completed set. */
 .track[data-motion="true"]{height:1410svh}
 .stage{--training-film:0;--progress-copy:0;--progress-detail:0;--progress-history:0;--progress-metric:0;--progress-compete:0;--progress-scale:1;--progress-phone:1;--progress-link:hidden;--progress-visible:hidden}
 .trainingFilm{position:absolute;inset:0;z-index:6;opacity:var(--training-film);pointer-events:none;overflow:hidden;background:#090a0b}
@@ -370,7 +370,7 @@
  .trainingFilm,.progressStory{display:none}
 }
 
-/* R03.12 performance: cull fully invisible/covered artwork, never alter the
+/* Cull fully invisible/covered artwork, never alter the
    scroll timeline or the static reduced-motion fallback. */
 .stage[data-cinema-ready="true"] .visual{visibility:var(--paint-crm,visible)}
 .stage[data-cinema-ready="true"] .assembled{visibility:var(--paint-assembled,visible)}
@@ -450,7 +450,7 @@
  .stage[data-cinema-ready="true"] .collabWorld .devicePosition{--device-base-width:min(24vw,34svh,400px)}
 }
 
-/* R05.06A — remove sports footage from the exhibition and reclaim its runway. */
+/* Remove sports footage from the exhibition and reclaim its runway. */
 .track[data-motion="true"]{height:1215svh}
 @media(max-width:760px),(max-aspect-ratio:4/5){.track[data-motion="true"]{height:1230svh}}
 @media(max-height:540px) and (orientation:landscape),(prefers-reduced-motion:reduce){.track[data-motion="true"]{height:auto}}

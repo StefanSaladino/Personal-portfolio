@@ -1,4 +1,4 @@
-/* R04.01 — scoped case-study foundation. The homepage never receives this class.
+/* Scoped case-study foundation. The homepage never receives this class.
    Hero-specific art direction, motion and project chapters belong to later passes. */
 .foundation {
   --case-bg: #101113;
@@ -139,7 +139,7 @@
   .foundation *, .foundation *::before, .foundation *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-/* R04.03 — CRM only. A single continuous graphite studio, not a media card.
+/* CRM only. A single continuous graphite studio, not a media card.
    The original-resolution photograph is the object. No effects on its pixels. */
 .foundation[data-case-theme="crm"] { --case-bg: #09090a; }
 .foundation[data-case-theme="crm"] :global(.case-masthead) { border-color: #ffffff1c; }
@@ -242,7 +242,7 @@
   .crmArtworkCaption { font-size: 9px; margin-top: 4px; }
 }
 
-/* R04.04 — short reversible architectural opening. Keep the approved R04.03
+/* Short reversible architectural opening. Keep the approved R04.03
    composition and reading order; only opt into a pin when the hero fits. */
 .crmSequence { position:relative; background:#09090a; }
 .crmCamera { position:relative; width:100%; height:100%; transform-origin:56% 55%; }
@@ -259,7 +259,7 @@
   .crmSequence[data-crm-motion="true"]::after { height:clamp(220px,55svh,470px); }
 }
 
-/* R04.09: compact editorial coda without changing the project principles. */
+/* Compact editorial coda without changing the project principles. */
 .foundation:global(.case-study) .crmNotes:global(.case-takeaway) { background:#eae7df; color:#27241f; border-top:1px solid #b9b3a7; padding-block:clamp(28px,4vw,56px); }
 .foundation .crmNotes:global(.case-takeaway) > p:last-child { max-width:70ch; font-size:clamp(18px,2vw,30px); line-height:1.6; margin-top:16px; }
 .foundation[data-case-theme="crm"] :global(.case-chapters) a { min-height:48px; }
@@ -268,12 +268,12 @@
   .foundation .crmNotes:global(.case-takeaway) > p:last-child { font-size:clamp(18px,4.7vw,24px); }
 }
 
-/* R04.11R — Derby masthead and opening remain below the fixed header. */
+/* Derby masthead and opening remain below the fixed header. */
 .foundation[data-case-theme="hrd"]{padding-top:clamp(96px,13svh,146px)}
 .foundation[data-case-theme="hrd"] :global(.case-masthead){min-height:48px}
 @media(max-width:760px),(max-aspect-ratio:4/5){.foundation[data-case-theme="hrd"]{padding-top:82px}}
 
-/* R05.03 — keep the shared editorial framing flexible at narrow widths. */
+/* Keep the shared editorial framing flexible at narrow widths. */
 .foundation :global(.case-masthead){flex-wrap:wrap;gap:4px 16px;min-width:0}
 .foundation :global(.case-edition){white-space:normal;overflow-wrap:anywhere;min-width:0}
 .foundation :global(.case-meta) dd{overflow-wrap:anywhere}

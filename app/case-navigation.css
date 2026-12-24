@@ -1,4 +1,4 @@
-/* R04.02 — a film dissolve between actual static documents.
+/* A film dissolve between actual static documents.
    Both documents must opt in. Imported only by the homepage and case studies.
    No JS navigation interception, additional media layers, or artificial waits. */
 @media (prefers-reduced-motion: no-preference) {

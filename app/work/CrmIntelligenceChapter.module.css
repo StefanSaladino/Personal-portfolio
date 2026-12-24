@@ -1,4 +1,4 @@
-/* R04.07: a single website specimen becomes a workflow record, not a dashboard. */
+/* A single website specimen becomes a workflow record, not a dashboard. */
 .chapter{background:#0c0e10;color:var(--case-fg);border-bottom:1px solid var(--case-rule)}
 .heading{display:grid;gap:clamp(18px,3vw,34px);margin-bottom:clamp(36px,6vw,80px)}
 .heading h2{font-size:clamp(42px,7.1vw,120px);line-height:.98;letter-spacing:-.06em;margin:0}

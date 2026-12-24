@@ -1,4 +1,4 @@
-/* R04.22: an editorial technical cutaway, without generated art or replica interfaces. */
+/* An editorial technical cutaway, without generated art or replica interfaces. */
 :global(.case-study) .chapter{background:#f2e8e0;color:#30242b;padding:clamp(48px,7vw,112px) var(--case-gutter);display:grid;gap:clamp(24px,4vw,64px);min-width:0}
 .edition,.exhibitTop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;border-block:1px solid #82506a42;padding:12px 0;font:500 10px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#75435b}
 .intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:24px}

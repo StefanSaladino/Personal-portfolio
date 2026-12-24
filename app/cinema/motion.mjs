@@ -1,4 +1,4 @@
-// R03.03: deterministic timeline and camera math.
+// Deterministic timeline and camera math.
 export function clamp01(v){return Number.isFinite(v)?Math.max(0,Math.min(1,v)):0;}
 
 export function scrollProgress(top,trackHeight,stageHeight,inset=0){
