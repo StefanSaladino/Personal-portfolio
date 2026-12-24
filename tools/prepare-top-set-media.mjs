@@ -1,4 +1,4 @@
-// R03.11: download licensed gym photography into the static site. No runtime hotlink.
+// Prepare licensed gym photography for static export rather than hotlinking at runtime.
 import {mkdir,readFile,writeFile,rename,unlink} from "node:fs/promises";
 const dest="public/software-media/top-set/gym.jpg";
 const url="https://images.pexels.com/photos/6389516/pexels-photo-6389516.jpeg?auto=compress&cs=tinysrgb&w=1600";

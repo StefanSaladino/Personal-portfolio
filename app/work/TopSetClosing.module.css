@@ -1,4 +1,4 @@
-/* R04.32 — photographic bookend into the portfolio, without a second training film. */
+/* Photographic bookend into the portfolio, without a second training film. */
 .sequence{min-width:0}
 :global(.case-study[data-case-theme="topset"]) .epilogue{padding:0;background:#151517;color:#f5f0eb;min-width:0}
 .frame{isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(20px,4vw,54px);min-height:clamp(420px,68svh,730px);padding:clamp(22px,4vw,54px) var(--case-gutter) 22px;background:#151517}

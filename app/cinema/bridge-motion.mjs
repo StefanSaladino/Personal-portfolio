@@ -1,4 +1,4 @@
-// R03.06 refinement: preserve the object silhouette during the match cut.
+// Preserve the object silhouette during the match cut.
 export function bridgeFrame(progress,compact=false){
  const p=Number.isFinite(progress)?Math.max(0,Math.min(1,progress)):0;
  const cut=compact?185/275:170/260;

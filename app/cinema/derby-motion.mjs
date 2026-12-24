@@ -1,4 +1,4 @@
-// R03.07 film: preserve the approved bridge; use distinct real-footage and macro shots.
+// Preserve the approved bridge; use distinct real-footage and macro shots.
 export function derbyFrame(progress,compact=false){
  const p=Number.isFinite(progress)?Math.max(0,Math.min(1,progress)):0;
  const boundary=compact?275/425:260/410;

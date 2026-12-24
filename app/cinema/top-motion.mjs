@@ -1,4 +1,4 @@
-// R03.11: reuse the receiving device after the approved note delivery.
+// Reuse the receiving device after the approved note delivery.
 export function topFrame(progress,compact=false){
  const p=Number.isFinite(progress)?Math.max(0,Math.min(1,progress)):0;
  const edge=compact?865/1025:850/1010;

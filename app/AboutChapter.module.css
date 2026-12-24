@@ -1,4 +1,4 @@
-/* R05.05F — final credits: a typographic cut, one untouched portrait, one continuous story. */
+/* Final credits: a typographic cut, one untouched portrait, one continuous story. */
 :global(.editorial-about).chapter{display:block;min-width:0;padding:0;background:#101010;color:var(--paper);isolation:isolate}
 .opening{position:relative;min-width:0;padding:clamp(24px,3.6vw,62px) var(--edge) clamp(26px,4.5vw,72px);display:grid;gap:clamp(18px,2.7vw,44px);background:#101010}
 .edition{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding-bottom:12px;border-bottom:1px solid #ffffff36;color:#c9c4bb;font:500 11px/1.5 var(--mono);letter-spacing:.065em;text-transform:uppercase}

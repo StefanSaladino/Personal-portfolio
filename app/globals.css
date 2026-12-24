@@ -73,7 +73,7 @@ button {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-/* R05.02: suppress touch overlays and pointer-origin focus rectangles, not keyboard focus. */
+/* Suppress touch overlays and pointer-origin focus rectangles, not keyboard focus. */
 summary, video, [tabindex] { -webkit-tap-highlight-color: transparent; }
 html[data-input-modality="pointer"] :focus:not(input, textarea, select, [contenteditable="true"], .skip-link) {
   outline: none !important;
@@ -1527,7 +1527,7 @@ footer a:first-child svg {
 
 @media(max-width:760px),(max-aspect-ratio:4/5){.editorial-about{padding-block:clamp(52px,10vw,80px);gap:32px}.about-credit .eyebrow{margin-bottom:16px}.about-credit{padding-top:15px}.editorial-about .bio h2#about-title{font-size:clamp(43px,11vw,76px)}}
 
-/* R02: the gallery's dark film stock opens into the software chapter.
+/* The gallery's dark film stock opens into the software chapter.
    No changes to the original projection, scroll measurements or media. */
 .software.editorial-software{padding-top:0;overflow:visible}
 .software-handoff{position:relative;margin-inline:calc(var(--edge) * -1);background:#101010}
@@ -1561,7 +1561,7 @@ footer a:first-child svg {
  .software-handoff[data-motion=true] .chapter-lead{transform:none}
 }
 
-/* R02.1: make the film gate visible on phones, not merely a static cut. */
+/* Make the film gate visible on phones, not merely a static cut. */
 .handoff-gate{height:50.5%}
 .handoff-stage{border-block:1px solid #34332f}
 .handoff-paper{border-block:0}
@@ -1592,14 +1592,14 @@ footer a:first-child svg {
 .library-link:hover,.library-link:focus-visible{background:var(--paper);color:var(--ink)}
 @media(max-width:760px),(max-aspect-ratio:4/5){.template-library{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:34px 48px}.library-copy{gap:15px}.library-link{justify-self:start;max-width:100%}}
 
-/* R05.01 — client websites belong with the web work, not the software exhibition. */
+/* Client websites belong with the web work, not the software exhibition. */
 .template-library .library-clients{grid-column:1/-1;margin-top:0;border-top:1px solid #ffffff35;padding-top:16px;gap:8px 24px;align-items:center}
 .template-library .library-clients p{color:#c2c2be;font-size:clamp(14px,1.1vw,18px)}
 .template-library .library-clients a{text-decoration:underline;text-underline-offset:5px;color:var(--paper)}
 .template-library .library-clients a:hover{color:var(--accent)}
 @media(max-width:760px),(max-aspect-ratio:4/5){.template-library .library-clients{padding-top:12px;gap:6px 18px}}
 
-/* R05.03 — interior pages, narrow phones and landscape. No blanket overflow hiding. */
+/* Interior pages, narrow phones and landscape. No blanket overflow hiding. */
 @media(max-height:520px){html{scroll-padding-top:60px}}
 @media(max-width:760px),(max-aspect-ratio:4/5){
  .resume-page{padding-top:96px;min-width:0}
@@ -1628,7 +1628,7 @@ footer a:first-child svg {
 /* The skip destination is focusable, but not added to sequential Tab order. */
 .skip-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
-/* R05.05C — one small native disclosure replaces the exposed project list. */
+/* One small native disclosure replaces the exposed project list. */
 .handoff-paper{align-content:center;align-items:start;gap:clamp(18px,2.8vw,38px);padding-block:clamp(40px,5vw,78px);min-height:clamp(370px,58svh,700px)}
 .handoff-paper .chapter-lead{gap:clamp(16px,2vw,30px) 5vw}
 .software-route-disclosure{position:relative;justify-self:start;min-width:0;max-width:100%;color:var(--ink)}

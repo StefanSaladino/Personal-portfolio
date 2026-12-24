@@ -1,4 +1,4 @@
-// R03.05: reversible image-layer timeline.
+// Reversible image-layer timeline.
 export function crmFrame(progress){
  const p=Number.isFinite(progress)?Math.max(0,Math.min(1,progress)):0;
  const ramp=(a,b)=>{const t=Math.max(0,Math.min(1,(p-a)/(b-a)));return t*t*(3-2*t);};

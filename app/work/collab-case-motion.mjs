@@ -1,4 +1,4 @@
-// R04.18R2 — two independently rotating devices converge to a readable face-on hold.
+// Two independently rotating devices converge to a readable face-on hold.
 export function collabCaseFrame(progress,compact=false){
  const p=Number.isFinite(progress)?Math.max(0,Math.min(1,progress)):0;
  const smooth=(a,b)=>{const t=Math.max(0,Math.min(1,(p-a)/(b-a)));return t*t*(3-2*t);};

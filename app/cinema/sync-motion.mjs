@@ -1,4 +1,4 @@
-// R03.10: local-only storyboard, one immutable note and recipient-scoped delivery.
+// Local-only storyboard, one immutable note and recipient-scoped delivery.
 export const DEMO_NOTE=Object.freeze({"message":"Coffee and a walk this weekend?","author":"Demo A","recipient":"Demo B","deliveryMode":"next_login"});
 
 export function syncFrame(progress,compact=false){

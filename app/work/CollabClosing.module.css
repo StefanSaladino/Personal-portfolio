@@ -1,4 +1,4 @@
-/* R04.24: a restrained closing statement and one image-led handoff. No replica devices. */
+/* A restrained closing statement and one image-led handoff. No replica devices. */
 .sequence{min-width:0}
 :global(.case-study) .epilogue{background:#efe5dc;color:#392732;padding:clamp(48px,7vw,110px) var(--case-gutter);display:grid;gap:clamp(28px,5vw,72px);min-width:0}
 .edition{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;border-block:1px solid #82506a45;padding:12px 0;font:500 10px/1.55 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:#75435b}

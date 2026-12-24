@@ -1,4 +1,4 @@
-/* R04.09 — final scene, static by default; finite view-timeline fades. */
+/* Final scene, static by default; finite view-timeline fades. */
 .closing { background:#090b10; color:#f4f2ed; }
 .frame { min-height:clamp(460px,72svh,820px); position:relative; isolation:isolate; display:grid; align-items:center; overflow:hidden; background:#090e14; padding:clamp(24px,4vw,64px); border-block:1px solid #ffffff24; view-timeline-name:--crm-close; view-timeline-axis:block; }
 .scene { position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }

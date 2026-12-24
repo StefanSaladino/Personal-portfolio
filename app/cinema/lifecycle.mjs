@@ -1,4 +1,4 @@
-// R03.03: demand-driven software scene coordinator.
+// Demand-driven software scene coordinator.
 import {scrollProgress,selectScene,renderSize} from './motion.mjs';
 
 export function mountCinema(scenes,env=window){

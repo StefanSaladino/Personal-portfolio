@@ -182,7 +182,7 @@
 @media(max-height:559px){.scoreNav a{min-height:48px}.scoreNav{height:auto;min-height:var(--nav-h)}.title h1{font-size:clamp(44px,10vw,98px)!important}}
 @media(prefers-reduced-motion:reduce){.scoreNav a,.sheet,.capture .crop{transition:none;animation:none}}
 
-/* R04.16 — travel, paper depth, and the transition to a shared experience. */
+/* Travel, paper depth, and the transition to a shared experience. */
 .scoreNav a[data-visited="true"] i{background:var(--clay);opacity:.55}
 .scoreNav a[data-visited="true"]{color:#615e50}
 .scoreNav a[aria-current="location"] i{opacity:1;box-shadow:0 0 0 3px #a23b2915}
@@ -225,7 +225,7 @@
 @media(max-width:760px),(max-aspect-ratio:4/5){.handoffField::after{background:linear-gradient(180deg,#f1e6df 0%,#f1e6dff0 42%,#f1e6df80 65%,transparent 100%)}}
 
 
-/* R04.16R4 — reuse the complete approved homepage device composition.
+/* Reuse the complete approved homepage device composition.
    Only adapt the containing stage and motion variables to the scorebook closing. */
 .handoffDevices{margin:0;display:grid;justify-items:center;gap:18px;min-width:0}
 .handoffDevices .handoffSpace{position:relative;inset:auto;width:min(100%,620px);aspect-ratio:1/1.02;perspective:1250px;--collab-left-x:0px;--collab-right-x:0px;--collab-left-yaw:0deg;--collab-right-yaw:0deg;--collab-left-light:1;--collab-right-light:1}
@@ -248,7 +248,7 @@
  .closing .handoffPosition{opacity:1!important}
 }
 
-/* R05.03: root scroll-padding already reserves the fixed header. Only reserve the sticky scorebook bar here. */
+/* Root scroll-padding already reserves the fixed header. Only reserve the sticky scorebook bar here. */
 @media(min-width:761px) and (max-width:1080px) and (min-aspect-ratio:4/5){
  .scoreNav{grid-template-columns:repeat(5,minmax(0,1fr));padding-inline:var(--case-gutter)}
  .navTitle,.scoreNav small{display:none}

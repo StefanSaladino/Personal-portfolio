@@ -1,4 +1,4 @@
-// R03.09: extend the approved Derby timeline into the dual-device studio.
+// Extend the approved Derby timeline into the dual-device studio.
 export function collabFrame(progress,compact=false){
  const p=Number.isFinite(progress)?Math.max(0,Math.min(1,progress)):0;
  const edge=compact?535/685:520/670;

@@ -1,4 +1,4 @@
-// R03.12: editorial demonstration based on existing captured set; no production data.
+// Editorial demonstration based on existing captured set; no production data.
 export const EXAMPLE_SET=Object.freeze({"exercise":"Barbell Bench Press","weightKg":100,"reps":8});
 export function progressFrame(progress,compact=false){
  const p=Number.isFinite(progress)?Math.max(0,Math.min(1,progress)):0;

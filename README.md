@@ -1,24 +1,59 @@
-# Stefan Saladino | Portfolio
+# Stefan Saladino — Developer Portfolio
 
-The site is a static Next.js export for Cloudflare Pages. Run `npm ci` on Node 22.16.0, then `npm run dev` for a local preview. Run `npm test` to build all routes and check the exported site, followed by `npm run typecheck`.
+My portfolio site: a project gallery led by an interactive WebGL2 filmstrip, four software case studies and an HTML résumé with PDF actions. It's a static Next.js export served by Cloudflare Pages.
+
+[Visit the site](https://stefansaladino.pages.dev) · [Architecture](docs/ARCHITECTURE.md) · [Documentation](docs/README.md)
+
+## What's on the site
+
+- **Filmstrip gallery:** eight projects, from client websites to brand concepts, on one GPU-rendered strip that bends around the turns of an S.
+- **Case studies:** [Top Set](https://stefansaladino.pages.dev/work/top-set/), [Collaborative PWA](https://stefansaladino.pages.dev/work/collaborative-pwa/), Home Run Derby and the Boomer Automation CRM, each with interactive, source-based illustrations.
+- **Résumé:** an HTML page with PDF actions at [/resume](https://stefansaladino.pages.dev/resume).
+
+## How it's built
+
+Next.js (App Router, static export) · React · TypeScript · WebGL2 · CSS Modules · Node test runner · Cloudflare Pages
+
+There's no server runtime: Next.js emits static documents and every effect runs in the browser. Project names, descriptions and destinations live in [`app/projects.ts`](app/projects.ts), and the matching photographic crops in [`app/film.ts`](app/film.ts), in the same order.
+
+## Engineering challenges
+
+- **Motion that never takes over the page.** The filmstrip follows pointer, touch, keyboard and native scroll, which all share one selection state. There's no autoplaying carousel and no scroll hijacking, so anchors, wheel and restored scroll keep working.
+- **A handoff from photo to live site.** The selected photograph travels to the measured bounds of the project image, then an aperture opens onto the real site capture.
+- **Rendering only when something changes.** The GPU draws on change, plus a short entrance highlight. The 16-second reel loads only on request.
+- **Graceful fallback.** Reduced motion, disabled WebGL and lost WebGL contexts all get a still image rendered from the same scene.
+- **Case studies without exposing private products.** Screens are redacted and demos are illustrative, so no case study connects to a live private product.
+
+## Testing and accessibility
+
+- `npm test` builds every route and runs Node's test suite against the static export, including motion, performance-budget, accessibility and case-study checks in [`tests/`](tests/).
+- `npm run test:cinema` checks the motion math on its own, and `npm run typecheck` runs TypeScript.
+- Dialogs support keyboard focus, Escape and focus restoration. Manual browser checks are listed under [browser acceptance](docs/ARCHITECTURE.md#browser-acceptance).
+
+## Run it locally
+
+Use Node.js 22.16.0 (see [`.node-version`](.node-version)) and npm. From a complete checkout:
+
+```sh
+npm ci
+npm run dev
+```
+
+Set `NEXT_PUBLIC_SITE_URL` in `.env.local` when the canonical origin differs from the default ([environment example](.env.example)).
+
+## Repository map
+
+| Path | Responsibility |
+| --- | --- |
+| [`app/projects.ts`](app/projects.ts) | Project metadata and destinations |
+| [`app/film.ts`](app/film.ts) | Filmstrip projection and artwork registration |
+| [`app/Showcase.tsx`](app/Showcase.tsx) | Scroll, selection, dialogs and fallback |
+| [`app/cinema/`](app/cinema/) | Motion and rendering-lifecycle helpers |
+| [`app/work/`](app/work/) | Case-study compositions |
+| [`tests/`](tests/), [`tools/`](tools/) | Regression tests and build-time media preparation |
 
 ## Release
 
-The `redesign` branch is the preview. Cloudflare builds with `npm run build` and serves `out`. Production uses `main` and is promoted separately. Set `NEXT_PUBLIC_SITE_URL` for a custom canonical origin.
+Cloudflare Pages builds with `npm run build` and serves `out/`. The `redesign` branch is the existing review lane; `main` is promoted separately. Do not expose private product information or promote an unlisted preview without review.
 
-## Filmstrip
-
-The opening bends a single WebGL2 strip around the two turns of an S. The selected photograph travels to the project image’s measured bounds, then a horizontal aperture opens to the actual site capture. Pointer, frame controls, touch and native scroll all share that selection. No automatic carousel or scroll interception. The GPU only draws for changes, including a short entrance highlight. Reduced motion, disabled WebGL and lost contexts get a still rendered from the same scene. The 16-second reel loads on request.
-
-Project names, descriptions and destinations live in `app/projects.ts`. The eight matching photographic crops are in `app/film.ts` in the same order. Client and studio previews can be viewed locally without promoting an unlisted development URL. The four software case studies and the HTML résumé with PDF actions keep their original routes.
-
-## Source material
-
-- Website templates at `bbac73e7e10850a218949c2a151d26be4ae7ee14`. Æther gallery capture, the Æther listening portrait, Oltre Vetta still, Sticazzi espresso photograph, Calibre, Longonot, Oltre and Sticazzi site captures. Boomer frames captured from the editorial studio experience. Original source and license records live alongside the template assets.
-- White Forest Homes at `7e2e5a928ee0616853ac9ca9a56e46a69bd3a762`. Homepage and custom home captures, and client-supplied kitchen photography.
-- The 1280 × 800 reel opens with the Arancia gallery's original fruit-to-can animation composited into its published opening capture, followed by the existing Sticazzi, Æther and Boomer website recordings. It retains 384 silent frames at 24 fps. The Arancia project capture is `templates/arancia/gallery-opening.webp` (blob `4e6e26115c176336f87099c2896c0f279385f2d8`); the opening film uses `templates/arancia/transform.mp4` (blob `71d25c6debb5bdd2545cdfc7111e9294dcad7942`). Photo credits and the Sticazzi pouch license are on the homepage.
-- Existing private product redactions, engagement tracking, résumé and contact handling are preserved.
-
-## Browser checks
-
-Exercise both directions of the scroll transition, reload at the work anchor, step through all eight projects, check keyboard focus and Escape on each dialog, swipe on touch screens and test the still fallback with motion reduction enabled. Check case studies for overflow at 320 px and verify both résumé actions.
+[Contributing](CONTRIBUTING.md) · [Asset provenance](docs/ASSET-PROVENANCE.md)
