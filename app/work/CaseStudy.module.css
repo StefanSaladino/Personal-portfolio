@@ -31,6 +31,10 @@
   --case-bg: #101012; --case-panel: #1b1b1e; --case-accent: #ff995f;
   --case-paper: #edeae5; --case-paper-ink: #24201e; --case-paper-muted: #5d534c; --case-paper-accent: #9b4319;
 }
+.foundation[data-case-theme="os"] {
+  --case-bg: #0f1418; --case-panel: #182027; --case-accent: #c9b27a;
+  --case-paper: #ebe9e3; --case-paper-ink: #1c2126; --case-paper-muted: #4f565c; --case-paper-accent: #6b5a2e;
+}
 .foundation:global(.case-study) section {
   padding: var(--case-space) var(--case-gutter);
   min-width: 0;

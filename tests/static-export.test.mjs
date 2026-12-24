@@ -243,7 +243,7 @@ test("software routes remain accessible through a native disclosure inside the f
  assert.ok(disclosure);
  assert.match(disclosure,/<summary>Browse case studies/);
  assert.doesNotMatch(disclosure,/<details[^>]*\sopen(?:[=>\s])/);
- for(const slug of ["boomer-automation-crm","home-run-derby","collaborative-pwa","top-set"])assert.ok(disclosure.includes('href="/work/'+slug+'/"'),slug);
+ for(const slug of ["boomer-os","home-run-derby","collaborative-pwa","top-set"])assert.ok(disclosure.includes('href="/work/'+slug+'/"'),slug);
  assert.equal((home.match(/class="software-route-index"/g)||[]).length,1);
  assert.match(source,/data-analytics-event="case_study_open"/);
  assert.match(css,/\.software-handoff:focus-within \.gate-top/);

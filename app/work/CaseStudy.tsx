@@ -32,7 +32,7 @@ import TopSetClosing from "./TopSetClosing";
 
 type CaseStudyData = {
   index: string;
-  theme: "crm" | "hrd" | "collab" | "topset";
+  theme: "crm" | "hrd" | "collab" | "topset" | "os";
   kicker: string;
   title: string;
   accent: string;
@@ -52,6 +52,7 @@ type CaseStudyData = {
   challenge: string;
   approach: string;
   outcome: string;
+  decisions?: { title: string; body: string }[];
   nodes: string[];
   principles: { value: string; label: string }[];
   nextHref: string;
@@ -141,6 +142,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
         <ChapterHeading id="engineering-heading" label="Engineering narrative" title="Decisions behind the build." />
         <CaseNarrative label="The challenge" title={data.challengeTitle}>{data.challenge}</CaseNarrative>
         <CaseNarrative label="What I did" title={data.approachTitle}>{data.approach}</CaseNarrative>
+        {data.decisions?.map(decision => <CaseNarrative key={decision.title} label="Design decision" title={decision.title}>{decision.body}</CaseNarrative>)}
         <CaseNarrative label="Where it stands" title={data.outcomeTitle}>{data.outcome}</CaseNarrative>
       </CaseSection>
       )}

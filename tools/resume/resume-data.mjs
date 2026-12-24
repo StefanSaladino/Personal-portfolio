@@ -83,12 +83,12 @@ export const resume = {
       ]
     },
     {
-      "name": "Boomer Automation CRM | Private, ongoing",
-      "stack": "React, TypeScript, Fastify, Prisma, PostgreSQL",
-      "url": "https://stefansaladino.pages.dev/work/boomer-automation-crm/",
+      "name": "Boomer OS | Private employee operations platform",
+      "stack": "React, TypeScript, Vite, Node.js, Supabase, PostgreSQL, Playwright",
+      "url": "https://stefansaladino.pages.dev/work/boomer-os/",
       "bullets": [
-        "Built organization-scoped CRM and website intelligence workflows for leads, tasks, appointments, audits and issues.",
-        "Designed four role levels, tenant isolation, validation, migrations, webhooks, audit scoring and automated API/frontend checks."
+        "Built an employee-only PWA unifying CRM, contracts, project delivery, time tracking, support, invoicing, retainers, payments and financial reconciliation.",
+        "Implemented MFA, client-scoped RBAC/RLS, immutable financial and audit records, transactional outbox and durable workers, verified through CI and browser tests."
       ]
     },
     {

@@ -66,7 +66,7 @@ export const projects = [
   },
 ];
 export const cases = [
-  ["Boomer Automation CRM", "Multi-tenant platform", "boomer-automation-crm"],
+  ["Boomer OS", "Operations platform", "boomer-os"],
   ["Home Run Derby", "Browser game", "home-run-derby"],
   ["Collaborative PWA", "Real-time application", "collaborative-pwa"],
   ["Top Set", "Fitness tracker", "top-set"],

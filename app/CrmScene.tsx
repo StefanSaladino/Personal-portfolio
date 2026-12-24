@@ -309,14 +309,14 @@ export default function CrmScene() {
     <DerbyProduct/>
     <CollabProduct/>
     <div className={styles.heading}>
-     <p className={styles.eyebrow}>Multi-tenant platform</p>
-     <h3 id="crm-scene-title">Boomer Automation<br/>CRM<span>.</span></h3>
+     <p className={styles.eyebrow}>Operations platform</p>
+     <h3 id="crm-scene-title">Boomer<br/>OS<span>.</span></h3>
     </div>
     <div className={styles.details}>
-     <p className={styles.description}>A private platform for client relationships, website intelligence and permission-aware workflows.</p>
-     <a className={styles.link} href="/work/boomer-automation-crm/" data-analytics-event="case_study_open" data-analytics-label="Boomer Automation CRM" aria-label="Read Boomer Automation CRM case study">Read case study</a>
+     <p className={styles.description}>A private platform that runs Boomer Automation, from first lead to final invoice, with permissions enforced in the database.</p>
+     <a className={styles.link} href="/work/boomer-os/" data-analytics-event="case_study_open" data-analytics-label="Boomer OS" aria-label="Read Boomer OS case study">Read case study</a>
     </div>
-    <div className={styles.annotation} aria-hidden="true"><span/>Separate organizations. Shared platform.</div>
+    <div className={styles.annotation} aria-hidden="true"><span/>Per-client access. One shared platform.</div>
     <p className={styles.caption}>Conceptual architecture · Private product</p>
    </div>
    <DerbyProduct fallback/>

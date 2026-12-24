@@ -1,8 +1,9 @@
 import CaseStudy, { type CaseStudyData } from "../CaseStudy";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Boomer Automation CRM Case Study", description: "Public-safe architecture case study for Stefan Saladino's private multi-tenant CRM and website-intelligence platform.", alternates: { canonical: "/work/boomer-automation-crm" } };
+export const metadata: Metadata = { title: "Boomer Automation CRM Case Study", description: "Public-safe architecture case study for Stefan Saladino's private multi-tenant CRM and website-intelligence platform.", alternates: { canonical: "/work/boomer-automation-crm" }, robots: { index: false, follow: false } };
 
+// Replaced by /work/boomer-os in the case study list. Kept reachable for older links.
 const data: CaseStudyData = {
   index: "01",
   theme: "crm",

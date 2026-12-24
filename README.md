@@ -7,7 +7,7 @@ My portfolio site: a project gallery led by an interactive WebGL2 filmstrip, fou
 ## What's on the site
 
 - **Filmstrip gallery:** eight projects, from client websites to brand concepts, on one GPU-rendered strip that bends around the turns of an S.
-- **Case studies:** [Top Set](https://stefansaladino.pages.dev/work/top-set/), [Collaborative PWA](https://stefansaladino.pages.dev/work/collaborative-pwa/), Home Run Derby and the Boomer Automation CRM, each with interactive, source-based illustrations.
+- **Case studies:** [Top Set](https://stefansaladino.pages.dev/work/top-set/), [Collaborative PWA](https://stefansaladino.pages.dev/work/collaborative-pwa/), Home Run Derby and Boomer OS, each with interactive, source-based illustrations.
 - **Résumé:** an HTML page with PDF actions at [/resume](https://stefansaladino.pages.dev/resume).
 
 ## How it's built
