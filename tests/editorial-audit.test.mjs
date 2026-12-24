@@ -12,7 +12,7 @@ test("R05.01 separates website and software navigation while preserving project 
  assert.match(library,/https:\/\/davidcolavita\.com\//);
  assert.match(library,/https:\/\/mike4wasagabeach\.ca\//);
  assert.doesNotMatch(p.match(/<section id="software"[\s\S]*?<\/section>/)?.[0]??"",/other-clients/);
- for(const name of ["Home Run Derby","Top Set","Collaborative PWA","Boomer Automation CRM"])assert.ok(s.includes('aria-label="Read '+name+' case study"'),name);
+ for(const name of ["Home Run Derby","Top Set","Collaborative PWA","Boomer OS"])assert.ok(s.includes('aria-label="Read '+name+' case study"'),name);
  assert.doesNotMatch(c+co,/Case study \/ \{data\.index\}/);
  assert.doesNotMatch(d,/HRD \/ 0[1-4]|Home plate \/ 01|Next case study \/ 03/);
  assert.doesNotMatch(crm,/Next case study \/ 02/);

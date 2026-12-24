@@ -1,11 +1,10 @@
 import CaseStudy, { type CaseStudyData } from "../CaseStudy";
 import type { Metadata } from "next";
 
-// Draft for review: kept out of search results, the sitemap and the case study list until approved.
-export const metadata: Metadata = { title: "Boomer OS Case Study", description: "Public-safe design case study for Boomer OS, the private operations platform Stefan Saladino is building for Boomer Automation.", alternates: { canonical: "/work/boomer-os" }, robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Boomer OS Case Study", description: "Public-safe design case study for Boomer OS, the private operations platform Stefan Saladino is building for Boomer Automation.", alternates: { canonical: "/work/boomer-os" } };
 
 const data: CaseStudyData = {
-  index: "05",
+  index: "01",
   theme: "os",
   kicker: "Internal operations platform · In development",
   title: "Boomer",
@@ -31,8 +30,8 @@ const data: CaseStudyData = {
   outcome: "Client management, project delivery, invoicing, team collaboration, website monitoring, search reporting and business analytics are built and accepted on test data. The current phase hardens security, and hosting, real integrations and outside reviews each wait on their own approval before real client data goes in.",
   nodes: ["Web app", "API layer", "Capability check", "Row-level security", "PostgreSQL"],
   principles: [{ value: "Phased", label: "contracts with sign-off" }, { value: "Database", label: "enforced permissions" }, { value: "1,000+", label: "database tests in CI" }, { value: "Private", label: "repository" }],
-  nextHref: "/#software",
-  nextLabel: "Return to software projects",
+  nextHref: "/work/home-run-derby",
+  nextLabel: "Home Run Derby PWA",
 };
 
 export default function Page() { return <CaseStudy data={data} />; }
